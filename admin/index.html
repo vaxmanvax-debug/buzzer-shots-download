@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUZZER SHOTS Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#1A1D1F;--card:#23272A;--line:#2E3337;--or:#FF821C;--gr:#C4FF45;--red:#FF5A5A;--mu:#9AA3A8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}header b{color:var(--gr);font-size:18px}
+nav button,.btn{background:var(--card);color:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit}
+nav button.on{border-color:var(--gr);color:var(--gr)}.btn.or{background:var(--or);border-color:var(--or);color:#111;font-weight:700}.btn.red{border-color:var(--red);color:var(--red)}
+main{padding:18px;max-width:1200px;margin:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.big{font-size:30px;font-weight:800}.mu{color:var(--mu)}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mu);font-weight:600}
+.st-blocked{color:var(--red);font-weight:700}.st-warned{color:var(--or);font-weight:700}.st-active{color:var(--gr)}
+input{background:#111;border:1px solid var(--line);color:#fff;border-radius:8px;padding:8px;font:inherit}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:10px}.bars i{flex:1;background:var(--or);border-radius:3px 3px 0 0;position:relative}.bars i.n{background:#6b4a2b}
+.err{color:var(--red)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style></head><body>
+<header><b>BUZZER SHOTS · Admin</b><nav id="nav"></nav><span style="flex:1"></span><span class="mu" id="who"></span></header>
+<main id="m"></main>
+<script>
+// Доступ только для пользователей из таблицы public.admins (проверяет сервер через RLS и is_admin()).
+const CFG_KEY='bs_admin_cfg';let cfg={url:'https://drbaocgbaklselltcpnn.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyYmFvY2diYWtsc2VsbHRjcG5uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NjY0OTUsImV4cCI6MjExMzU0MjQ5NX0.qPfBfjn1ulVNR4j_pHKBluMvaU1VS7dIm4D4e5vorag'};
+let sb=null,tab='over',me=null;const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=x=>x?new Date(x).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+const TYPE={limit_entry:'Лимит за запись',limit_day:'Дневной лимит',night:'Ночью',too_fast:'Слишком быстро',duplicate:'Дубль',import:'Перенос'};
+function init(){ if(cfg.url&&cfg.key){sb=supabase.createClient(cfg.url,cfg.key);sb.auth.getUser().then(({data})=>{me=data.user;me?checkAdmin():login()})}else setup()}
+function setup(){$('m').innerHTML=`<div class="card"><h3>Подключение к проекту Supabase</h3><p class="mu">Project URL и anon public key — Supabase → Project Settings → API. Хранятся только в этом браузере.</p>
+<div class="row"><input id="u" placeholder="https://xxxx.supabase.co" size="40"><input id="k" placeholder="anon public key" size="50"><button class="btn or" onclick="saveCfg()">Сохранить</button></div></div>`}
+function saveCfg(){cfg={url:$('u').value.trim(),key:$('k').value.trim()};localStorage.setItem(CFG_KEY,JSON.stringify(cfg));init()}
+function login(msg){$('m').innerHTML=`<div class="card"><h3>Вход администратора</h3><div class="row"><input id="em" type="email" placeholder="почта администратора" size="34"><button class="btn or" onclick="sendCode()">Получить код</button></div>
+<div class="row" style="margin-top:8px"><input id="cd" placeholder="код из письма" size="12"><button class="btn" onclick="verify()">Войти</button></div><p class="err">${esc(msg||'')}</p>
+<p class="mu small"><a href="#" style="color:var(--mu)" onclick="localStorage.removeItem(CFG_KEY);cfg={};setup()">сменить проект</a></p></div>`}
+let EM='';async function sendCode(){EM=$('em').value.trim();const {error}=await sb.auth.signInWithOtp({email:EM,options:{shouldCreateUser:true}});login(error?error.message:'Код отправлен на '+EM);$('em').value=EM}
+async function verify(){const {data,error}=await sb.auth.verifyOtp({email:EM||$('em').value.trim(),token:$('cd').value.trim(),type:'email'});if(error)return login(error.message);me=data.user;checkAdmin()}
+async function checkAdmin(){const {data}=await sb.rpc('is_admin');if(!data){$('m').innerHTML='<div class="card err">Нет прав администратора. Добавь user_id в таблицу admins.</div>';return}
+ $('who').innerHTML=esc(me.email)+' · <a href="#" style="color:var(--mu)" onclick="sb.auth.signOut().then(()=>location.reload())">выйти</a>';navR();show()}
+function navR(){$('nav').innerHTML=[['over','Обзор'],['players','Игроки'],['flags','Нарушения'],['limits','Лимиты'],['ex','Упражнения'],['audit','Журнал'],['errors','Ошибки'],['costs','Расходы']].map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';navR();show()">${n}</button>`).join(' ')}
+async function show(){const f={over,players,flags,limits,ex,audit,errors,costs}[tab];$('m').innerHTML='<div class="mu">Загрузка…</div>';try{await f()}catch(e){$('m').innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+const q=async p=>{const {data,error}=await p;if(error)throw error;return data};
+async function over(){
+ const P=await q(sb.from('admin_players').select('*')),now=Date.now(),wk=now-7*864e5,d0=new Date();d0.setHours(0,0,0,0);
+ const F=await q(sb.from('flags').select('id').eq('status','new')),H=await q(sb.from('admin_activity_by_hour').select('*'));
+ const [s,r]=await Promise.all([q(sb.from('shot_series').select('id',{count:'exact',head:true}).gte('at',d0.toISOString())),q(sb.from('reps_logs').select('id',{count:'exact',head:true}).gte('at',d0.toISOString()))]);
+ const hrs=Array.from({length:24},(_,h)=>(H.find(x=>x.hour===h)||{entries:0}).entries),mx=Math.max(1,...hrs);
+ $('m').innerHTML=`<div class="cards">
+ ${[['Игроков',P.length],['Активны 7 дней',P.filter(p=>p.last_seen_at&&new Date(p.last_seen_at)>wk).length],['Заблокированы',P.filter(p=>p.status==='blocked').length],['С предупреждением',P.filter(p=>p.status==='warned').length],['Новые нарушения',F.length],['Записей сегодня','см. ниже']].map(([a,b])=>`<div class="card"><div class="mu">${a}</div><div class="big">${b}</div></div>`).join('')}
+ </div><div class="card" style="margin-top:12px"><b>В какое время заполняют (Израиль)</b><div class="bars">${hrs.map((v,h)=>`<i class="${h>=23||h<6?'n':''}" title="${h}:00 — ${v}" style="height:${v/mx*100}%"></i>`).join('')}</div>
+ <div class="row mu" style="justify-content:space-between"><span>0:00</span><span>6</span><span>12</span><span>18</span><span>23</span></div><div class="mu">Тёмные столбики — ночь (23:00–06:00).</div></div>`;
+}
+async function players(){const P=await q(sb.from('admin_players').select('*').order('created_at',{ascending:false}));
+ $('m').innerHTML=`<input id="flt" placeholder="поиск по нику" oninput="[...document.querySelectorAll('tr[data-n]')].forEach(r=>r.hidden=!r.dataset.n.includes(this.value.toLowerCase()))">
+ <table><tr><th>Ник</th><th>Год</th><th>Статус</th><th>Попадания</th><th>Повторы</th><th>Нарушений (14 дн)</th><th>Открытые флаги</th><th>Регистрация</th><th>Был</th><th></th></tr>
+ ${P.map(p=>`<tr data-n="${esc(p.nickname.toLowerCase())}"><td><b>${esc(p.nickname)}</b></td><td>${p.birth_year||''}</td><td class="st-${p.status}">${p.status}${p.blocked_until?'<br><small>до '+dt(p.blocked_until)+'</small>':''}</td>
+ <td>${p.makes}</td><td>${p.reps}</td><td>${p.strikes_14d}</td><td>${p.open_flags}</td><td>${dt(p.created_at)}</td><td>${dt(p.last_seen_at)}</td>
+ <td>${p.status==='blocked'?`<button class="btn" onclick="blk('${p.id}',false)">Разблокировать</button>`:`<button class="btn red" onclick="blk('${p.id}',true)">Блокировать</button>`}</td></tr>`).join('')}</table>`}
+async function blk(id,b){const h=b?prompt('На сколько часов? Пусто = бессрочно','24'):null;if(b&&h===null)return;const note=prompt('Комментарий (необязательно)')||null;
+ await q(sb.rpc('admin_set_block',{p_player:id,p_block:b,p_hours:b&&h?parseInt(h,10):null,p_note:note}));show()}
+async function flags(){const F=await q(sb.from('flags').select('*,players(nickname,status)').order('at',{ascending:false}).limit(300));
+ $('m').innerHTML=`<table><tr><th>Когда</th><th>Игрок</th><th>Что</th><th>Детали</th><th>Статус</th><th></th></tr>${F.map(f=>`<tr><td>${dt(f.at)}</td><td><b>${esc(f.players?.nickname)}</b> <span class="st-${f.players?.status}">${f.players?.status||''}</span></td>
+ <td>${TYPE[f.type]||esc(f.type)}</td><td class="mu">${esc(JSON.stringify(f.details))}</td><td>${f.status}</td>
+ <td>${f.status==='new'?`<button class="btn" onclick="rev(${f.id},'ok')">Всё честно</button> <button class="btn red" onclick="rev(${f.id},'rejected')">Мухлёж</button>`:''}</td></tr>`).join('')}</table>`}
+async function rev(id,s){await q(sb.rpc('admin_review_flag',{p_flag:id,p_status:s}));show()}
+async function limits(){const L=await q(sb.from('limits').select('*').order('key')),A=await q(sb.from('age_limits').select('*'));
+ const G=[['g6','6–8'],['g9','9–10'],['g11','11–14'],['g15','15–18']],K=[['shot','Броски (попадания)'],['drib','Дриблинг (повторения)'],['str','Сила (повторения)']];
+ const cell=(g,k,f)=>{const r=A.find(x=>x.age_group===g&&x.kind===k)||{};return `<input id="A_${g}_${k}_${f}" value="${r[f]??''}" size="5">`};
+ $('m').innerHTML=`<div class="card"><b>Лимиты по возрасту</b> <span class="mu">— за одну запись / за день</span><table><tr><th></th>${G.map(g=>`<th>${g[1]} лет</th>`).join('')}</tr>
+ ${K.map(([k,n])=>`<tr><td>${n}</td>${G.map(([g])=>`<td>${cell(g,k,'entry_limit')} / ${cell(g,k,'day_limit')}</td>`).join('')}</tr>`).join('')}</table>
+ <button class="btn or" onclick="saveAge()">Сохранить лимиты по возрасту</button></div><div style="height:12px"></div>`+`<table><tr><th>Параметр</th><th>Значение</th><th></th></tr>${L.map(l=>`<tr><td><b>${esc(l.note||l.key)}</b><br><small class="mu">${l.key}</small></td><td><input id="L_${l.key}" value="${l.value}" size="6"></td><td><button class="btn" onclick="setL('${l.key}')">Сохранить</button></td></tr>`).join('')}</table>
+ <p class="mu">Лимиты проверяет сервер. Офлайн-приложение использует свои значения до следующего обновления.</p>`}
+async function saveAge(){for(const g of['g6','g9','g11','g15'])for(const k of['shot','drib','str']){
+  const e=parseInt($(`A_${g}_${k}_entry_limit`).value,10),d=parseInt($(`A_${g}_${k}_day_limit`).value,10);
+  await q(sb.from('age_limits').update({entry_limit:e,day_limit:d}).eq('age_group',g).eq('kind',k))}
+ await q(sb.from('admin_audit').select('id').limit(1));show()}
+async function setL(k){await q(sb.rpc('admin_set_limit',{p_key:k,p_value:parseInt($('L_'+k).value,10)}));show()}
+async function ex(){const E=await q(sb.from('exercises').select('*').order('grp').order('level'));
+ $('m').innerHTML=E.length?`<table><tr><th>Ключ</th><th>Группа</th><th>Уровень</th><th>Лимит записи</th><th>Лимит дня</th><th>Возраст</th><th>Активно</th></tr>${E.map(e=>`<tr><td>${esc(e.key)}</td><td>${e.grp}</td><td>${e.level}</td><td>${e.entry_limit??'общий'}</td><td>${e.day_limit??'общий'}</td><td>${e.min_age}–${e.max_age}</td><td>${e.active?'да':'нет'}</td></tr>`).join('')}</table>`:'<div class="card mu">Справочник упражнений пуст — заполняется миграцией seed.</div>'}
+async function audit(){const A=await q(sb.from('admin_audit').select('*').order('at',{ascending:false}).limit(200));
+ $('m').innerHTML=`<table><tr><th>Когда</th><th>Действие</th><th>Цель</th><th>Детали</th></tr>${A.map(a=>`<tr><td>${dt(a.at)}</td><td>${esc(a.action)}</td><td class="mu">${esc(a.target)}</td><td class="mu">${esc(JSON.stringify(a.details))}</td></tr>`).join('')}</table>`}
+async function errors(){const E=await q(sb.from('error_log').select('*').order('at',{ascending:false}).limit(200));
+ $('m').innerHTML=E.length?`<table><tr><th>Когда</th><th>Версия</th><th>Ошибка</th></tr>${E.map(e=>`<tr><td>${dt(e.at)}</td><td>${esc(e.app_version)}</td><td>${esc(e.message)}</td></tr>`).join('')}</table>`:'<div class="card mu">Ошибок нет.</div>'}
+function costs(){$('m').innerHTML=`<div class="card"><h3>Расходы и нагрузка</h3><p>Тариф сейчас: <b>Free</b> (0 $). Лимиты Free: база 500 МБ, ~50 000 активных пользователей/мес, 1 ГБ файлов; проект засыпает после недели без активности.</p>
+<p>Точные цифры использования — в панели Supabase: <a style="color:var(--gr)" target="_blank" href="${esc(cfg.url?.replace('.supabase.co','').replace('https://','https://supabase.com/dashboard/project/'))}/settings/billing/usage">Usage</a>.</p><p class="mu">Переход на Pro (≈25 $/мес) — только по решению владельца.</p></div>`}
+init();
+</script></body></html>
