@@ -1346,7 +1346,7 @@ Object.assign(T,{
  link_parent:{r:'Это делает родитель. Почта родителя нигде не показывается, у игрока — только никнейм.',e:'A parent does this. The parent’s email is never shown; the player has only a nickname.',h:'הורה עושה זאת. המייל של ההורה לא מוצג, לשחקן יש רק כינוי.'},
  link_consent:{r:'Я родитель и согласен(на) на хранение результатов ребёнка',e:'I am the parent and agree to storing my child’s results',h:'אני ההורה ומסכים/ה לשמירת התוצאות של הילד/ה'},
  link_send:{r:'Получить код',e:'Get code',h:'לקבל קוד'},
- link_code_sent:{r:'Код отправлен на {e}. Введи его:',e:'Code sent to {e}. Enter it:',h:'הקוד נשלח אל {e}. הזינו אותו:'},
+ link_code_sent:{r:'Письмо отправлено на {e}. Открой ссылку из письма на этом устройстве — или введи код, если он есть в письме:',e:'Email sent to {e}. Open the link from it on this device — or enter the code if the email has one:',h:'נשלח מייל אל {e}. פתחו את הקישור במכשיר הזה — או הזינו את הקוד אם יש:'},
  link_verify:{r:'Подтвердить',e:'Confirm',h:'לאשר'},
  link_err_form:{r:'Впиши почту и отметь согласие',e:'Enter an email and tick the consent',h:'הזינו מייל וסמנו הסכמה'},
  link_err_net:{r:'Нет связи. Попробуй позже',e:'No connection. Try later',h:'אין חיבור. נסו מאוחר יותר'},
@@ -1926,12 +1926,9 @@ const ACT={
  linkStart(){V.modal={type:'link',step:'email'};render()},
  async linkSend(){const e=document.getElementById('lemail').value.trim(),c=document.getElementById('lcons').checked;
   if(!/^\S+@\S+\.\S+$/.test(e)||!c){V.modal={type:'link',step:'email',err:t('link_err_form')};render();return}
-  try{await sbFetch('/auth/v1/otp',{email:e,create_user:true},false);V.modal={type:'link',step:'code',email:e};render()}catch(x){V.modal={type:'link',step:'email',err:t('link_err_net')};render()}},
+  try{const back=location.href.split('#')[0];await sbFetch('/auth/v1/otp?redirect_to='+encodeURIComponent(back),{email:e,create_user:true},false);SY.pending=e;sySave();V.modal={type:'link',step:'code',email:e};render()}catch(x){V.modal={type:'link',step:'email',err:t('link_err_net')};render()}},
  async linkVerify(){const m=V.modal,code=document.getElementById('lcode').value.trim();
-  try{const j=await sbFetch('/auth/v1/verify',{type:'email',email:m.email,token:code},false);sbTok(j);
-   const by=new Date().getFullYear()-(D.profile.age||10);
-   SY.player=await sbFetch('/rest/v1/rpc/register_player',{p_nickname:D.profile.nick,p_birth_year:by,p_lang:L(),p_consent_version:SB.consent});sySave();
-   await pushAll(true);V.modal=null;toast(t('linked'))}
+  try{const j=await sbFetch('/auth/v1/verify',{type:'email',email:m.email,token:code},false);sbTok(j);await finishLink()}
   catch(x){V.modal={...m,err:/nickname_taken/.test(x.message)?t('link_err_nick'):t('link_err_code')};render()}},
  toggleMed(){V.open=V.open||{};V.open.med=true;render();document.getElementById('medcard')?.scrollIntoView({behavior:'smooth',block:'start'})},
  goDrib(){V.cat='drib';V.tab='coach';V.stack=[];render(true)},
@@ -1987,7 +1984,7 @@ window.addEventListener('popstate',()=>{});
 
 // ---------- Онлайн (Supabase): привязка аккаунта родителя, перенос старых записей, отправка новых ----------
 // Пока SB.url пустой — всё работает офлайн, кнопка привязки не показывается. Ключ anon публичный; service_role сюда НЕЛЬЗЯ.
-const SB={url:'/*SB_URL*/',key:'/*SB_ANON*/',consent:'v1'};
+const SB={url:'https://drbaocgbaklselltcpnn.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyYmFvY2diYWtsc2VsbHRjcG5uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NjY0OTUsImV4cCI6MjExMzU0MjQ5NX0.qPfBfjn1ulVNR4j_pHKBluMvaU1VS7dIm4D4e5vorag',consent:'v1'};
 const SKEY='buzzer_shots_sync_v1';
 const sbOn=()=>/^https:\/\//.test(SB.url)&&SB.key.length>20;
 let SY={};try{SY=JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){}
@@ -2010,12 +2007,19 @@ async function pushAll(imp){
  for(const x of[...S,...R])SY.sent[x.client_id]=1;sySave();
  if(res&&res.status==='blocked'&&res.blocked_until){D.blockUntil=Math.max(D.blockUntil,new Date(res.blocked_until).getTime());save()}
 }
+async function finishLink(){const by=new Date().getFullYear()-(D.profile.age||10);
+ SY.player=await sbFetch('/rest/v1/rpc/register_player',{p_nickname:D.profile.nick,p_birth_year:by,p_lang:L(),p_consent_version:SB.consent});delete SY.pending;sySave();
+ await pushAll(true);V.modal=null;toast(t('linked'))}
+async function linkFromUrl(){const h=new URLSearchParams(location.hash.slice(1));if(!h.get('access_token')||!sbOn()||!D.profile)return;
+ sbTok({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600});history.replaceState(null,'',location.href.split('#')[0]);
+ if(!SY.player){try{await finishLink()}catch(x){V.modal={type:'link',step:'email',err:/nickname_taken/.test(x.message)?t('link_err_nick'):x.message};render()}}}
 const pushSoon=()=>{clearTimeout(pushSoon.t);pushSoon.t=setTimeout(()=>pushAll(false).catch(()=>{}),1500)};
 window.addEventListener('online',pushSoon);
 const _save=save;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&CAM){camStop();if(V.modal?.type==='cam'){V.modal=null;render()}}});
 syncAv(false);
 if(sbOn()&&SY.player)pushSoon();
+linkFromUrl();
 render(true);
 
 </script>
