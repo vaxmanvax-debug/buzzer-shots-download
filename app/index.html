@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" id="vp"><script>/* Планшет: всё приложение увеличивается под экран, на телефоне — как было. */
+(function(){function fit(){var w=screen.width,h=screen.height,sh=Math.min(w,h),vp=document.getElementById('vp');if(!vp)return;
+var cw=(Math.abs(window.orientation||0)===90||w>h)?Math.max(w,h):Math.min(w,h);
+if(sh>=600){var k=Math.min(sh/480,2.2);vp.setAttribute('content','width='+Math.round(cw/k)+', user-scalable=no');document.documentElement.classList.add('tablet')}
+else vp.setAttribute('content','width=device-width, initial-scale=1')}
+fit();window.addEventListener('orientationchange',function(){setTimeout(fit,200)});window.addEventListener('resize',function(){clearTimeout(window.__f);window.__f=setTimeout(fit,200)})})();</script>
+<title>BUZZER SHOTS — тест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--font:Rubik,Roboto,"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;--bg:#1A1D1F;--card:#272B2E;--line:#3A4045;--or:#FF821C;--gr:#C4FF45;--mu:#A9B0B5;--red:#FF3B3B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0f1112;color:#fff;font:16px/1.5 var(--font);overflow-x:clip}
+#app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+.screen{padding:12px 16px 28px}.screen.hasnav{padding-bottom:96px}
+h1,.brand,.big,.bignum,.sn,.bnum,.badge{font-family:var(--font);font-weight:700}
+h1,h2,b,.big,.ttl,.goal,.main-btn,.chip,.backbtn,.lvl,.dayh,.say{font-weight:700!important;letter-spacing:normal}
+.logoimg{display:block;margin:6px auto 0;width:min(86%,340px);height:auto}
+.brand{color:var(--gr);font-size:22px;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gr);outline-offset:2px}
+.top{display:flex;align-items:center;min-height:48px;margin-bottom:6px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:56px;margin:-12px -16px 8px;padding:4px 12px}
+.tb-side{display:flex}.tb-title{text-align:center;justify-self:center}.ttl{font-family:var(--font);font-weight:700;font-size:19px;color:var(--gr)}
+.brand{display:inline-flex;align-items:center;white-space:nowrap}.lball{width:.78em;height:.78em;margin:0 .02em;flex:none;transform:translateY(-.02em)}
+.galnav{display:flex;justify-content:space-between;width:100%}.galnav .hide{visibility:hidden}
+.cropbox{width:240px;height:240px;margin:0 auto;touch-action:none;cursor:grab}.cropsvg{width:100%;height:100%}
+.ava{background:none;border:0;padding:0}.avacol{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:104px}.photobtn{font-size:12px;line-height:1.2;padding:6px 8px;min-height:44px;width:100%;border-color:var(--or);color:var(--or)}
+.sheet>.backbtn{align-self:flex-start}.prof{gap:12px}
+.exbtn{background:none;border:0;padding:4px;min-width:72px;min-height:72px}.exbtn img{width:64px;height:64px}.ex3{gap:22px}.bigmedal{display:block;width:min(70vw,260px);height:auto;margin:6px auto}
+.main{display:flex;flex-direction:column;gap:12px}
+.c{text-align:center}.mu{color:var(--mu)}.small{font-size:13px}.gr{color:var(--gr)}.or{color:var(--or)}.b{font-weight:700}.red{color:var(--red);letter-spacing:1px}
+.big{font-size:19px;font-weight:700}.bignum{font-size:34px;font-weight:700;color:var(--gr)}
+.backbtn{background:none;border:0;color:var(--or);font-size:17px;font-weight:700;padding:10px 4px;min-height:48px}
+[dir=rtl] .arr{display:inline-block;transform:scaleX(-1)}
+.ghost{background:none;border:2px solid var(--line);border-radius:16px;padding:12px 16px;font-weight:700;min-height:52px}
+.wide{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.rowdir{flex-direction:row;gap:6px}
+.main-btn{background:var(--or);color:#1A1D1F;border:0;border-radius:18px;min-height:60px;font-family:var(--font);font-weight:700;font-size:17px;width:100%;padding:10px}
+.big-btn{background:var(--card);border:2px solid var(--line);border-radius:18px;min-height:64px;font-size:22px;font-weight:700;width:100%}
+.big-btn.on{border-color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips.c{justify-content:center}
+.chip{background:none;border:2px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;min-height:46px}
+.chip.on{background:var(--or);border-color:var(--or);color:#1A1D1F}.big-chip{font-size:16px;padding:12px 18px}
+.card{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;border:0;text-align:start;width:100%}
+.card.c{align-items:center;text-align:center}.orb{border:2px solid var(--or)}.grb{border:2px solid var(--gr);background:rgba(196,255,69,.08)}.grb b{color:var(--gr)}
+.tapcard{cursor:pointer}.tapcard .link{color:var(--or);font-weight:700}
+.lbl2{font-weight:700;color:var(--gr)}
+.note{background:#23272A;border-radius:14px;padding:10px 12px;font-size:14px}
+.center{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:24px;text-align:center}
+.col{display:flex;flex-direction:column;gap:12px;width:100%}
+.logo{width:180px;height:180px;border-radius:24px}
+.lbl{display:flex;flex-direction:column;gap:6px;text-align:start;color:var(--mu)}
+.inp{background:#23272A;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:18px;color:#fff;width:100%}
+.err{color:#FF6B6B;min-height:1.2em;font-size:14px}
+.goal{color:var(--gr);font-family:var(--font);font-weight:700;font-size:18px;text-align:center}
+.ball{display:block;margin:0 auto;max-width:100%;height:auto}.bnum{font-weight:700;fill:#fff;stroke:#1A1D1F;stroke-width:3px;paint-order:stroke}.bsub{font-weight:700;fill:#fff;stroke:#1A1D1F;stroke-width:1.5px;paint-order:stroke}
+.courtwrap{width:calc(100% + 32px);margin:0 -16px}.court{width:100%;height:auto;display:block;border-radius:12px}
+.rimlbl{font-weight:700;font-family:var(--font)}
+.spot{cursor:pointer;-webkit-tap-highlight-color:transparent}.spot:active circle:not(.hit){filter:brightness(1.4)}.hit{pointer-events:all}.sn{font-weight:700}
+.pulse{animation:pl 1.2s ease-in-out infinite}@keyframes pl{50%{opacity:.25}}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--mu);min-height:58px}
+nav button span{display:flex;align-items:center;justify-content:center;width:56px;height:32px;border-radius:999px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--gr)}nav button.on span{background:var(--or);color:#1A1D1F}
+.stepper{display:flex;align-items:center;justify-content:center;gap:16px}
+.round{width:60px;height:60px;border-radius:50%;border:0;font-size:30px;font-weight:700}.minus{background:#3A4045}.plus{background:var(--or);color:#1A1D1F}
+.num{width:110px;text-align:center;font-family:var(--font);font-size:36px;font-weight:700;color:var(--gr);background:#23272A;border:2px solid var(--line);border-radius:16px;padding:6px}
+.link-btn{background:none;border:2px dashed var(--or);border-radius:14px;color:var(--or);font-weight:700;min-height:50px;padding:8px}
+.lvl{color:var(--gr);font-family:var(--font);font-weight:700;font-size:15px;margin-top:6px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:0;border-radius:16px;padding:14px;text-align:start;min-height:64px;width:100%}
+.rt{flex:1;display:flex;flex-direction:column;gap:2px}
+.badge{background:var(--or);color:#1A1D1F;border-radius:12px;padding:6px 12px;font-weight:700}
+.gal{display:flex;flex-direction:column;gap:8px;align-items:center}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;scrollbar-width:none;border-radius:16px}.car::-webkit-scrollbar{display:none}
+.car figure{flex:0 0 100%;margin:0;scroll-snap-align:start;background:#23272A;position:relative}.car .ovl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.car img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.cap{font-size:15px;text-align:center}.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--or);width:20px;border-radius:4px}
+.next-btn.hide{visibility:hidden}
+.say{background:var(--or);color:#1A1D1F;border-radius:16px;padding:14px;text-align:center;font-family:var(--font);font-weight:700;font-size:18px}
+ol,ul{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px}
+.vid{color:#fff;text-decoration:none;text-align:center}.vid small{font-size:12px}
+.medals3{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.medal{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mwrap{position:relative;width:84px;height:84px}.mwrap img{position:absolute;inset:0;width:100%;height:100%}
+.mbase{filter:grayscale(1) brightness(.35)}.lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;text-shadow:0 0 6px #000}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.day{display:flex;flex-direction:column;gap:6px}.dayh{font-family:var(--font);font-weight:700;color:var(--gr);margin-top:8px}
+.sec{font-weight:700;color:var(--or);font-size:14px}
+.rec{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:0;border-radius:14px;padding:12px 14px;text-align:start;min-height:52px;width:100%}
+.prof{flex-direction:row;align-items:center;gap:14px}.ava{cursor:pointer;flex:none}.pinfo{display:flex;flex-direction:column;gap:2px}
+.sk{border-top:1px solid var(--line);padding-top:8px}.row2{display:flex;justify-content:space-between;gap:8px}
+.bar{height:8px;background:#3A4045;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gr)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcell{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:4px}.mcell img{width:76px;height:76px}.mcell small{font-size:12px;color:var(--mu)}
+.howm{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.example{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px dashed var(--line);border-radius:12px;padding:10px}.ex3{display:flex;gap:16px;justify-content:center}.ex3 img{width:64px;height:64px}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.setrow:last-child{border:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--bg);width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto}
+.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#fff;color:#1A1D1F;font-weight:700;padding:12px 18px;border-radius:14px;z-index:30;max-width:90%;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.homebtns{margin-top:10px}.homebtns .big-btn{margin:0}
+.profc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.avabig{background:none;border:0;padding:0;cursor:pointer}.bigav{width:170px;height:170px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.profc .nick{font-size:26px;font-weight:800;line-height:1.1;word-break:break-word}
+.avthumb{width:52px;height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:center}.avthumb img{max-width:52px;max-height:52px;object-fit:contain}
+.lockav img,.sil{filter:brightness(0) opacity(.35)}
+.avw .mbase,.avw .mfill{object-fit:contain}
+.sphoto{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#23272A}
+.avgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.avcell{display:flex;flex-direction:column;align-items:center;gap:3px;background:#1A1D1F;border:2px solid #2E3337;border-radius:14px;padding:8px 4px;color:inherit;font:inherit;cursor:pointer}
+.avcell img{width:100%;aspect-ratio:1;object-fit:contain}.avcell.on{border-color:#C4FF45}.avcell b{font-size:13px;color:#C4FF45}
+.avcell.locked b{color:#9AA3A8;font-weight:600}.lockwrap{position:relative;width:100%}.lockwrap .lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.avrow{display:flex;align-items:center;gap:12px;width:100%;color:inherit;font:inherit;cursor:pointer;text-align:start}.avrow.on{border:2px solid #C4FF45}.avph{flex:0 0 64px}.avrow b{flex:1}
+.newav .bigav{width:210px;height:210px;margin:6px auto}.confetti{font-size:28px;letter-spacing:8px}
+.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.honest{background:#2A2418;border:1px solid #FF821C55;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35;text-align:center;margin:8px 0}.red{color:#FF5A5A}
+.trio{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:8px;width:100%}
+.trio .side{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.trio .side small{font-size:12px;color:#9AA3A8}.trio .avabig{position:relative;display:flex;flex-direction:column;align-items:center}
+.trio .bigav{width:100%;max-width:170px;height:auto;aspect-ratio:1}.bigav.dim{opacity:.35}.trio .pick{position:absolute;bottom:6px;background:#1A1D1F;border:1px solid #C4FF45;color:#C4FF45;border-radius:12px;padding:2px 10px;font-size:13px}
+.medside{position:relative}.medside img{width:64px;height:64px;object-fit:contain}.medside img+img{margin-top:-30px;margin-left:30px;width:52px;height:52px}
+.acc{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;color:#fff;font:inherit;font-weight:700;font-size:17px;padding:4px 0 8px;cursor:pointer;text-align:start}
+.acc .pm{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:2px solid #FF821C;color:#FF821C;font-size:22px;line-height:1;flex:0 0 34px}
+.acc.on>span,.acc:hover>span{color:#FF821C}.acc.on .pm{background:#FF821C;color:#1A1D1F}
+.camwrap{border-radius:14px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:55vh;margin:8px auto}.camwrap video{width:100%;height:100%;object-fit:cover}.camwrap video.mirror{transform:scaleX(-1)}
+[hidden]{display:none!important}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.pair .chip{margin:0;width:100%;justify-content:center;min-height:44px}
+.wall .slots{display:grid;grid-template-columns:repeat(2,40px);gap:6px}.wall .slots img,.wall .slots i{width:40px;height:40px;border-radius:50%;object-fit:contain;display:block}
+.wall .slots i{border:2px dashed #3A4045;background:#1A1D1F}.trio .bigav{max-width:190px}
+.cups{display:inline-flex;align-items:flex-end;gap:2px}
+/* Фон «мокрый асфальт»: бесшовная плитка 256×256 с крапинками + лёгкий блик сверху */
+:root{--asph:url(data:image/webp;base64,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)}
+body{background:#14171a var(--asph) repeat;background-size:256px}
+#app{background:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.06),transparent 60%),var(--asph) repeat;background-size:auto,256px;box-shadow:0 0 40px #0008}
+.topbar{background:rgba(20,23,26,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card{box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.pair .chip{white-space:nowrap;font-size:15px}
+/* Разметка площадки: белая краска. Нижняя панель — как широкая белая линия, карточки обведены «линией» */
+:root{--paint:#F3F1EA}
+nav{background:var(--paint);border-top:0;box-shadow:0 -3px 12px rgba(0,0,0,.45)}
+nav button{color:#4A5057}nav button.on{color:#E06A00}nav button.on span{background:var(--or);color:#14171a}
+.card{background:rgba(32,36,39,.78);border:2px solid rgba(243,241,234,.85);backdrop-filter:blur(2px)}
+.honest{border:2px solid var(--or)}
+.row{background:rgba(32,36,39,.78);border:2px solid rgba(243,241,234,.55)}
+.chip,.ghost,.big-btn{border-color:rgba(243,241,234,.7)}
+.nickrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%}
+.cupw,.ringw{display:flex;align-items:flex-end;gap:2px}.cupw{justify-content:flex-end}.ringw{justify-content:flex-start}
+svg.lk{opacity:.5;filter:grayscale(1)}
+.trio .wall{background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(0,0,0,.25) 13px 15px),repeating-linear-gradient(90deg,#5b3a2a 0 28px,#4d3123 28px 30px);border:2px solid rgba(243,241,234,.85)!important;border-radius:12px!important;padding:6px 6px 8px!important}
+.wall .wt{font-size:11px;font-weight:800;color:#F3F1EA;background:#1A1D1F;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.wall .slots{grid-template-columns:repeat(2,36px)!important;gap:5px!important}.wall .slots img,.wall .slots i{width:36px!important;height:36px!important}
+.wall .slots i{background:rgba(20,23,26,.75)!important;border-color:rgba(243,241,234,.35)!important}
+.wall small{color:#F3F1EA!important}
+/* ===== Стена почёта: тёмное дерево, латунь, гвозди, полка, шкатулка ===== */
+.hof{position:relative;overflow:hidden;padding:16px 12px 12px!important;gap:6px!important;border:3px solid transparent!important;
+ background:
+  linear-gradient(180deg,rgba(255,220,150,.10),transparent 35%) padding-box,
+  repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 1px 58px) padding-box,
+  repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px) padding-box,
+  linear-gradient(180deg,#3b2416,#2a190f 60%,#22140c) padding-box,
+  linear-gradient(135deg,#f6dc8a,#a9782b 30%,#ffe9a6 50%,#9c6b22 70%,#f2d27a) border-box!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.55)!important}
+.hof::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 28%,rgba(255,214,140,.18),transparent 70%)}
+.plaque{align-self:center;display:flex;align-items:center;gap:8px;padding:5px 14px;border-radius:6px;
+ background:linear-gradient(180deg,#ffe7a3,#c9973f 55%,#a8762a);color:#3a2410;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+ box-shadow:0 2px 0 #6b4718,0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 #fff6d0}
+.plaque i{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#7a5520);box-shadow:inset 0 0 1px #000}
+.hof .trio{grid-template-columns:1fr 1.35fr 1fr;align-items:center;margin-top:4px}
+.frame{background:none;border:0;padding:0;cursor:pointer}
+.frame .fr{display:block;padding:6px;border-radius:10px;background:linear-gradient(135deg,#ffe9a6,#b8862f 40%,#7a5520 60%,#f2d27a);
+ box-shadow:0 6px 12px rgba(0,0,0,.55),inset 0 0 0 2px #5b3d14,inset 0 0 0 4px #e6c46a}
+.frame .fr svg{display:block;background:#1a120b;border-radius:6px}
+.avabig .spot{position:absolute;inset:-6% 0 auto 0;height:100%;background:radial-gradient(closest-side,rgba(255,230,170,.22),transparent);pointer-events:none}
+.hof .bigav{filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+.hof .wall{background:none!important;border:0!important;padding:0!important}
+.hof .wall .slots{display:grid;grid-template-columns:repeat(2,40px);gap:8px 8px}
+.hang{position:relative;display:flex;flex-direction:column;align-items:center;width:40px;padding-top:12px}
+.hang .nail{position:absolute;top:0;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#666 70%);box-shadow:0 1px 2px #000}
+.hang .rib{position:absolute;top:4px;width:18px;height:12px;background:linear-gradient(90deg,#c62828 0 33%,#f5f5f5 33% 66%,#1565c0 66%);clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.9}
+.hang img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+.hang i{width:34px;height:34px;border-radius:50%;border:2px dashed rgba(255,230,170,.35);background:rgba(0,0,0,.25)}
+.hang:has(i) .rib{opacity:.25}
+.starsl{font-weight:800;font-size:16px;text-shadow:0 1px 2px #000}
+.hof .nick{font-size:28px;text-shadow:0 2px 4px #000;margin-top:-2px}
+.hof .nickrow{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:end;margin-top:2px}
+.shelf{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 4px}
+.cupset{display:flex;align-items:flex-end;gap:6px;position:relative;z-index:1;margin-bottom:-2px}
+.cupset svg{filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}
+.shelf .board{display:block;width:100%;height:9px;border-radius:2px;background:linear-gradient(180deg,#8a5a34,#5c3a1f);box-shadow:0 5px 8px rgba(0,0,0,.6),inset 0 1px 0 #b07a4a}
+.ringbox{position:relative;display:flex;flex-direction:column;align-items:center}
+.ringbox .lid{width:92%;height:16px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#7b1430,#4a0a1c);transform:perspective(80px) rotateX(35deg);transform-origin:bottom;box-shadow:inset 0 2px 0 #a4234a}
+.ringbox .velvet{display:flex;justify-content:center;align-items:flex-end;gap:4px;width:100%;padding:6px 4px 5px;border-radius:3px 3px 8px 8px;
+ background:radial-gradient(120% 90% at 50% 0,#3d0a1a,#22050e);border:2px solid #6b1029;box-shadow:0 5px 8px rgba(0,0,0,.6)}
+.hof .pair .chip{background:rgba(20,12,6,.55);border-color:rgba(246,220,138,.7)}
+.pmeta{font-size:12.5px;color:#d9c7a6;text-align:center;opacity:.9}
+.hof svg.lk{opacity:.7;filter:grayscale(1) brightness(1.3)}
+/* тёмное золото */
+.hof{border:3px solid transparent!important;background:
+  radial-gradient(70% 50% at 50% 22%,rgba(255,226,150,.22),transparent 70%) padding-box,
+  repeating-linear-gradient(100deg,rgba(255,240,200,.035) 0 1px,transparent 1px 4px) padding-box,
+  linear-gradient(160deg,#5a4214 0%,#3d2c0b 35%,#2a1e07 65%,#4a3610 100%) padding-box,
+  linear-gradient(135deg,#fff0b0,#b8862f 25%,#6e4c12 45%,#ffe08a 60%,#8a6218 80%,#f6d77c) border-box!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,230,160,.25),inset 0 0 50px rgba(0,0,0,.5)!important}
+.hof::after{content:"";position:absolute;inset:6px;border:1px solid rgba(240,200,110,.35);border-radius:12px;pointer-events:none}
+.hof::before{background:none}
+.plaque{background:linear-gradient(180deg,#fff0b5,#d9a74a 45%,#9b6a1d 100%);border:1px solid #6b4a12}
+.shelf .board{background:linear-gradient(180deg,#e9c46a,#8a6218 60%,#5e410e);box-shadow:0 5px 8px rgba(0,0,0,.6),inset 0 1px 0 #fff0b0}
+.hof .pair .chip{background:linear-gradient(180deg,rgba(90,66,20,.75),rgba(40,28,8,.8));border-color:#d9b05a;color:#f7dc8d}
+.starsl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:-4px}
+.starsl b{font-size:30px;font-weight:900;color:#ffe08a;text-shadow:0 2px 0 #5a3a0c,0 0 12px rgba(255,200,80,.5)}
+.bigstar{filter:drop-shadow(0 0 10px rgba(255,200,80,.55)) drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+.pmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#ecd59a;opacity:1;padding:6px 4px 0;border-top:1px solid rgba(240,200,110,.3)}
+.pmeta .pm2{font-weight:800;color:#ffe08a}.pmeta i{font-style:normal;color:#ffc93c}
+.pnote{text-align:center;font-size:12px;color:#d9be7c;font-weight:700}
+/* нижнее меню везде, компактнее */
+.screen.hasnav{padding-bottom:76px}
+nav{padding:3px 4px calc(3px + env(safe-area-inset-bottom));z-index:15}
+nav button{min-height:46px;font-size:11.5px;gap:1px}
+nav button span{width:46px;height:26px}nav svg{width:19px;height:19px}
+.toast{bottom:84px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// Уроки. Тексты на трёх языках: r — русский, e — English, h — עברית.
+// fr — кадры по порядку: [файл в img/, подпись]. v — видео: [ссылка, источник].
+const yt=id=>'https://www.youtube.com/watch?v='+id;
+const LESSONS=[
+// ===== БРОСКИ =====
+{key:'set_shot',g:'shot',lvl:1,spot:3,kinds:['set'],
+ t:{r:'Бросок с места',e:'Set shot',h:'זריקה מהמקום'},
+ where:{r:'Точка 3 — близко, прямо перед кольцом.',e:'Spot 3 — close, right in front of the hoop.',h:'נקודה 3 — קרוב, ממש מול הסל.'},
+ say:{r:'Ноги, тело, бросок, рука',e:'Legs, body, shoot, hand',h:'רגליים, גוף, זריקה, יד'},
+ beg:{r:'Говори вслух: «Ноги, тело, бросок, рука». Сначала делай каждое движение медленно. Потом собери всё в один бросок.',
+      e:'Say it out loud: “Legs, body, shoot, hand”. First do each move slowly. Then put it all into one shot.',
+      h:'תגידו בקול: „רגליים, גוף, זריקה, יד”. קודם כל תנועה לאט. אחר כך הכול בזריקה אחת.'},
+ steps:{r:['Ноги — стопы на ширине плеч. Колени мягкие.','Тело — мяч над плечом. Локоть под мячом.','Бросок — толкни ногами и выпрямись.','Рука — оставь её наверху, пока мяч летит.'],
+        e:['Legs — feet apart like your shoulders. Soft knees.','Body — ball above your shoulder. Elbow under the ball.','Shoot — push with your legs and stand tall.','Hand — keep it up while the ball flies.'],
+        h:['רגליים — כפות הרגליים ברוחב הכתפיים. ברכיים רכות.','גוף — הכדור מעל הכתף. המרפק מתחת לכדור.','זריקה — דוחפים ברגליים ומתיישרים.','יד — נשארת למעלה כשהכדור עף.']},
+ tip:{r:'Толкаешь двумя руками или прыгаешь вперёд? Подойди ближе.',e:'Pushing with two hands or jumping forward? Move closer.',h:'דוחפים בשתי ידיים או קופצים קדימה? תתקרבו.'},
+ fr:[['set_shot_1',{r:'Ноги — стойка, мяч у груди',e:'Legs — stance, ball at chest',h:'רגליים — עמידה, כדור ליד החזה'}],
+     ['set_shot_2',{r:'Тело — мяч над плечом, локоть под мячом',e:'Body — ball above shoulder, elbow under ball',h:'גוף — כדור מעל הכתף, מרפק מתחת'}],
+     ['set_shot_3',{r:'Бросок — ноги и тело выпрямляются',e:'Shoot — legs and body stand tall',h:'זריקה — הרגליים והגוף מתיישרים'}],
+     ['set_shot_4',{r:'Рука — наверху, кисть мягко вниз',e:'Hand — up, wrist soft and down',h:'יד — למעלה, שורש כף היד רך ולמטה'}]],
+ v:[[yt('lIezoHBdF-k'),'Jr. NBA · Form Shooting']]},
+
+{key:'bank_shot',g:'shot',lvl:1,spot:4,kinds:['set'],
+ t:{r:'Бросок от щита с места',e:'Bank shot',h:'זריקה מהקרש'},
+ where:{r:'Точка 4 — сбоку, под 45° к кольцу. Потом с другой стороны, точка 2.',e:'Spot 4 — on the side, at 45° to the hoop. Then the other side, spot 2.',h:'נקודה 4 — מהצד, ב-45° לסל. אחר כך מהצד השני, נקודה 2.'},
+ say:{r:'Смотрю в угол — бросаю в щит',e:'Eyes on the corner — shoot off the board',h:'עיניים לפינה — זורקים לקרש'},
+ steps:{r:['Встань сбоку, под 45° к кольцу.','Найди глазами верхний угол квадрата на щите.','Брось с места: мяч бьёт в этот угол и падает в кольцо.','Оставь руку после броска.'],
+        e:['Stand on the side, at 45° to the hoop.','Find the top corner of the box on the board.','Shoot: the ball hits that corner and drops in.','Hold your hand up after the shot.'],
+        h:['עומדים מהצד, ב-45° לסל.','מוצאים בעיניים את הפינה העליונה של הריבוע בקרש.','זורקים: הכדור פוגע בפינה ונופל לסל.','משאירים את היד אחרי הזריקה.']},
+ tip:{r:'Мяч бьётся о кольцо? Целься выше, в угол квадрата.',e:'Ball hits the rim? Aim higher, at the corner.',h:'הכדור פוגע בטבעת? מכוונים גבוה יותר, לפינה.'},
+ fr:[['bank_1',{r:'1. Стойка под 45°, взгляд на угол квадрата',e:'1. Stand at 45°, eyes on the corner',h:'1. עמידה ב-45°, עיניים לפינה'}],
+     ['bank_2',{r:'2. Мяч летит в угол квадрата и в кольцо',e:'2. The ball hits the corner and goes in',h:'2. הכדור פוגע בפינה ונכנס'}]],
+ v:[[yt('qVOHQWKjb9k'),'Jr. NBA · Block To Block Shooting Drill']]},
+
+{key:'layup_right',g:'shot',lvl:1,spot:5,kinds:['overhand','underhand'],hand:'right',
+ t:{r:'Два шага справа',e:'Two steps — right side',h:'צעד וחצי מימין'},
+ where:{r:'Справа, под 45° к кольцу. Начни на 2–3 шага дальше точки 5.',e:'On the right, at 45° to the hoop. Start 2–3 steps behind spot 5.',h:'מימין, ב-45° לסל. מתחילים 2–3 צעדים לפני נקודה 5.'},
+ say:{r:'Правая, левая, вверх правой!',e:'Right, left, up with right!',h:'ימין, שמאל, למעלה עם ימין!'},
+ beg:{r:'Включи режим зомби! Делай медленно, как будто ты зомби. Медленно — правый шаг. Медленно — левый толчок. Медленно — правое колено вверх. Справа бросай правой рукой.',
+      e:'Turn on zombie mode! Move slowly, like a zombie. Slow right step. Slow left jump. Slow right knee up. On the right, shoot with your right hand.',
+      h:'מפעילים מצב זומבי! זזים לאט, כמו זומבי. לאט — צעד ימין. לאט — קפיצה משמאל. לאט — ברך ימין למעלה. מימין זורקים ביד ימין.'},
+ steps:{r:['Первый шаг — правой ногой.','Второй шаг — левой ногой. Оттолкнись левой.','Правое колено вверх.','Брось правой рукой от щита, под 45°.'],
+        e:['First step — right foot.','Second step — left foot. Jump off your left.','Right knee up.','Shoot with your right hand off the board, at 45°.'],
+        h:['צעד ראשון — רגל ימין.','צעד שני — רגל שמאל. קופצים משמאל.','ברך ימין למעלה.','זורקים ביד ימין מהקרש, ב-45°.']},
+ tip:{r:'Путаешь ноги? «Правая — первая. Левая — толчок».',e:'Mixing up your feet? “Right goes first. Left jumps.”',h:'מתבלבלים ברגליים? „ימין ראשונה. שמאל קופצת.”'},
+ fr:[['layup_right_1',{r:'1. Первый шаг — правой',e:'1. First step — right',h:'1. צעד ראשון — ימין'}],
+     ['layup_right_2',{r:'2. Второй шаг — левой, толчок левой',e:'2. Second step — left, jump off left',h:'2. צעד שני — שמאל, קפיצה משמאל'}],
+     ['layup_right_3',{r:'3. Правое колено вверх, бросок правой от щита',e:'3. Right knee up, right hand off the board',h:'3. ברך ימין למעלה, זריקה בימין מהקרש'}]],
+ v:[[yt('3noGvqHdoRE'),'Jr. NBA · Fundamentals of Lay-Ups'],[yt('hI0aUdwBAqw'),'Jr. NBA · Layup Hi-Five Drill']]},
+
+{key:'layup_left',g:'shot',lvl:1,spot:1,kinds:['overhand','underhand'],hand:'left',
+ t:{r:'Два шага слева',e:'Two steps — left side',h:'צעד וחצי משמאל'},
+ where:{r:'Слева, под 45° к кольцу. Начни на 2–3 шага дальше точки 1.',e:'On the left, at 45° to the hoop. Start 2–3 steps behind spot 1.',h:'משמאל, ב-45° לסל. מתחילים 2–3 צעדים לפני נקודה 1.'},
+ say:{r:'Левая, правая, вверх левой!',e:'Left, right, up with left!',h:'שמאל, ימין, למעלה עם שמאל!'},
+ beg:{r:'Включи режим зомби! Делай медленно, как будто ты зомби. Медленно — левый шаг. Медленно — правый толчок. Медленно — левое колено вверх. Слева бросай левой рукой.',
+      e:'Turn on zombie mode! Move slowly, like a zombie. Slow left step. Slow right jump. Slow left knee up. On the left, shoot with your left hand.',
+      h:'מפעילים מצב זומבי! זזים לאט, כמו זומבי. לאט — צעד שמאל. לאט — קפיצה מימין. לאט — ברך שמאל למעלה. משמאל זורקים ביד שמאל.'},
+ steps:{r:['Первый шаг — левой ногой. Это важно!','Второй шаг — правой ногой. Оттолкнись правой.','Левое колено вверх.','Брось левой рукой от щита, под 45°.'],
+        e:['First step — left foot. This is important!','Second step — right foot. Jump off your right.','Left knee up.','Shoot with your left hand off the board, at 45°.'],
+        h:['צעד ראשון — רגל שמאל. זה חשוב!','צעד שני — רגל ימין. קופצים מימין.','ברך שמאל למעלה.','זורקים ביד שמאל מהקרש, ב-45°.']},
+ tip:{r:'Бросаешь правой? Без мяча покажи бросок левой рукой.',e:'Shooting with your right? Practice the left hand without a ball.',h:'זורקים בימין? מתרגלים את יד שמאל בלי כדור.'},
+ fr:[['layup_left_1',{r:'1. Первый шаг — левой',e:'1. First step — left',h:'1. צעד ראשון — שמאל'}],
+     ['layup_left_2',{r:'2. Второй шаг — правой, толчок правой',e:'2. Second step — right, jump off right',h:'2. צעד שני — ימין, קפיצה מימין'}],
+     ['layup_left_3',{r:'3. Левое колено вверх, бросок левой от щита',e:'3. Left knee up, left hand off the board',h:'3. ברך שמאל למעלה, זריקה בשמאל מהקרש'}]],
+ v:[[yt('3noGvqHdoRE'),'Jr. NBA · Fundamentals of Lay-Ups'],[yt('hI0aUdwBAqw'),'Jr. NBA · Layup Hi-Five Drill']]},
+
+{key:'overhand',g:'shot',lvl:2,spot:5,kinds:['overhand'],
+ t:{r:'Два шага — Layup overhand',e:'Overhand layup',h:'צעד וחצי — יד מלמעלה'},
+ where:{r:'Точки 1, 3, 5 — у кольца. Подход под 45°.',e:'Spots 1, 3, 5 — near the hoop. Come in at 45°.',h:'נקודות 1, 3, 5 — ליד הסל. מגיעים ב-45°.'},
+ say:{r:'Рука сверху — кистью в щит',e:'Hand on top — wrist to the board',h:'יד מלמעלה — שורש כף היד לקרש'},
+ steps:{r:['Справа: шаг правой, шаг левой и толчок левой.','Правое колено вверх.','Рука сверху: мяч на поднятой руке, чуть сбоку от головы.','Кисть мягко толкает мяч в щит, под 45°.','Слева всё зеркально: шаг левой, толчок правой, левое колено и левая рука.'],
+        e:['Right side: step right, step left, jump off left.','Right knee up.','Hand on top: ball on your raised hand, a bit to the side of your head.','Your wrist softly pushes the ball off the board, at 45°.','Left side is the mirror: step left, jump off right, left knee, left hand.'],
+        h:['מימין: צעד ימין, צעד שמאל וקפיצה משמאל.','ברך ימין למעלה.','יד מלמעלה: הכדור על יד מורמת, קצת בצד הראש.','שורש כף היד דוחף בעדינות לקרש, ב-45°.','משמאל הכול הפוך: צעד שמאל, קפיצה מימין, ברך שמאל ויד שמאל.']},
+ tip:{r:'Мяч летит сильно? Брось мягче, только кистью.',e:'Ball goes too hard? Softer — just the wrist.',h:'הכדור חזק מדי? רך יותר — רק שורש כף היד.'},
+ diff:{r:'Шаги как в «Двух шагах». Разница в руке: здесь рука сверху, мяч уходит с кисти в щит.',e:'Steps are the same. The difference is the hand: on top, the ball leaves your wrist to the board.',h:'הצעדים אותו דבר. ההבדל ביד: מלמעלה, הכדור יוצא משורש כף היד לקרש.'},
+ fr:[['overhand_1',{r:'1. Первый шаг — правой, мяч у пояса',e:'1. First step — right, ball at the waist',h:'1. צעד ראשון — ימין, כדור במותניים'}],
+     ['overhand_2',{r:'2. Шаг левой и толчок, мяч над правым плечом',e:'2. Left step and jump, ball above the right shoulder',h:'2. צעד שמאל וקפיצה, כדור מעל כתף ימין'}],
+     ['overhand_3',{r:'3. Рука сверху: ладонь к щиту, кисть толкает мяч в щит',e:'3. Hand on top: palm to the board, wrist pushes the ball',h:'3. יד מלמעלה: כף היד לקרש, שורש כף היד דוחף'}]],
+ v:[['https://www.youtube.com/watch?v=pYn3cfnEwUc',{r:'Смотри первый вариант — Overhand',e:'Watch the first one — Overhand',h:'צפו באפשרות הראשונה — Overhand'}]]},
+
+{key:'underhand',g:'shot',lvl:2,spot:5,kinds:['underhand'],
+ t:{r:'Два шага — Layup underhand',e:'Underhand layup',h:'צעד וחצי — יד מלמטה'},
+ where:{r:'Точки 1, 3, 5 — у кольца. Подход под 45°.',e:'Spots 1, 3, 5 — near the hoop. Come in at 45°.',h:'נקודות 1, 3, 5 — ליד הסל. מגיעים ב-45°.'},
+ say:{r:'Ладошка в небо — мяч скатывается',e:'Palm to the sky — the ball rolls off',h:'כף יד לשמיים — הכדור מתגלגל'},
+ steps:{r:['Справа: шаг правой, шаг левой и толчок левой.','Правое колено вверх.','Рука снизу: ладошка смотрит в небо, мяч лежит на ладони.','Потянись к кольцу. Мяч мягко скатывается с ладони и пальцев.','Слева всё зеркально: шаг левой, толчок правой, левое колено и левая рука.'],
+        e:['Right side: step right, step left, jump off left.','Right knee up.','Hand under: your palm faces the sky, the ball sits on it.','Reach to the hoop. The ball softly rolls off your palm and fingers.','Left side is the mirror: step left, jump off right, left knee, left hand.'],
+        h:['מימין: צעד ימין, צעד שמאל וקפיצה משמאל.','ברך ימין למעלה.','יד מלמטה: כף היד פונה לשמיים, הכדור עליה.','מושיטים יד לסל. הכדור מתגלגל בעדינות מכף היד והאצבעות.','משמאל הכול הפוך: צעד שמאל, קפיצה מימין, ברך שמאל ויד שמאל.']},
+ tip:{r:'Мяч отскакивает? Не бросай — просто дай ему скатиться.',e:'Ball bounces out? Don’t throw — just let it roll off.',h:'הכדור קופץ החוצה? לא זורקים — נותנים לו להתגלגל.'},
+ diff:{r:'Шаги как в «Двух шагах». Разница в руке: здесь рука снизу, ладошка вверх, мяч слетает с ладони.',e:'Steps are the same. The difference: hand under, palm up, the ball rolls off your palm.',h:'הצעדים אותו דבר. ההבדל: יד מלמטה, כף היד למעלה, הכדור מתגלגל ממנה.'},
+ fr:[['underhand_1',{r:'1. Первый шаг — правой, мяч у пояса',e:'1. First step — right, ball at the waist',h:'1. צעד ראשון — ימין, כדור במותניים'}],
+     ['underhand_2',{r:'2. Шаг левой и толчок, мяч в правой руке снизу',e:'2. Left step and jump, ball in the right hand from below',h:'2. צעד שמאל וקפיצה, כדור ביד ימין מלמטה'}],
+     ['underhand_3',{r:'3. Ладошка в небо, мяч скатывается с пальцев',e:'3. Palm to the sky, the ball rolls off your fingers',h:'3. כף יד לשמיים, הכדור מתגלגל מהאצבעות'}]],
+ v:[['https://www.youtube.com/watch?v=pYn3cfnEwUc',{r:'Смотри второй вариант — Underhand',e:'Watch the second one — Underhand',h:'צפו באפשרות השנייה — Underhand'}]]},
+
+{key:'floater',g:'shot',lvl:3,spot:7,kinds:['floater'],
+ t:{r:'Флоутер',e:'Floater',h:'פלואטר'},
+ where:{r:'Точки 2, 4, 6 и 7, 8, 9 — подальше от кольца в краске.',e:'Spots 2, 4, 6 and 7, 8, 9 — further from the hoop, in the paint.',h:'נקודות 2, 4, 6 ו-7, 8, 9 — רחוק יותר מהסל, בתוך הצבע.'},
+ say:{r:'От плеча — высокой дугой',e:'From the shoulder — high arc',h:'מהכתף — בקשת גבוהה'},
+ steps:{r:['Флоутер бросают в прыжке, подальше от кольца.','Правое колено вверх.','Двумя руками вынеси мяч к правому плечу. Ладонь параллельна щиту.','Левая отпускает мяч. Правая бросает от плеча высокой дугой, над защитником.','Слева всё зеркально: левое колено и левая рука.'],
+        e:['A floater is shot in a jump, further from the hoop.','Right knee up.','Bring the ball to your right shoulder with two hands. Palm faces the same way as the board.','Your left hand lets go. Your right hand shoots from the shoulder in a high arc, over the defender.','Left side is the mirror: left knee and left hand.'],
+        h:['פלואטר זורקים בקפיצה, רחוק יותר מהסל.','ברך ימין למעלה.','מביאים את הכדור בשתי ידיים לכתף ימין. כף היד מקבילה לקרש.','יד שמאל משחררת. יד ימין זורקת מהכתף בקשת גבוהה, מעל המגן.','משמאל הכול הפוך: ברך שמאל ויד שמאל.']},
+ tip:{r:'Мяч летит низко? Выпускай от плеча и выше дугой.',e:'Ball flies low? Release from the shoulder, higher arc.',h:'הכדור עף נמוך? משחררים מהכתף, קשת גבוהה יותר.'},
+ fr:[['floater_1',{r:'1. Короткий шаг левой в краске, мяч у груди',e:'1. Short left step in the paint, ball at the chest',h:'1. צעד קצר בשמאל בצבע, כדור ליד החזה'}],
+     ['floater_2',{r:'2. Прыжок, правое колено вверх. Двумя руками мяч к правому плечу',e:'2. Jump, right knee up. Two hands bring the ball to the right shoulder',h:'2. קפיצה, ברך ימין למעלה. שתי ידיים מביאות את הכדור לכתף ימין'}],
+     ['floater_3',{r:'3. Левая отпускает, правая бросает высокой дугой',e:'3. Left hand lets go, right hand shoots a high arc',h:'3. יד שמאל משחררת, יד ימין זורקת בקשת גבוהה'}]],
+ v:[[yt('m2XrJ2aUnSw'),'Grizzlies Youth Basketball · Mastering the Floater Shot'],[yt('M01Okxv9Wks'),'USA Basketball · Derrick Rose: Perfecting the Floater']]},
+
+{key:'reverse',g:'shot',lvl:3,spot:1,kinds:['reverse'],
+ t:{r:'Реверс',e:'Reverse layup',h:'רוורס'},
+ where:{r:'Начни сбоку, под 45° или острее, ближе к лицевой линии. Точки 1 и 5.',e:'Start on the side, at 45° or sharper, near the baseline. Spots 1 and 5.',h:'מתחילים מהצד, ב-45° או חד יותר, ליד קו הסיום. נקודות 1 ו-5.'},
+ say:{r:'Под кольцом — бросок за кольцом',e:'Under the hoop — shoot past it',h:'מתחת לסל — זורקים מעבר לו'},
+ steps:{r:['Справа: подойди сбоку, под 45° или острее.','Два шага: правая, левая — и пройди под кольцом.','Бросай уже за кольцом, с другой стороны.','Справа зашёл — бросай правой рукой от щита.','Слева всё зеркально: зашёл слева — бросай левой рукой за кольцом.'],
+        e:['Right side: come in from the side, at 45° or sharper.','Two steps: right, left — and go under the hoop.','Shoot from the other side, past the hoop.','Came in from the right — shoot with your right hand off the board.','Left side is the mirror: came in from the left — shoot with your left hand past the hoop.'],
+        h:['מימין: מגיעים מהצד, ב-45° או חד יותר.','צעד וחצי: ימין, שמאל — ועוברים מתחת לסל.','זורקים כבר מעבר לסל, מהצד השני.','נכנסתם מימין — זורקים ביד ימין מהקרש.','משמאל הכול הפוך: נכנסתם משמאל — זורקים ביד שמאל מעבר לסל.']},
+ tip:{r:'Мяч бьётся о низ кольца? Пройди дальше под кольцом.',e:'Ball hits the bottom of the rim? Go further under the hoop.',h:'הכדור פוגע בתחתית הטבעת? עוברים עוד מתחת לסל.'},
+ fr:[['reverse_1',{r:'1. Заход справа вдоль лицевой линии',e:'1. Come in from the right along the baseline',h:'1. מגיעים מימין לאורך קו הסיום'}],
+     ['reverse_2',{r:'2. Проход под кольцом справа налево, мяч у правого плеча',e:'2. Go under the hoop from right to left, ball at the right shoulder',h:'2. עוברים מתחת לסל מימין לשמאל, כדור ליד כתף ימין'}],
+     ['reverse_3',{r:'3. Бросок правой от щита — уже за кольцом',e:'3. Right hand off the board — past the hoop',h:'3. זריקה ביד ימין מהקרש — מעבר לסל'}]],
+ v:[]},
+
+{key:'stepback',g:'shot',lvl:4,spot:16,kinds:['set'],
+ t:{r:'Степбэк',e:'Step-back',h:'סטפ־בק'},
+ where:{r:'Точка 16 — средняя слева. Когда бросок с места уже получается.',e:'Spot 16 — mid-range on the left. When your set shot is good.',h:'נקודה 16 — חצי מרחק משמאל. כשהזריקה מהמקום כבר טובה.'},
+ say:{r:'Шаг назад — носки на кольцо — бросок',e:'Step back — toes to the hoop — shoot',h:'צעד אחורה — אצבעות לסל — זריקה'},
+ steps:{r:['Пара ударов вперёд.','Возьми мяч в руки.','Шаг назад — можно отпрыгнуть назад на обе ноги.','Приземлись на обе ноги. Носки смотрят на кольцо.','Бросок. Оставь руку на пару секунд.'],
+        e:['Two dribbles forward.','Pick the ball up.','Step back — you can hop back onto both feet.','Land on both feet. Toes point to the hoop.','Shoot. Hold your hand up for two seconds.'],
+        h:['שני כדרורים קדימה.','תופסים את הכדור בידיים.','צעד אחורה — אפשר לקפוץ אחורה על שתי הרגליים.','נוחתים על שתי רגליים. אצבעות הרגליים לסל.','זריקה. משאירים את היד שתי שניות.']},
+ tip:{r:'Падаешь назад? Шаг короче. Главное — стоять устойчиво, в балансе.',e:'Falling back? Shorter step. The key is balance — stand steady.',h:'נופלים אחורה? צעד קצר יותר. העיקר — שיווי משקל ועמידה יציבה.'},
+ fr:[['stepback_1',{r:'1. Пара ударов вперёд правой',e:'1. Two dribbles forward with the right',h:'1. שני כדרורים קדימה בימין'}],
+     ['stepback_2',{r:'2. Мяч в руки, отскок назад на обе ноги, носки на кольцо',e:'2. Ball in hands, hop back onto both feet, toes to the hoop',h:'2. כדור בידיים, קפיצה אחורה לשתי רגליים, אצבעות לסל'}],
+     ['stepback_3',{r:'3. Бросок с места, стопы на полу, рука остаётся',e:'3. Shoot standing, feet on the floor, hand stays up',h:'3. זריקה מהמקום, רגליים על הרצפה, היד נשארת'}]],
+ v:[['https://jr.nba.com/use-a-step-back-jumper-to-create-open-shots','Jr. NBA · Step-back']]},
+
+// ===== ДРИБЛИНГ =====
+{key:'dribble',g:'drib',lvl:1,t:{r:'Ведение на месте',e:'Dribble in place',h:'כדרור במקום'},
+ where:{r:'Найди линию. Встань так, чтобы линия была между стопами. Веди мяч сбоку от ноги.',e:'Find a line. Stand with the line between your feet. Dribble beside your foot.',h:'מוצאים קו. עומדים כשהקו בין כפות הרגליים. מכדררים ליד הרגל.'},
+ steps:{r:['Колени мягкие. Смотри вперёд.','Серия правой рукой.','Пауза. Серия левой.'],e:['Soft knees. Look ahead.','Dribble with your right hand.','Stop. Now with your left.'],h:['ברכיים רכות. מסתכלים קדימה.','כדרור ביד ימין.','עצירה. עכשיו ביד שמאל.']},
+ tip:{r:'Смотришь на мяч? Поднимай взгляд понемногу.',e:'Looking at the ball? Lift your eyes little by little.',h:'מסתכלים על הכדור? מרימים את העיניים לאט.'},
+ fr:[['dribble_1',{r:'Правой — мяч сбоку от ноги',e:'Right hand — ball beside your foot',h:'יד ימין — כדור ליד הרגל'}],['dribble_2',{r:'Левой — мяч сбоку от ноги',e:'Left hand — ball beside your foot',h:'יד שמאל — כדור ליד הרגל'}]],
+ v:[[yt('5NGuEN0OHys'),'Jr. NBA · Stationary Pound Dribble Drill']]},
+{key:'ball_taps',g:'drib',lvl:1,t:{r:'Перекидки пальцами',e:'Ball taps',h:'העברות באצבעות'},
+ where:{r:'Стой на месте. Стопы на ширине плеч. Линия не нужна.',e:'Stand still. Feet like your shoulders. No line needed.',h:'עומדים במקום. רגליים ברוחב הכתפיים. לא צריך קו.'},
+ steps:{r:['Перекидывай мяч из ладони в ладонь.','Только кончиками пальцев.','Перед лицом, над головой, у пояса.'],e:['Tap the ball from hand to hand.','Use only your fingertips.','In front of your face, over your head, at your belly.'],h:['מעבירים את הכדור מיד ליד.','רק עם קצות האצבעות.','מול הפנים, מעל הראש, ליד הבטן.']},
+ tip:{r:'Мяч шлёпает? Работай только пальцами.',e:'Ball slaps your hand? Use only your fingers.',h:'הכדור נוחת בכף היד? רק אצבעות.'},
+ fr:[['ball_taps',{r:'Мяч над головой, кончики пальцев',e:'Ball over your head, fingertips',h:'כדור מעל הראש, קצות אצבעות'}]],
+ v:[[yt('EdVc2TMdOXE'),'Jr. NBA · Ball Taps with LaWayne McGhee']]},
+{key:'ball_wraps',g:'drib',lvl:1,t:{r:'Мяч вокруг тела',e:'Ball wraps',h:'כדור סביב הגוף'},
+ where:{r:'Стой на месте. Стопы вместе. Линия не нужна.',e:'Stand still. Feet together. No line needed.',h:'עומדים במקום. רגליים צמודות. לא צריך קו.'},
+ steps:{r:['Веди мяч вокруг пояса.','Потом вокруг головы и коленей.','В одну сторону, потом в другую.'],e:['Move the ball around your waist.','Then around your head and knees.','One way, then the other way.'],h:['מעבירים את הכדור סביב המותניים.','אחר כך סביב הראש והברכיים.','לכיוון אחד, ואז לכיוון השני.']},
+ tip:{r:'Роняешь? Медленнее, мяч ближе к телу.',e:'Dropping it? Slower, ball close to your body.',h:'הכדור נופל? לאט יותר, קרוב לגוף.'},
+ fr:[['ball_wraps',{r:'Мяч вокруг пояса',e:'Ball around your waist',h:'כדור סביב המותניים'}]],
+ v:[[yt('jji49UYWnak'),'Jr. NBA · Ball Wraps with LaWayne McGhee']]},
+{key:'figure8_roll',g:'drib',lvl:1,t:{r:'Восьмёрка перекатом',e:'Figure 8 roll',h:'שמונה בגלגול'},
+ where:{r:'Найди линию. Поставь стопы широко, по обе стороны линии. Кати мяч по полу между ног.',e:'Find a line. Put your feet wide, one on each side. Roll the ball on the floor between your legs.',h:'מוצאים קו. רגליים רחבות, אחת מכל צד. מגלגלים את הכדור על הרצפה בין הרגליים.'},
+ steps:{r:['Ноги шире плеч.','Кати мяч восьмёркой вокруг ног.','Потом в другую сторону.'],e:['Feet wider than your shoulders.','Roll the ball in an 8 around your legs.','Then the other way.'],h:['רגליים רחבות מהכתפיים.','מגלגלים את הכדור בצורת 8 סביב הרגליים.','אחר כך לכיוון השני.']},
+ tip:{r:'Мяч застревает? Ноги шире.',e:'Ball gets stuck? Feet wider.',h:'הכדור נתקע? רגליים רחבות יותר.'},
+ fr:[['figure8_roll',{r:'Мяч катится между ног',e:'Ball rolls between your legs',h:'הכדור מתגלגל בין הרגליים'}]],
+ v:[[yt('Kb7PpgY9flE'),'Jr. NBA · Stationary Figure 8 Ball Rolls']]},
+{key:'seated',g:'drib',lvl:1,t:{r:'Ведение сидя',e:'Seated dribble',h:'כדרור בישיבה'},
+ where:{r:'Сядь на пол рядом с линией. Ноги вытяни. Веди мяч сбоку, у линии.',e:'Sit on the floor next to a line. Legs out. Dribble at your side, by the line.',h:'יושבים על הרצפה ליד קו. רגליים ישרות. מכדררים בצד, ליד הקו.'},
+ steps:{r:['Сидя веди мяч справа.','Потом слева.','Низко и быстро.'],e:['Sitting, dribble on your right.','Then on your left.','Low and fast.'],h:['בישיבה מכדררים מימין.','אחר כך משמאל.','נמוך ומהר.']},
+ tip:{r:'Мяч убегает? Бей ниже и чаще.',e:'Ball runs away? Lower and quicker.',h:'הכדור בורח? נמוך ומהר יותר.'},
+ fr:[['seated',{r:'Сидя, мяч справа',e:'Sitting, ball on the right',h:'בישיבה, כדור מימין'}]],
+ v:[[yt('E8QgrK4AYZw'),'Jr. NBA · Seated Over the Leg Dribble Drill']]},
+{key:'pound',g:'drib',lvl:2,t:{r:'Сильное ведение',e:'Pound dribble',h:'כדרור חזק'},
+ where:{r:'Найди линию на площадке. Встань так, чтобы линия была между стопами. Стопы примерно на ширине плеч. Мягко согни колени. Веди мяч сбоку от ноги.',e:'Find a line on the court. Stand with the line between your feet. Feet about as wide as your shoulders. Bend your knees a little. Dribble beside your foot.',h:'מוצאים קו במגרש. עומדים כשהקו בין כפות הרגליים. רגליים בערך ברוחב הכתפיים. מכופפים קצת את הברכיים. מכדררים ליד הרגל.'},
+ steps:{r:['Бей мяч сильно. Отскок до пояса.','Чередуй: высоко — низко.','Правой, потом левой.'],e:['Pound the ball hard. Bounce to your waist.','Switch: high — low.','Right hand, then left.'],h:['מכים בכדור חזק. הקפצה עד המותניים.','מחליפים: גבוה — נמוך.','יד ימין, אחר כך שמאל.']},
+ tip:{r:'Мяч уходит в сторону? Толкай ровно вниз.',e:'Ball goes sideways? Push straight down.',h:'הכדור בורח לצד? דוחפים ישר למטה.'},
+ fr:[['pound',{r:'Сильный удар, отскок до пояса',e:'Hard bounce up to the waist',h:'מכה חזקה, הקפצה עד המותניים'}]],
+ v:[[yt('iwZIa4vqU0Y'),'Jr. NBA · Pound 1-2 Step']]},
+{key:'side_to_side',g:'drib',lvl:2,t:{r:'Ведение вправо-влево',e:'Side to side',h:'כדרור ימינה־שמאלה'},
+ where:{r:'Встань лицом к линии. Веди мяч поперёк линии: вправо и влево от неё.',e:'Face a line. Dribble across it: to the right and to the left.',h:'עומדים מול קו. מכדררים מעליו: ימינה ושמאלה.'},
+ steps:{r:['Одной рукой веди мяч вправо-влево.','Мяч перед ногой.','Потом другой рукой.'],e:['With one hand, move the ball right and left.','Ball in front of your foot.','Then the other hand.'],h:['ביד אחת מזיזים את הכדור ימינה ושמאלה.','הכדור מול הרגל.','אחר כך ביד השנייה.']},
+ tip:{r:'Мяч убегает? Ладонь сбоку мяча.',e:'Ball runs away? Hand on the side of the ball.',h:'הכדור בורח? כף היד בצד הכדור.'},
+ fr:[['side_to_side',{r:'Мяч вправо-влево перед ногой',e:'Ball right and left in front of your foot',h:'כדור ימינה ושמאלה מול הרגל'}]],
+ v:[[yt('be4q3ngt59w'),'Jr. NBA · Side-to-Side Dribble Drill']]},
+{key:'crossover',g:'drib',lvl:1,t:{r:'Кроссовер на месте',e:'Crossover in place',h:'קרוסאובר במקום'},
+ where:{r:'Встань лицом к линии. Переводи мяч над линией из руки в руку.',e:'Face a line. Move the ball over the line from hand to hand.',h:'עומדים מול קו. מעבירים את הכדור מעל הקו מיד ליד.'},
+ steps:{r:['Мяч в правой руке.','Низко перед собой — в левую.','Потом обратно.'],e:['Ball in your right hand.','Low in front of you — to your left.','Then back.'],h:['הכדור ביד ימין.','נמוך מלפנים — ליד שמאל.','ואז בחזרה.']},
+ tip:{r:'Мяч убегает? Переводи ниже и медленнее.',e:'Ball runs away? Go lower and slower.',h:'הכדור בורח? נמוך ולאט יותר.'},
+ fr:[['crossover_1',{r:'Мяч в правой',e:'Ball in right hand',h:'כדור ביד ימין'}],['crossover_2',{r:'Низко перед собой',e:'Low in front',h:'נמוך מלפנים'}],['crossover_3',{r:'Поймал левой',e:'Caught with left',h:'נתפס ביד שמאל'}]],
+ v:[[yt('aaQEng3zM2c'),'Jr. NBA at Home · Crossover Blow-By Drill']]},
+{key:'between',g:'drib',lvl:2,t:{r:'Между ног',e:'Between the legs',h:'בין הרגליים'},
+ where:{r:'Встань так, чтобы линия шла между стопами вперёд. Одна нога впереди. Мяч проходит над линией.',e:'Stand so the line runs forward between your feet. One foot in front. The ball goes over the line.',h:'עומדים כשהקו עובר קדימה בין הרגליים. רגל אחת קדימה. הכדור עובר מעל הקו.'},
+ steps:{r:['Левая нога впереди.','Правой рукой — мяч между ног.','Поймай левой.'],e:['Left foot in front.','Right hand — ball between your legs.','Catch it with your left.'],h:['רגל שמאל קדימה.','יד ימין — הכדור בין הרגליים.','תופסים ביד שמאל.']},
+ tip:{r:'Мяч бьётся о ногу? Стойка шире, удар ниже.',e:'Ball hits your leg? Wider stance, lower bounce.',h:'הכדור פוגע ברגל? עמידה רחבה, הקפצה נמוכה.'},
+ fr:[['between_1',{r:'Мяч между ног',e:'Ball between legs',h:'כדור בין הרגליים'}],['between_2',{r:'Поймал левой',e:'Caught with left',h:'נתפס בשמאל'}]],
+ v:[[yt('x0sGD-vGNbc'),'Jr. NBA · Side-to-Side and Between Dribble Drill']]},
+{key:'figure8',g:'drib',lvl:2,t:{r:'Восьмёрка с ведением',e:'Figure 8 dribble',h:'שמונה בכדרור'},
+ where:{r:'Найди линию. Стопы широко, по обе стороны. Веди мяч вокруг ног.',e:'Find a line. Feet wide, one on each side. Dribble around your legs.',h:'מוצאים קו. רגליים רחבות, אחת מכל צד. מכדררים סביב הרגליים.'},
+ steps:{r:['Ноги широко.','Веди мяч восьмёркой вокруг ног.','Сначала медленно, потом быстрее.'],e:['Feet wide.','Dribble in an 8 around your legs.','Slow first, then faster.'],h:['רגליים רחבות.','מכדררים בצורת 8 סביב הרגליים.','קודם לאט, אחר כך מהר.']},
+ tip:{r:'Теряешь мяч? Ниже стойка.',e:'Losing the ball? Get lower.',h:'מאבדים את הכדור? יורדים נמוך יותר.'},
+ fr:[['figure8',{r:'Низко, вокруг ног',e:'Low, around your legs',h:'נמוך, סביב הרגליים'}]],
+ v:[[yt('yeHbMklfiXk'),'Jr. NBA · Figure 8 Drill']]},
+{key:'d333',g:'drib',lvl:2,t:{r:'3-3-3',e:'3-3-3',h:'3-3-3'},
+ where:{r:'Встань у линии, линия между стопами. Веди мяч сбоку от ноги.',e:'Stand on a line, line between your feet. Dribble beside your foot.',h:'עומדים על קו, הקו בין הרגליים. מכדררים ליד הרגל.'},
+ steps:{r:['Три удара высоко.','Три — средне.','Три — низко. Потом другой рукой.'],e:['Three bounces high.','Three in the middle.','Three low. Then the other hand.'],h:['שלוש הקפצות גבוה.','שלוש באמצע.','שלוש נמוך. אחר כך ביד השנייה.']},
+ tip:{r:'Сбиваешься? Считай вслух «раз, два, три».',e:'Losing count? Count out loud: “one, two, three”.',h:'מתבלבלים? סופרים בקול: „אחת, שתיים, שלוש”.'},
+ fr:[['d333',{r:'Средняя высота, у колена',e:'Middle height, at the knee',h:'גובה בינוני, ליד הברך'}]],
+ v:[[yt('3ySw3DqzYLo'),'Jr. NBA · 3-3-3 Dribble Drill']]},
+{key:'cbb',g:'drib',lvl:4,t:{r:'Кроссовер → между ног → за спиной',e:'Crossover → between → behind',h:'קרוסאובר ← בין הרגליים ← מאחורי הגב'},
+ where:{r:'Встань у линии, линия между стопами. Все переводы — над линией.',e:'Stand on a line, line between your feet. All moves go over the line.',h:'עומדים על קו, הקו בין הרגליים. כל ההעברות מעל הקו.'},
+ steps:{r:['Кроссовер перед собой.','Сразу между ног.','Сразу за спиной.','Сначала медленно. Быстрее — когда мяч слушается.'],e:['Crossover in front.','Then between the legs.','Then behind the back.','Slow first. Faster when the ball listens to you.'],h:['קרוסאובר מלפנים.','מיד בין הרגליים.','מיד מאחורי הגב.','קודם לאט. מהר יותר כשהכדור בשליטה.']},
+ tip:{r:'Путаешься? Сначала каждый перевод отдельно.',e:'Mixed up? Do each move alone first.',h:'מתבלבלים? קודם כל העברה לבד.'},
+ fr:[['cbb_1',{r:'Перед собой',e:'In front',h:'מלפנים'}],['cbb_2',{r:'Между ног',e:'Between the legs',h:'בין הרגליים'}],['cbb_3',{r:'За спиной',e:'Behind the back',h:'מאחורי הגב'}]],
+ v:[[yt('W6hAZLvtysc'),'Jr. NBA · Cross, Between, and Behind Dribble Drill']]},
+{key:'behind_back',g:'drib',lvl:3,t:{r:'За спиной',e:'Behind the back',h:'מאחורי הגב'},
+ where:{r:'Встань у линии, линия между стопами. Мяч проходит за спиной.',e:'Stand on a line, line between your feet. The ball goes behind your back.',h:'עומדים על קו, הקו בין הרגליים. הכדור עובר מאחורי הגב.'},
+ steps:{r:['Мяч за спиной из правой в левую.','Удар об пол.','Сколько раз подряд?'],e:['Ball behind your back, right to left.','Bounce it.','How many in a row?'],h:['הכדור מאחורי הגב, מימין לשמאל.','הקפצה ברצפה.','כמה ברצף?']},
+ tip:{r:'Мяч бьёт по ногам? Толкай дальше назад.',e:'Ball hits your legs? Push it further back.',h:'הכדור פוגע ברגליים? דוחפים יותר אחורה.'},
+ fr:[['behind_back',{r:'Мяч за спиной',e:'Ball behind your back',h:'הכדור מאחורי הגב'}]],
+ v:[[yt('LcArNRZyJKs'),'Jr. NBA · Behind the Back Challenge']]},
+{key:'cone',g:'drib',lvl:3,t:{r:'Ведение через конус',e:'Over the cone',h:'כדרור מעל קונוס'},
+ where:{r:'Поставь конус или бутылку на линию. Встань перед ним. Веди мяч через конус вправо-влево.',e:'Put a cone or bottle on a line. Stand in front of it. Dribble over it right and left.',h:'שמים קונוס או בקבוק על קו. עומדים מולו. מכדררים מעליו ימינה ושמאלה.'},
+ steps:{r:['Мяч через конус в сторону.','И обратно.','Одной рукой, потом другой.'],e:['Ball over the cone to the side.','And back.','One hand, then the other.'],h:['הכדור מעל הקונוס לצד.','ובחזרה.','יד אחת, אחר כך השנייה.']},
+ tip:{r:'Задеваешь конус? Удар шире.',e:'Hitting the cone? Wider bounce.',h:'נוגעים בקונוס? הקפצה רחבה יותר.'},
+ fr:[['cone',{r:'Мяч через конус',e:'Ball over the cone',h:'כדור מעל הקונוס'}]],
+ v:[[yt('CyuAlk6uMU0'),'Jr. NBA · Dribble Over The Cone Drill']]},
+{key:'two_ball',g:'drib',lvl:3,t:{r:'Два мяча',e:'Two balls',h:'שני כדורים'},
+ where:{r:'Встань у линии, линия между стопами. Мячи — по обе стороны.',e:'Stand on a line, line between your feet. One ball on each side.',h:'עומדים על קו, הקו בין הרגליים. כדור בכל צד.'},
+ steps:{r:['Два мяча вместе.','Потом по очереди.','Высоко, потом низко.'],e:['Two balls together.','Then one after the other.','High, then low.'],h:['שני כדורים יחד.','אחר כך לסירוגין.','גבוה, אחר כך נמוך.']},
+ tip:{r:'Один мяч убегает? Слабой рукой медленнее.',e:'One ball runs away? Slower with your weak hand.',h:'כדור אחד בורח? לאט יותר ביד החלשה.'},
+ fr:[['two_ball',{r:'Два мяча сразу',e:'Two balls at once',h:'שני כדורים יחד'}]],
+ v:[['https://jr.nba.com/video/stationary-2-ball-dribble-drill-same-time-adds-lowmiddlehigh','Jr. NBA · Stationary 2-Ball Dribble Drill']]},
+{key:'dribble_catch',g:'drib',lvl:3,t:{r:'Ведение и ловля',e:'Dribble and catch',h:'כדרור ותפיסה'},
+ where:{r:'Встань на линию лицом к партнёру или к стене, 2–3 шага до них.',e:'Stand on a line facing a partner or a wall, 2–3 steps away.',h:'עומדים על קו מול חבר או קיר, 2–3 צעדים מהם.'},
+ steps:{r:['Веди мяч правой.','Левой лови передачу.','Отдай обратно. Смотри вперёд.'],e:['Dribble with your right.','Catch the pass with your left.','Pass it back. Look ahead.'],h:['מכדררים בימין.','תופסים מסירה בשמאל.','מחזירים. מסתכלים קדימה.']},
+ tip:{r:'Не успеваешь? Медленнее передачи.',e:'Too fast? Slower passes.',h:'מהר מדי? מסירות לאט יותר.'},
+ fr:[['dribble_catch',{r:'Ведёшь и ловишь',e:'Dribble and catch',h:'מכדררים ותופסים'}]],
+ v:[[yt('xt768s09iOM'),'Jr. NBA · Dribble and Catch Drill']]},
+{key:'tennis',g:'drib',lvl:3,t:{r:'Ведение + теннисный мяч',e:'Dribble + tennis ball',h:'כדרור + כדור טניס'},
+ where:{r:'Встань у линии, линия между стопами. Веди мяч сбоку, теннисный держи в другой руке.',e:'Stand on a line, line between your feet. Dribble at your side, tennis ball in the other hand.',h:'עומדים על קו, הקו בין הרגליים. מכדררים בצד, כדור טניס ביד השנייה.'},
+ steps:{r:['Веди мяч правой.','Левой подбрось и поймай теннисный.','Потом поменяй руки.'],e:['Dribble with your right.','Toss and catch the tennis ball with your left.','Then switch hands.'],h:['מכדררים בימין.','זורקים ותופסים כדור טניס בשמאל.','אחר כך מחליפים ידיים.']},
+ tip:{r:'Роняешь теннисный? Подбрасывай ниже.',e:'Dropping the tennis ball? Toss it lower.',h:'כדור הטניס נופל? זורקים נמוך יותר.'},
+ fr:[['tennis',{r:'Ведёшь и подбрасываешь',e:'Dribble and toss',h:'מכדררים וזורקים'}]],
+ v:[['https://www.basketballmanitoba.ca/2017/03/drill-stationary-tennis-ball-dribbling.html','Basketball Manitoba']]},
+{key:'wall',g:'drib',lvl:3,t:{r:'Ведение у стены',e:'Wall dribble',h:'כדרור על קיר'},
+ where:{r:'Встань у стены на расстоянии вытянутой руки. Работай мячом на высоте плеча.',e:'Stand an arm’s length from a wall. Work the ball at shoulder height.',h:'עומדים במרחק יד מקיר. עובדים עם הכדור בגובה הכתף.'},
+ steps:{r:['Мяч в стену быстро-быстро.','Короткая серия.','Пауза и снова.'],e:['Tap the ball on the wall, fast.','A short set.','Rest and go again.'],h:['מקישים את הכדור בקיר, מהר.','סדרה קצרה.','מנוחה ושוב.']},
+ tip:{r:'Устают руки? Серии короче.',e:'Arms tired? Shorter sets.',h:'הידיים עייפות? סדרות קצרות יותר.'},
+ fr:[['wall',{r:'Мяч у стены на высоте плеча',e:'Ball on the wall at shoulder height',h:'כדור על הקיר בגובה הכתף'}]],
+ v:[[yt('wjbZlitG8Ew'),'Jr. NBA · Strength & Speed Wall Drill']]},
+{key:'inout',g:'drib',lvl:4,t:{r:'Ин-энд-аут',e:'In and out',h:'אין־אנד־אאוט'},
+ where:{r:'Иди вдоль линии с мячом. На линии штрафного сделай обман и уходи в сторону.',e:'Walk along a line with the ball. At the free-throw line, fake and go to the side.',h:'הולכים לאורך קו עם הכדור. בקו העונשין עושים הטעיה והולכים לצד.'},
+ steps:{r:['Покажи перевод влево.','Мяч остаётся в правой.','Уходи вправо.'],e:['Fake a cross to the left.','The ball stays in your right hand.','Go to the right.'],h:['מטעים העברה שמאלה.','הכדור נשאר ביד ימין.','יוצאים ימינה.']},
+ tip:{r:'Мяч уходит? Ладонь сверху-сбоку мяча.',e:'Losing the ball? Hand on top and side.',h:'הכדור בורח? כף היד למעלה ובצד.'},
+ fr:[['inout_1',{r:'Обман влево',e:'Fake left',h:'הטעיה שמאלה'}],['inout_2',{r:'Уходи вправо',e:'Go right',h:'יציאה ימינה'}]],
+ v:[['https://jr.nba.com/video/in-and-out-crossover-and-shoot-drill','Jr. NBA · In and Out']]},
+{key:'cross_step',g:'drib',lvl:2,t:{r:'Кроссовер с шагом',e:'Crossover with a step',h:'קרוסאובר עם צעד'},
+ where:{r:'Встань лицом вдоль линии. Делай перевод и шаг через линию — в сторону, куда ушёл мяч.',e:'Face along a line. Cross the ball and step over the line — to the side the ball went.',h:'עומדים לאורך קו. מעבירים את הכדור וצועדים מעל הקו — לצד שאליו הלך הכדור.'},
+ steps:{r:['Мяч в правой руке.','Низкий перевод перед собой в левую.','Шаг влево, куда ушёл мяч.','Обратно: перевод в правую и шаг вправо.'],e:['Ball in your right hand.','Low cross in front to your left.','Step left, where the ball went.','Back: cross to your right and step right.'],h:['הכדור ביד ימין.','העברה נמוכה מלפנים לשמאל.','צעד שמאלה, לאן שהכדור הלך.','בחזרה: העברה לימין וצעד ימינה.']},
+ tip:{r:'Мяч отстаёт от шага? Переводи раньше и ниже.',e:'Ball behind your step? Cross earlier and lower.',h:'הכדור מאחר לצעד? מעבירים מוקדם ונמוך יותר.'},
+ fr:[['crossover_1',{r:'1. Мяч в правой руке',e:'1. Ball in your right hand',h:'1. הכדור ביד ימין'}],['crossover_2',{r:'2. Низкий перевод перед собой',e:'2. Low cross in front',h:'2. העברה נמוכה מלפנים'}],['crossover_3',{r:'3. Левая принимает мяч — шаг влево (временный кадр, нужен шаг)',e:'3. Left hand catches — step left (temporary photo, needs the step)',h:'3. יד שמאל תופסת — צעד שמאלה (תמונה זמנית)'}]],
+ v:[[yt('aaQEng3zM2c'),'Jr. NBA at Home · Crossover Blow-By Drill']]},
+{key:'between_cross',g:'drib',lvl:3,t:{r:'Между ног → кроссовер',e:'Between the legs → crossover',h:'בין הרגליים ← קרוסאובר'},
+ where:{r:'Встань так, чтобы линия шла между стопами вперёд. Одна нога впереди. Оба перевода — над линией.',e:'Stand so the line runs forward between your feet. One foot in front. Both moves go over the line.',h:'עומדים כשהקו עובר קדימה בין הרגליים. רגל אחת קדימה. שתי ההעברות מעל הקו.'},
+ steps:{r:['Мяч в правой. Левая нога впереди.','Перевод между ног — в левую.','Низкий кроссовер перед собой — обратно в правую.','Потом в другую сторону.'],e:['Ball in your right. Left foot in front.','Between the legs — to your left.','Low crossover in front — back to your right.','Then the other way.'],h:['הכדור בימין. רגל שמאל קדימה.','בין הרגליים — לשמאל.','קרוסאובר נמוך מלפנים — בחזרה לימין.','אחר כך לצד השני.']},
+ tip:{r:'Путаешься? Скажи вслух: «Между ног — перед собой».',e:'Mixed up? Say it: “Between — in front.”',h:'מתבלבלים? תגידו בקול: „בין הרגליים — מלפנים”.'},
+ fr:[['between_1',{r:'1. Мяч между ног из правой',e:'1. Ball between the legs from the right',h:'1. כדור בין הרגליים מימין'}],['between_2',{r:'2. Поймал левой',e:'2. Caught with the left',h:'2. נתפס בשמאל'}],['crossover_2',{r:'3. Кроссовер перед собой обратно в правую (временный кадр)',e:'3. Crossover in front back to the right (temporary photo)',h:'3. קרוסאובר מלפנים בחזרה לימין (תמונה זמנית)'}]],
+ v:[[yt('x0sGD-vGNbc'),'Jr. NBA · Side-to-Side and Between Dribble Drill'],[yt('aaQEng3zM2c'),'Jr. NBA at Home · Crossover Blow-By Drill']]},
+];
+const ANIMAL={dribble:{r:'Медвежонок',e:'Bear Cub',h:'גור דוב'},ball_taps:{r:'Колибри',e:'Hummingbird',h:'יונק דבש'},ball_wraps:{r:'Питон',e:'Python',h:'פיתון'},figure8_roll:{r:'Ящерица',e:'Lizard',h:'לטאה'},seated:{r:'Панда',e:'Panda',h:'פנדה'},pound:{r:'Бык',e:'Bull',h:'שור'},side_to_side:{r:'Лиса',e:'Fox',h:'שועל'},crossover:{r:'Пантера',e:'Panther',h:'פנתר'},between:{r:'Кенгуру',e:'Kangaroo',h:'קנגורו'},figure8:{r:'Гепард',e:'Cheetah',h:'ברדלס'},d333:{r:'Заяц',e:'Hare',h:'ארנב'},cbb:{r:'Тигр',e:'Tiger',h:'נמר'},behind_back:{r:'Волк',e:'Wolf',h:'זאב'},cone:{r:'Лошадь',e:'Horse',h:'סוס'},two_ball:{r:'Осьминог',e:'Octopus',h:'תמנון'},dribble_catch:{r:'Орёл',e:'Eagle',h:'נשר'},tennis:{r:'Енот',e:'Raccoon',h:'דביבון'},wall:{r:'Носорог',e:'Rhino',h:'קרנף'},inout:{r:'Рысь',e:'Lynx',h:'לינקס'},cross_step:{r:'Ягуар',e:'Jaguar',h:'יגואר'},between_cross:{r:'Барсук',e:'Badger',h:'גירית'}};
+
+// ===== СИЛА: 16 упражнений, за каждое — зверь в трёх возрастах (100 / 500 / 1000 повторений) =====
+LESSONS.push(...[
+{
+"key": "strength_gorilla",
+"g": "strength",
+"lvl": 1,
+"an": "gorilla",
+"t": {
+"r": "Приседания",
+"e": "Squat",
+"h": "סקוואט"
+},
+"steps": {
+"r": [
+"Поставь стопы на ширине плеч.",
+"Отведи таз назад, согни колени и встань с опорой на всю стопу."
+],
+"e": [
+"Stand shoulder-width apart.",
+"Sit back, bend your knees and rise on the whole foot."
+],
+"h": [
+"עמדו ברוחב הכתפיים.",
+"שלחו אגן לאחור, כופפו ברכיים וקומו על כל כף הרגל."
+]
+},
+"tip": {
+"r": "Колени заваливаются внутрь? Толкай их наружу, по направлению носков.",
+"e": "Knees caving in? Push them out over your toes.",
+"h": "הברכיים נופלות פנימה? דחפו אותן החוצה לכיוון האצבעות."
+},
+"photo": true,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=m0GcZ24pK6k",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_leaping_dolphin",
+"g": "strength",
+"lvl": 3,
+"an": "leaping_dolphin",
+"t": {
+"r": "Приседание с прыжком",
+"e": "Squat jump",
+"h": "סקוואט וקפיצה"
+},
+"steps": {
+"r": [
+"С тренером после освоения приседа. Из полуприседа слегка подпрыгни и мягко замри на двух согнутых ногах."
+],
+"e": [
+"Master squats first. With a coach, jump low from a half squat and land softly on both bent legs."
+],
+"h": [
+"אחרי שליטה בסקוואט ועם מאמן קפצו מעט מחצי סקוואט ונחתו ברכות על שתי רגליים כפופות."
+]
+},
+"tip": {
+"r": "Приземляешься жёстко? Мягко сгибай колени и бёдра при касании пола.",
+"e": "Landing hard? Bend knees and hips softly as you touch down.",
+"h": "נוחתים חזק? כופפו ברכיים ואגן ברכות בנחיתה."
+},
+"photo": true,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=BRfxI2Es2lE",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_elephant",
+"g": "strength",
+"lvl": 1,
+"an": "elephant",
+"t": {
+"r": "Подъём на ступень",
+"e": "Step-up",
+"h": "עלייה למדרגה"
+},
+"steps": {
+"r": [
+"Поставь всю стопу на низкую устойчивую ступень.",
+"Поднимись и плавно спустись. Смени ногу."
+],
+"e": [
+"Place the whole foot on a low stable step.",
+"Step up, lower slowly and switch legs."
+],
+"h": [
+"הניחו כף רגל מלאה על מדרגה יציבה ונמוכה.",
+"עלו ורדו לאט והחליפו רגל."
+]
+},
+"tip": {
+"r": "Отталкиваешься нижней ногой? Поднимайся за счёт ноги на ступени.",
+"e": "Pushing off the bottom leg? Drive up with the leg on the step.",
+"h": "דוחפים מהרגל התחתונה? עלו בכוח הרגל שעל המדרגה."
+},
+"photo": true,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=85__swd8loc",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_powerful_orca",
+"g": "strength",
+"lvl": 2,
+"an": "powerful_orca",
+"t": {
+"r": "Выпад назад",
+"e": "Reverse lunge",
+"h": "מכרע לאחור"
+},
+"steps": {
+"r": [
+"Шагни назад, согни обе ноги.",
+"Оттолкнись передней стопой и вернись. Повтори другой ногой."
+],
+"e": [
+"Step back and bend both knees.",
+"Push through the front foot to return. Switch sides."
+],
+"h": [
+"צעדו לאחור וכופפו ברכיים.",
+"חזרו בדחיפה מהרגל הקדמית והחליפו צד."
+]
+},
+"tip": {
+"r": "Шатаешься? Ставь стопы на ширине бёдер, как на рельсах.",
+"e": "Wobbly? Keep feet hip-width apart, like on rails.",
+"h": "מתנדנדים? שמרו על רגליים ברוחב האגן, כמו על מסילה."
+},
+"photo": true,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=xrPteyQLGAo",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_crab",
+"g": "strength",
+"lvl": 1,
+"an": "crab",
+"t": {
+"r": "Боковые шаги в стойке",
+"e": "Defensive slides",
+"h": "צעדי הגנה"
+},
+"steps": {
+"r": [
+"Присядь, сделай шаг в сторону и подтяни вторую ногу.",
+"Сохраняй расстояние между стопами. Вернись обратно."
+],
+"e": [
+"Stay low, step sideways and follow with the other foot.",
+"Keep feet apart. Return."
+],
+"h": [
+"רדו לעמדת הגנה, צעדו הצדה וקרבו את הרגל השנייה תוך שמירת רווח.",
+"חזרו."
+]
+},
+"tip": {
+"r": "Стопы стукаются друг о друга? Держи их на расстоянии, не скрещивай.",
+"e": "Feet clicking together? Keep them apart, never cross them.",
+"h": "הרגליים נוגעות זו בזו? שמרו מרחק ואל תצליבו."
+},
+"photo": true,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=tJdB0a-xJ8A",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_bison",
+"g": "strength",
+"lvl": 2,
+"an": "bison",
+"t": {
+"r": "Выпад в сторону",
+"e": "Side lunge",
+"h": "מכרע צדי"
+},
+"steps": {
+"r": [
+"Шагни вбок, отведи таз назад над опорной ногой.",
+"Вернись в центр. Смени сторону."
+],
+"e": [
+"Step out and sit back over the stepping leg.",
+"Return to center and switch sides."
+],
+"h": [
+"צעדו הצדה ושלחו אגן לאחור מעל הרגל שיצאה.",
+"חזרו למרכז והחליפו צד."
+]
+},
+"tip": {
+"r": "Колено уходит за носок? Отводи таз назад, будто садишься на стул.",
+"e": "Knee past your toes? Sit your hips back like onto a chair.",
+"h": "הברך עוברת את האצבעות? שלחו אגן לאחור כמו לשבת על כיסא."
+},
+"photo": true,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=vwK7vZNQwUI",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_sea_turtle",
+"g": "strength",
+"lvl": 1,
+"an": "sea_turtle",
+"t": {
+"r": "Мёртвый жук",
+"e": "Dead bug",
+"h": "חיפושית מתה"
+},
+"steps": {
+"r": [
+"Ляг на спину, подними руки и согнутые ноги.",
+"Медленно опусти противоположные руку и пятку. Поменяй стороны."
+],
+"e": [
+"Lie on your back with arms raised and knees bent up.",
+"Slowly lower opposite arm and heel. Alternate."
+],
+"h": [
+"שכבו על הגב עם ידיים למעלה וברכיים מורמות וכפופות.",
+"הורידו לאט יד ועקב נגדיים והחליפו."
+]
+},
+"tip": {
+"r": "Поясница отрывается от пола? Опускай руку и ногу меньше и медленнее.",
+"e": "Lower back lifting? Lower arm and leg less and slower.",
+"h": "הגב התחתון מתרומם? הורידו יד ורגל פחות ולאט יותר."
+},
+"photo": true,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=xtTIb6dC-vI",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_blue_whale",
+"g": "strength",
+"lvl": 1,
+"an": "blue_whale",
+"t": {
+"r": "Ягодичный мост",
+"e": "Glute bridge",
+"h": "גשר אגן"
+},
+"steps": {
+"r": [
+"Ляг на спину, согни колени, стопы на полу.",
+"Подними таз до линии плечи–колени и плавно опусти."
+],
+"e": [
+"Lie on your back, knees bent, feet flat.",
+"Lift hips in line with shoulders and knees, then lower slowly."
+],
+"h": [
+"שכבו על הגב בברכיים כפופות וכפות רגליים על הרצפה.",
+"הרימו אגן בקו עם הכתפיים והברכיים והורידו לאט."
+]
+},
+"tip": {
+"r": "Тянет в пояснице? Сожми ягодицы и не прогибайся выше линии.",
+"e": "Feel it in your lower back? Squeeze glutes and don’t arch past the line.",
+"h": "מרגישים בגב התחתון? כווצו ישבן ואל תקמרו מעל הקו."
+},
+"photo": false,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=wPM8icPu6H8",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_hammerhead_shark",
+"g": "strength",
+"lvl": 3,
+"an": "hammerhead_shark",
+"t": {
+"r": "Полуприсед на одной ноге",
+"e": "Supported single-leg squat",
+"h": "סקוואט על רגל אחת בתמיכה"
+},
+"steps": {
+"r": [
+"Держись за опору.",
+"На правой ноге слегка присядь и выпрямись.",
+"Колено направь по стопе. Повтори на левой."
+],
+"e": [
+"Hold a support.",
+"Bend your right knee slightly in line with the foot, then stand.",
+"Repeat on the left."
+],
+"h": [
+"החזיקו בתמיכה.",
+"כופפו מעט ברך ימין בכיוון כף הרגל והתיישרו.",
+"חזרו בשמאל."
+]
+},
+"tip": {
+"r": "Колено уходит внутрь? Приседай меньше и держи колено над стопой.",
+"e": "Knee caving in? Go less deep and keep the knee over your foot.",
+"h": "הברך נכנסת פנימה? רדו פחות ושמרו ברך מעל כף הרגל."
+},
+"photo": false,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=h2-kEXSFPkU",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_walrus",
+"g": "strength",
+"lvl": 1,
+"an": "walrus",
+"t": {
+"r": "Подъём на носки",
+"e": "Calf raises",
+"h": "עלייה על קצות האצבעות"
+},
+"steps": {
+"r": [
+"Держись за стену.",
+"Поднимись на носки обеих ног, задержись и медленно опусти пятки."
+],
+"e": [
+"Hold a wall.",
+"Rise onto both forefeet, pause and lower heels slowly."
+],
+"h": [
+"החזיקו בקיר.",
+"עלו על קצות האצבעות בשתי הרגליים, עצרו והורידו עקבים לאט."
+]
+},
+"tip": {
+"r": "Падаешь вперёд? Держись за стену и опускай пятки медленно.",
+"e": "Tipping forward? Hold the wall and lower heels slowly.",
+"h": "נופלים קדימה? החזיקו בקיר והורידו עקבים לאט."
+},
+"photo": false,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=XV-t_SwgaHI",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_manta_ray",
+"g": "strength",
+"lvl": 2,
+"an": "manta_ray",
+"t": {
+"r": "Наклон на одной ноге",
+"e": "Single-leg hinge",
+"h": "הטיה על רגל אחת"
+},
+"steps": {
+"r": [
+"Держись за опору.",
+"Слегка согни правую ногу, отведи левую назад и наклонись от таза.",
+"Вернись и смени ногу."
+],
+"e": [
+"Use support.",
+"Soften your right knee, extend left leg back and hinge at hips.",
+"Return and switch."
+],
+"h": [
+"היעזרו בתמיכה.",
+"כופפו מעט ברך ימין, שלחו שמאל לאחור והטו את הגוף מהאגן.",
+"חזרו והחליפו."
+]
+},
+"tip": {
+"r": "Спина круглая? Держи её прямой, наклон идёт от таза.",
+"e": "Rounding your back? Keep it straight, hinge from the hips.",
+"h": "הגב מתעגל? שמרו על גב ישר, ההטיה מהאגן."
+},
+"photo": false,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=iyF32PWb03g",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_polar_bear",
+"g": "strength",
+"lvl": 1,
+"an": "polar_bear",
+"t": {
+"r": "Отжимания от стены",
+"e": "Wall push-ups",
+"h": "שכיבות סמיכה מול קיר"
+},
+"steps": {
+"r": [
+"Ладони на стене на высоте груди.",
+"Держи тело прямо, согни локти и оттолкнись."
+],
+"e": [
+"Hands on wall at chest height.",
+"Keep body straight, bend elbows and push back."
+],
+"h": [
+"הניחו ידיים על הקיר בגובה החזה.",
+"שמרו על גוף ישר, כופפו מרפקים ודחפו חזרה."
+]
+},
+"tip": {
+"r": "Провисает живот? Напряги живот и ягодицы, тело — как доска.",
+"e": "Belly sagging? Tighten belly and glutes, body like a plank.",
+"h": "הבטן שוקעת? כווצו בטן וישבן, הגוף כמו קרש."
+},
+"photo": false,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=QpMTk21EmaM",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_lobster",
+"g": "strength",
+"lvl": 2,
+"an": "lobster",
+"t": {
+"r": "Касания плеч на четвереньках",
+"e": "Quadruped shoulder taps",
+"h": "נגיעות בכתף על שש"
+},
+"steps": {
+"r": [
+"Кисти под плечами, колени под тазом.",
+"Коснись противоположного плеча и верни ладонь.",
+"Чередуй без раскачки."
+],
+"e": [
+"Hands under shoulders, knees under hips.",
+"Tap opposite shoulder and return.",
+"Alternate without rocking."
+],
+"h": [
+"כפות ידיים מתחת לכתפיים וברכיים מתחת לאגן.",
+"געו בכתף הנגדית והחזירו יד.",
+"החליפו בלי להתנדנד."
+]
+},
+"tip": {
+"r": "Таз раскачивается? Двигай рукой медленнее и шире расставь колени.",
+"e": "Hips rocking? Move the hand slower and widen your knees.",
+"h": "האגן מתנדנד? הזיזו את היד לאט יותר והרחיבו ברכיים."
+},
+"photo": false,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=xBnchU4B3nk",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_hippopotamus",
+"g": "strength",
+"lvl": 1,
+"an": "hippopotamus",
+"t": {
+"r": "Вставание со скамьи",
+"e": "Sit to stand",
+"h": "קימה מספסל"
+},
+"steps": {
+"r": [
+"Сядь на устойчивую скамью, стопы на полу.",
+"Встань без рывка и медленно сядь."
+],
+"e": [
+"Sit on a stable bench with feet flat.",
+"Stand smoothly and sit slowly."
+],
+"h": [
+"שבו על ספסל יציב עם רגליים על הרצפה.",
+"קומו בשליטה ושבו לאט."
+]
+},
+"tip": {
+"r": "Встаёшь рывком? Наклонись вперёд и встань плавно, без помощи рук.",
+"e": "Standing with a jerk? Lean forward and rise smoothly, no hands.",
+"h": "קמים בטלטלה? הישענו קדימה וקומו בשליטה, בלי ידיים."
+},
+"photo": false,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=eutszbtbJM8",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_lion",
+"g": "strength",
+"lvl": 2,
+"an": "lion",
+"t": {
+"r": "Разножка на месте",
+"e": "Split squat",
+"h": "מכרע במקום"
+},
+"steps": {
+"r": [
+"Одна стопа впереди, вторая сзади.",
+"Опустись вертикально, согнув колени, и встань.",
+"Поменяй ноги."
+],
+"e": [
+"Stagger your feet.",
+"Bend both knees to lower straight down and rise.",
+"Switch feet."
+],
+"h": [
+"הניחו רגל אחת לפנים ואחת מאחור.",
+"כופפו ברכיים, רדו ישר וקומו.",
+"החליפו רגליים."
+]
+},
+"tip": {
+"r": "Колено бьёт об пол? Опускайся медленно, останавливайся над полом.",
+"e": "Knee banging the floor? Lower slowly and stop just above it.",
+"h": "הברך נוחתת על הרצפה? רדו לאט ועצרו מעליה."
+},
+"photo": false,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=Ms7aIhDm0uc",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+},
+{
+"key": "strength_leaping_marlin",
+"g": "strength",
+"lvl": 2,
+"an": "leaping_marlin",
+"t": {
+"r": "Шаг и фиксация на одной ноге",
+"e": "Step and stick",
+"h": "צעד וייצוב על רגל אחת"
+},
+"steps": {
+"r": [
+"Шагни на правую ногу, слегка согни колено и замри.",
+"Вернись на две стопы. Повтори на левой."
+],
+"e": [
+"Step onto your right foot, soften the knee and balance.",
+"Reset on both feet and switch."
+],
+"h": [
+"צעדו לרגל ימין, כופפו מעט את הברך והתייצבו.",
+"חזרו לשתי רגליים והחליפו."
+]
+},
+"tip": {
+"r": "Не можешь замереть? Делай шаг короче и смотри в одну точку.",
+"e": "Can’t hold still? Take a shorter step and look at one spot.",
+"h": "לא מצליחים לעצור? צעד קצר יותר והביטו בנקודה אחת."
+},
+"photo": false,
+"fr": [],
+"where": null,
+"v": [
+[
+"https://www.youtube.com/watch?v=ZLxyh_PEstI",
+{
+"r": "Демонстрация техники",
+"e": "Technique demo",
+"h": "הדגמת טכניקה"
+}
+]
+]
+}
+]);
+const SANIMAL={"gorilla": {"r": "Горилла", "e": "Gorilla", "h": "גורילה"}, "leaping_dolphin": {"r": "Дельфин", "e": "Dolphin", "h": "דולפין"}, "elephant": {"r": "Слон", "e": "Elephant", "h": "פיל"}, "powerful_orca": {"r": "Косатка", "e": "Orca", "h": "אורקה"}, "crab": {"r": "Краб", "e": "Crab", "h": "סרטן"}, "bison": {"r": "Бизон", "e": "Bison", "h": "ביזון"}, "sea_turtle": {"r": "Черепаха", "e": "Sea turtle", "h": "צב ים"}, "blue_whale": {"r": "Кит", "e": "Blue whale", "h": "לווייתן כחול"}, "hammerhead_shark": {"r": "Акула-молот", "e": "Hammerhead shark", "h": "כריש פטיש"}, "walrus": {"r": "Морж", "e": "Walrus", "h": "ניבתן"}, "manta_ray": {"r": "Манта", "e": "Manta ray", "h": "מנטה"}, "polar_bear": {"r": "Белый медведь", "e": "Polar bear", "h": "דוב קוטב"}, "lobster": {"r": "Лобстер", "e": "Lobster", "h": "לובסטר"}, "hippopotamus": {"r": "Бегемот", "e": "Hippo", "h": "היפופוטם"}, "lion": {"r": "Лев", "e": "Lion", "h": "אריה"}, "leaping_marlin": {"r": "Марлин", "e": "Marlin", "h": "מרלין"}};
+
+// Тексты интерфейса: r — русский, e — English, h — עברית. Коротко, для детей 6–7 лет.
+const T={
+ lang_pick:{r:'Выбери язык',e:'Choose a language',h:'בחרו שפה'},
+ hello:{r:'Привет! Как тебя зовут?',e:'Hi! What is your name?',h:'היי! איך קוראים לך?'},
+ nick:{r:'Никнейм',e:'Nickname',h:'כינוי'},
+ age:{r:'Возраст',e:'Age',h:'גיל'},
+ how_old:{r:'Сколько тебе лет?',e:'How old are you?',h:'בן/בת כמה את/ה?'},
+ start:{r:'Начать',e:'Start',h:'התחלה'},
+ err_profile:{r:'Напиши ник и возраст от 3 до 99',e:'Write a nickname and age from 3 to 99',h:'כתבו כינוי וגיל מ-3 עד 99'},
+ tab_court:{r:'Площадка',e:'Court',h:'מגרש'},tab_coach:{r:'Тренер',e:'Coach',h:'מאמן'},tab_diary:{r:'Дневник',e:'Diary',h:'יומן'},tab_skill:{r:'Скилл',e:'Skill',h:'מיומנות'},
+ back:{r:'Назад',e:'Back',h:'חזרה'},
+ of1000:{r:'из 1 000',e:'of 1,000',h:'מתוך 1,000'},
+ next_goal:{r:'Ближайшая цель: {n} попаданий',e:'Next goal: {n} shots made',h:'היעד הבא: {n} קליעות'},
+ today_makes:{r:'Сегодня попаданий: {n}',e:'Made today: {n}',h:'קליעות היום: {n}'},
+ mode_two:{r:'Два шага',e:'Two steps',h:'צעד וחצי'},mode_stand:{r:'С места',e:'Standing',h:'מהמקום'},
+ sec_near:{r:'Близко',e:'Close',h:'קרוב'},sec_mid:{r:'Средняя',e:'Mid-range',h:'חצי מרחק'},sec_three:{r:'Трёхочковые',e:'3-pointers',h:'שלשות'},
+ tap_other:{r:'Нажми другую точку на карте, чтобы сменить её',e:'Tap another spot on the map to change it',h:'לחצו על נקודה אחרת במפה כדי להחליף'},
+ marker_n:{r:'На площадке поставь фишку или бутылку с водой на точку {n}. Так ты запомнишь, откуда бросать.',e:'Put a cone or a water bottle on spot {n}. Then you remember where to shoot from.',h:'שימו קונוס או בקבוק מים על נקודה {n}. כך תזכרו מאיפה לזרוק.'},
+ two_hint:{r:'Начни чуть дальше. Сделай два шага и брось с отмеченной точки.',e:'Start a bit further back. Take two steps and shoot from the marked spot.',h:'מתחילים קצת רחוק יותר. עושים צעד וחצי וזורקים מהנקודה המסומנת.'},
+ save_first_n:{r:'Сохранить {a} попаданий с точки {n}?',e:'Save {a} made from spot {n}?',h:'לשמור {a} קליעות מנקודה {n}?'},
+ tap_spot:{r:'Нажми на точку',e:'Tap a spot',h:'לחצו על נקודה'},
+ three_locked:{r:'Трёхочковые откроются после 50 000 попаданий со средней',e:'3-pointers open after 50,000 mid-range shots made',h:'שלשות ייפתחו אחרי 50,000 קליעות מחצי מרחק'},
+ spot:{r:'Точка {n}',e:'Spot {n}',h:'נקודה {n}'},
+ zone_PAINT:{r:'в краске',e:'in the paint',h:'בתוך הצבע'},zone_MID:{r:'средняя',e:'mid-range',h:'חצי מרחק'},zone_THREE:{r:'за дугой',e:'3-point',h:'שלשה'},
+ put_marker:{r:'Поставь на точку фишку или бутылку с водой. Бросай оттуда.',e:'Put a cone or a water bottle on the spot. Shoot from there.',h:'שימו על הנקודה קונוס או בקבוק מים. זורקים משם.'},
+ from_spot:{r:'С этой точки: {n} попаданий',e:'From this spot: {n} made',h:'מהנקודה הזאת: {n} קליעות'},
+ exercise:{r:'Упражнение',e:'Exercise',h:'תרגיל'},
+ k_set:{r:'Бросок с места',e:'Set shot',h:'זריקה מהמקום'},
+ k_overhand:{r:'Два шага — Layup overhand',e:'Overhand layup',h:'צעד וחצי — יד מלמעלה'},
+ k_underhand:{r:'Два шага — Layup underhand',e:'Underhand layup',h:'צעד וחצי — יד מלמטה'},
+ k_reverse:{r:'Реверс',e:'Reverse layup',h:'רוורס'},
+ k_floater:{r:'Флоутер',e:'Floater',h:'פלואטר'},
+ hand:{r:'Рука',e:'Hand',h:'יד'},right:{r:'Правая',e:'Right',h:'ימין'},left:{r:'Левая',e:'Left',h:'שמאל'},
+ hand_hint:{r:'Справа бросай правой рукой, слева — левой',e:'On the right use your right hand, on the left your left',h:'מימין זורקים ביד ימין, משמאל ביד שמאל'},
+ how_many:{r:'Сколько попал?',e:'How many went in?',h:'כמה נכנסו?'},
+ only_makes:{r:'Считай только попадания',e:'Count only the shots that go in',h:'סופרים רק קליעות'},
+ save:{r:'Сохрани',e:'Save',h:'שמירה'},
+ saved:{r:'Сохранено!',e:'Saved!',h:'נשמר!'},
+ how_shoot:{r:'Как бросать?',e:'How to shoot?',h:'איך זורקים?'},
+ change_spot:{r:'Сменить точку',e:'Change spot',h:'החלפת נקודה'},
+ pick_spot:{r:'Выбери точку',e:'Choose a spot',h:'בחרו נקודה'},
+ save_first:{r:'Сначала сохрани попадания с этой точки?',e:'Save the shots from this spot first?',h:'לשמור קודם את הקליעות מהנקודה הזאת?'},
+ save_and_go:{r:'Сохрани и перейди',e:'Save and go',h:'שמירה ומעבר'},
+ dont_save:{r:'Не сохранять',e:'Don’t save',h:'בלי לשמור'},
+ cancel:{r:'Отмена',e:'Cancel',h:'ביטול'},
+ close:{r:'Закрыть',e:'Close',h:'סגירה'},
+ err_makes:{r:'Нажми «+», сколько мячей попало',e:'Tap “+” for each ball that went in',h:'לחצו „+” על כל כדור שנכנס'},
+ shots:{r:'Броски',e:'Shots',h:'זריקות'},dribbling:{r:'Дриблинг',e:'Dribbling',h:'כדרור'},
+ lvl1:{r:'Уровень 1 · Основа',e:'Level 1 · Basics',h:'שלב 1 · בסיס'},
+ lvl2:{r:'Уровень 2 · Продвижение',e:'Level 2 · Next step',h:'שלב 2 · התקדמות'},
+ lvl3:{r:'Уровень 3 · Сложнее',e:'Level 3 · Harder',h:'שלב 3 · קשה יותר'},
+ lvl4:{r:'Уровень 4 · Мастер',e:'Level 4 · Master',h:'שלב 4 · מאסטר'},
+ for_beginners:{r:'Для начинающих',e:'For beginners',h:'למתחילים'},
+ where:{r:'Где встать',e:'Where to stand',h:'איפה לעמוד'},
+ show_on_court:{r:'Показать на площадке',e:'Show on the court',h:'להראות במגרש'},
+ say_aloud:{r:'Скажи вслух',e:'Say it out loud',h:'תגידו בקול'},
+ what_do:{r:'Что сделать',e:'What to do',h:'מה לעשות'},
+ difference:{r:'В чём разница',e:'What is different',h:'מה ההבדל'},
+ if_wrong:{r:'Если не получается',e:'If it doesn’t work',h:'אם לא מצליח'},
+ watch:{r:'Смотреть технику',e:'Watch how',h:'צפו בטכניקה'},
+ open_link:{r:'Открыть упражнение',e:'Open the drill',h:'לפתוח את התרגיל'},
+ try_spot:{r:'Попробуй с точки {n}',e:'Try it from spot {n}',h:'נסו מנקודה {n}'},
+ start_drill:{r:'Начать упражнение',e:'Start the drill',h:'להתחיל את התרגיל'},
+ prev:{r:'Назад',e:'Back',h:'הקודם'},
+ photo_menu:{r:'Фото игрока',e:'Player photo',h:'תמונת שחקן'},pick_photo:{r:'Выбрать фото',e:'Choose a photo',h:'בחירת תמונה'},take_photo:{r:'Сделать фото',e:'Take a photo',h:'צילום תמונה'},remove_photo:{r:'Убрать фото',e:'Remove photo',h:'הסרת תמונה'},
+ move_zoom:{r:'Подвинь фото пальцем. Ползунок — увеличить.',e:'Move the photo with your finger. Slider — zoom.',h:'הזיזו את התמונה עם האצבע. המחוון — הגדלה.'},zoom:{r:'Увеличить',e:'Zoom',h:'הגדלה'},photo_err:{r:'Фото не открылось. Старое фото осталось.',e:'The photo didn’t open. Your old photo stays.',h:'התמונה לא נפתחה. התמונה הקודמת נשארה.'},
+ add_photo:{r:'Добавить фото',e:'Add photo',h:'הוספת תמונה'},change_photo:{r:'Изменить фото',e:'Change photo',h:'שינוי תמונה'},
+ medal_examples:{r:'Примеры медалей',e:'Medal examples',h:'דוגמאות למדליות'},tap_to_view:{r:'Нажми на медаль, чтобы рассмотреть',e:'Tap a medal to see it big',h:'לחצו על מדליה כדי לראות אותה בגדול'},
+ prev_medal:{r:'Предыдущая',e:'Previous',h:'הקודמת'},
+ lvl_name0:{r:'Детский уровень',e:'Kid level',h:'שלב ילדים'},lvl_name1:{r:'Средний уровень',e:'Middle level',h:'שלב בינוני'},lvl_name2:{r:'Высокий уровень',e:'Top level',h:'שלב גבוה'},
+ hoop:{r:'Кольцо',e:'Hoop',h:'סל'},
+ next:{r:'Дальше',e:'Next',h:'הבא'},
+ step_of:{r:'{a} из {b}',e:'{a} of {b}',h:'{a} מתוך {b}'},
+ safety:{r:'Безопасность: свободная площадка, удобная обувь, взрослый рядом.',e:'Safety: clear court, good shoes, an adult nearby.',h:'בטיחות: מגרש פנוי, נעליים נוחות, מבוגר בקרבת מקום.'},
+ temp_photo:{r:'Временный кадр — скоро будет своё фото',e:'Temporary photo — its own photo is coming',h:'תמונה זמנית — בקרוב תמונה משלה'},
+ how_many_times:{r:'Сколько раз сделал?',e:'How many times?',h:'כמה פעמים?'},
+ reps:{r:'{n} повторений',e:'{n} reps',h:'{n} חזרות'},
+ medals_for:{r:'Медали за это упражнение',e:'Medals for this drill',h:'מדליות לתרגיל הזה'},
+ to_next_medal:{r:'Сделано {a} из {b} до следующей медали',e:'Done {a} of {b} to the next medal',h:'בוצעו {a} מתוך {b} עד המדליה הבאה'},
+ mult_line:{r:'Скилл ×{m} · {n} повторений. До ×{m2} осталось {left}',e:'Skill ×{m} · {n} reps. {left} more to ×{m2}',h:'סקיל ×{m} · {n} חזרות. עוד {left} עד ×{m2}'},
+ today:{r:'Сегодня',e:'Today',h:'היום'},yesterday:{r:'Вчера',e:'Yesterday',h:'אתמול'},week:{r:'Неделя',e:'Week',h:'שבוע'},month:{r:'Месяц',e:'Month',h:'חודש'},
+ makes:{r:'Попадания',e:'Shots made',h:'קליעות'},
+ makes_n:{r:'{n} попаданий',e:'{n} made',h:'{n} קליעות'},
+ no_records:{r:'За это время записей нет',e:'Nothing saved for this time',h:'אין רשומות לזמן הזה'},
+ tap_to_fix:{r:'Нажми на запись, чтобы исправить',e:'Tap a record to fix it',h:'לחצו על רשומה כדי לתקן'},
+ fix:{r:'Исправь',e:'Fix it',h:'תיקון'},
+ delete:{r:'Удали',e:'Delete',h:'מחיקה'},
+ reg_date:{r:'Дата регистрации: {d}',e:'Joined: {d}',h:'תאריך הרשמה: {d}'},
+ reg_unknown:{r:'Дата регистрации неизвестна',e:'Join date unknown',h:'תאריך ההרשמה לא ידוע'},
+ stars_n:{r:'★ {n} звёзд',e:'★ {n} stars',h:'★ {n} כוכבים'},
+ of_100k:{r:'{n} из 100 000 попаданий',e:'{n} of 100,000 shots made',h:'{n} מתוך 100,000 קליעות'},
+ to_next_star:{r:'До следующей звезды: {n} попаданий',e:'Next star in: {n} shots made',h:'עד הכוכב הבא: {n} קליעות'},
+ skillset:{r:'Скилл-сет',e:'Skill set',h:'סט כישורים'},
+ sk_two:{r:'Два шага',e:'Two steps',h:'צעד וחצי'},sk_paint:{r:'С места · в краске',e:'Standing · paint',h:'מהמקום · בצבע'},sk_mid:{r:'С места · средняя',e:'Standing · mid-range',h:'מהמקום · חצי מרחק'},sk_three:{r:'С места · за дугой',e:'Standing · 3-point',h:'מהמקום · שלשה'},
+ red_star_note:{r:'★ красная — каждые 1 000 попаданий одного вида',e:'★ red — every 1,000 made of one kind',h:'★ אדום — כל 1,000 קליעות מסוג אחד'},
+ medals_drib:{r:'Медали за дриблинг',e:'Dribbling medals',h:'מדליות כדרור'},
+ no_medals:{r:'Пока 0 медалей',e:'0 medals so far',h:'עדיין 0 מדליות'},
+ how_medal:{r:'Как получить медаль?',e:'How to get a medal?',h:'איך מקבלים מדליה?'},
+ m100:{r:'100 повторений — детский уровень',e:'100 reps — kid level',h:'100 חזרות — שלב ילדים'},
+ m500:{r:'500 повторений — средний уровень',e:'500 reps — middle level',h:'500 חזרות — שלב בינוני'},
+ m1000:{r:'1 000 повторений — высокий уровень',e:'1,000 reps — top level',h:'1,000 חזרות — שלב גבוה'},
+ medal_note:{r:'У каждого упражнения своя медаль. Повторения копятся от тренировки к тренировке. После 1 000 растёт скилл: ×1, ×2, ×3…',e:'Each drill has its own medal. Reps add up from practice to practice. After 1,000 your skill grows: ×1, ×2, ×3…',h:'לכל תרגיל מדליה משלו. החזרות מצטברות מאימון לאימון. אחרי 1,000 הסקיל גדל: ×1, ×2, ×3…'},
+ medal_example:{r:'Пример медали',e:'Medal example',h:'דוגמה למדליה'},
+ to_three:{r:'До трёхочковых · {a} из 50 000 попаданий со средней',e:'To 3-pointers · {a} of 50,000 mid-range made',h:'עד השלשות · {a} מתוך 50,000 קליעות מחצי מרחק'},
+ three_open:{r:'Трёхочковые открыты!',e:'3-pointers are open!',h:'השלשות פתוחות!'},
+ change:{r:'Изменить',e:'Change',h:'שינוי'},
+ language:{r:'Язык',e:'Language',h:'שפה'},
+ years:{r:'{n} лет',e:'{n} years',h:'{n} שנים'},
+ photo_hint:{r:'Нажми, чтобы поставить фото',e:'Tap to add a photo',h:'לחצו כדי להוסיף תמונה'},
+ avatar:{r:'Аватар',e:'Avatar',h:'תמונת פרופיל'},
+};
+const LANGS=[['r','Русский'],['e','English'],['h','עברית']];
+// ===== Сила и аватары =====
+Object.assign(T,{
+ strength:{r:'Сила',e:'Strength',h:'כוח'},
+ strengthGuide:{r:'Повторения копятся за все тренировки. В упражнениях на одну ногу или руку считай каждую сторону отдельно. Сначала разминка, лучше с тренером. Больно или теряешь равновесие — остановись.',e:'Reps add up across all your workouts. For one-leg or one-arm moves, count each side separately. Warm up first, ideally with a coach. Stop if it hurts or you lose balance.',h:'החזרות מצטברות מכל האימונים. בתרגילים על רגל או יד אחת סופרים כל צד בנפרד. קודם חימום, עדיף עם מאמן. כואב או מאבדים שיווי משקל — עוצרים.'},
+ strengthDays:{r:'Дней тренировки раньше',e:'Earlier training days',h:'ימי אימון קודמים'},
+ st0:{r:'Детёныш',e:'Baby',h:'גור'},st1:{r:'Подросток',e:'Teen',h:'נער'},st2:{r:'Взрослый зверь',e:'Grown beast',h:'חיה בוגרת'},
+ av_progress:{r:'Аватар за упражнение · {a}',e:'Avatar for this exercise · {a}',h:'אווטאר לתרגיל · {a}'},
+ av_next:{r:'{n} из {g} · до «{s}» ещё {left}',e:'{n} of {g} · {left} more to “{s}”',h:'{n} מתוך {g} · עוד {left} עד "{s}"'},
+ av_all:{r:'Все три открыты · всего {n} повторений',e:'All three unlocked · {n} reps total',h:'שלושתם פתוחים · סה״כ {n} חזרות'},
+ avatars_my:{r:'Мои аватары',e:'My avatars',h:'האווטארים שלי'},
+ avatars_open:{r:'Открыто {a} из 48',e:'{a} of 48 unlocked',h:'נפתחו {a} מתוך 48'},
+ av_hint:{r:'Каждое силовое упражнение открывает зверя: 100 повторений — детёныш, 500 — подросток, 1000 — взрослый.',e:'Each strength exercise unlocks a beast: 100 reps — baby, 500 — teen, 1000 — grown.',h:'כל תרגיל כוח פותח חיה: 100 חזרות — גור, 500 — נער, 1000 — בוגר.'},
+ av_choose:{r:'Выбрать',e:'Choose',h:'לבחור'},av_chosen:{r:'✓ Выбран',e:'✓ Chosen',h:'✓ נבחר'},
+ av_locked:{r:'{ex} · {g} повт.',e:'{ex} · {g} reps',h:'{ex} · {g} חזרות'},
+ av_train:{r:'К тренировке',e:'Train',h:'לאימון'},
+ av_photo:{r:'Моё фото',e:'My photo',h:'התמונה שלי'},av_use_photo:{r:'Вернуть своё фото',e:'Back to my photo',h:'לחזור לתמונה שלי'},
+ av_new:{r:'Открыт новый аватар!',e:'New avatar unlocked!',h:'נפתח אווטאר חדש!'},
+ av_also:{r:'Ещё открыт: {s}',e:'Also unlocked: {s}',h:'נפתח גם: {s}'},
+ av_set:{r:'Установить',e:'Set it',h:'להגדיר'},av_later:{r:'Позже',e:'Later',h:'אחר כך'},
+ av_set_ok:{r:'Аватар установлен',e:'Avatar set',h:'האווטאר הוגדר'},
+ avatar_btn:{r:'🦁 Аватары',e:'🦁 Avatars',h:'🦁 אווטארים'},
+});
+// ===== Честная игра =====
+Object.assign(T,{
+ honest:{r:'BUZZER SHOTS — честное приложение. Записывай только то, что сделал на самом деле. Кто вписывает нереальные результаты, получает предупреждение, а потом блокировку.',e:'BUZZER SHOTS is an honest app. Log only what you really did. Unrealistic results get a warning, then a block.',h:'BUZZER SHOTS היא אפליקציה הוגנת. רושמים רק מה שבאמת עשיתם. תוצאות לא אמיתיות מקבלות אזהרה ואחר כך חסימה.'},
+ warn_title:{r:'Предупреждение',e:'Warning',h:'אזהרה'},
+ warn_per:{r:'Так много за один раз не бывает. Максимум за одну запись — {n} {w}. Раздели тренировку на несколько подходов.',e:'That’s too many at once. One entry can have at most {n} {w}. Split it into several sets.',h:'זה יותר מדי בפעם אחת. ברישום אחד אפשר עד {n} {w}. חלקו לכמה סטים.'},
+ warn_day:{r:'Сегодня уже очень много. Дневной лимит — {n} {w}. Отдохни, мышцам нужен отдых. Продолжишь завтра!',e:'That’s a lot for today. The daily limit is {n} {w}. Rest — muscles need it. Continue tomorrow!',h:'היום כבר הרבה מאוד. המגבלה היומית היא {n} {w}. תנוחו, השרירים צריכים מנוחה. ממשיכים מחר!'},
+ w_makes:{r:'попаданий',e:'makes',h:'קליעות'},w_reps:{r:'повторений',e:'reps',h:'חזרות'},
+ warn_next:{r:'Это первое предупреждение. Повторное нарушение — блокировка записи на 24 часа.',e:'This is your first warning. Next time, logging is blocked for 24 hours.',h:'זו אזהרה ראשונה. בפעם הבאה הרישום ייחסם ל-24 שעות.'},
+ understood:{r:'Понятно',e:'Got it',h:'הבנתי'},
+ blocked_title:{r:'Запись заблокирована',e:'Logging blocked',h:'הרישום חסום'},
+ blocked_text:{r:'Записывать результаты можно будет снова {d}. Смотреть уроки и тренироваться можно.',e:'You can log results again on {d}. Lessons and training stay open.',h:'אפשר יהיה לרשום שוב ב-{d}. השיעורים והאימונים פתוחים.'},
+});
+Object.assign(T,{
+ link_btn:{r:'Привязать аккаунт',e:'Link account',h:'לחבר חשבון'},
+ link_hint:{r:'Для рейтинга и сохранения прогресса в облаке. Нужна помощь родителя.',e:'For rankings and cloud backup. A parent’s help is needed.',h:'לדירוג ולגיבוי בענן. צריך עזרה של הורה.'},
+ link_parent:{r:'Это делает родитель. Почта родителя нигде не показывается, у игрока — только никнейм.',e:'A parent does this. The parent’s email is never shown; the player has only a nickname.',h:'הורה עושה זאת. המייל של ההורה לא מוצג, לשחקן יש רק כינוי.'},
+ link_consent:{r:'Я родитель и согласен(на) на хранение результатов ребёнка',e:'I am the parent and agree to storing my child’s results',h:'אני ההורה ומסכים/ה לשמירת התוצאות של הילד/ה'},
+ link_send:{r:'Получить код',e:'Get code',h:'לקבל קוד'},
+ link_code_sent:{r:'Код отправлен на {e}. Введи его:',e:'Code sent to {e}. Enter it:',h:'הקוד נשלח אל {e}. הזינו אותו:'},
+ link_verify:{r:'Подтвердить',e:'Confirm',h:'לאשר'},
+ link_err_form:{r:'Впиши почту и отметь согласие',e:'Enter an email and tick the consent',h:'הזינו מייל וסמנו הסכמה'},
+ link_err_net:{r:'Нет связи. Попробуй позже',e:'No connection. Try later',h:'אין חיבור. נסו מאוחר יותר'},
+ link_err_code:{r:'Код не подошёл',e:'Wrong code',h:'הקוד שגוי'},
+ link_err_nick:{r:'Такой никнейм уже занят. Поменяй ник в Скилле',e:'This nickname is taken. Change it in Skill',h:'הכינוי תפוס. שנו אותו במסך המיומנות'},
+ linked:{r:'Аккаунт привязан — результаты сохраняются в облаке',e:'Account linked — results are saved to the cloud',h:'החשבון מחובר — התוצאות נשמרות בענן'},
+});
+Object.assign(T,{
+ medals_n:{r:'Медалей: {n}',e:'Medals: {n}',h:'מדליות: {n}'},
+ no_medals_short:{r:'Нет медалей',e:'No medals yet',h:'אין עדיין מדליות'},
+ sk_top:{r:'лучший сверху',e:'best on top',h:'הטוב ביותר למעלה'},
+ cam_flip:{r:'Сменить камеру',e:'Switch camera',h:'להחליף מצלמה'},
+ cam_shot:{r:'Снять',e:'Take',h:'לצלם'},
+ cam_denied:{r:'Нет доступа к камере — разреши его в настройках телефона',e:'No camera access — allow it in phone settings',h:'אין גישה למצלמה — אשרו בהגדרות הטלפון'},
+});
+Object.assign(T,{
+ warn_next:{r:'Предупреждение {no} из {of}. После {of}-го следующее нарушение — блокировка записи на 24 часа.',e:'Warning {no} of {of}. After that, the next violation blocks logging for 24 hours.',h:'אזהרה {no} מתוך {of}. לאחר מכן ההפרה הבאה תחסום את הרישום ל-24 שעות.'},
+ warn_last:{r:'Это последнее предупреждение ({no} из {of}). Ещё одно нарушение — блокировка записи на 24 часа.',e:'This is your last warning ({no} of {of}). One more violation blocks logging for 24 hours.',h:'זו האזהרה האחרונה ({no} מתוך {of}). עוד הפרה אחת — חסימת רישום ל-24 שעות.'},
+});
+Object.assign(T,{
+ honor_wall:{r:'Стена почёта',e:'Wall of honor',h:'קיר הכבוד'},
+ to_cup:{r:'до кубка {n}',e:'{n} to a cup',h:'עוד {n} לגביע'},
+ red_star_note:{r:'🏆 Кубок — за каждые 1 000 попаданий одного вида: сначала бронзовый, потом серебряный, золотой и большой золотой.',e:'🏆 A cup for every 1,000 makes of one kind: bronze first, then silver, gold and big gold.',h:'🏆 גביע על כל 1,000 קליעות מסוג אחד: קודם ארד, אחר כך כסף, זהב וזהב גדול.'},
+});
+Object.assign(T,{
+ cups_title:{r:'Кубки: за каждые 1 000 попаданий одного вида — бронза, серебро, золото, платина',e:'Cups: every 1,000 makes of one kind — bronze, silver, gold, platinum',h:'גביעים: כל 1,000 קליעות מסוג אחד — ארד, כסף, זהב, פלטינה'},
+ rings_title:{r:'Перстни: 10 000, 50 000 и 100 000 попаданий',e:'Rings: 10,000, 50,000 and 100,000 makes',h:'טבעות: 10,000, 50,000 ו-100,000 קליעות'},
+ red_star_note:{r:'🏆 Кубок — за каждые 1 000 попаданий одного вида: бронза, серебро, золото, дальше платина. 💍 Перстни — за 10 000, 50 000 и 100 000 попаданий.',e:'🏆 A cup for every 1,000 makes of one kind: bronze, silver, gold, then platinum. 💍 Rings for 10,000, 50,000 and 100,000 makes.',h:'🏆 גביע על כל 1,000 קליעות מסוג אחד: ארד, כסף, זהב, ואז פלטינה. 💍 טבעות על 10,000, 50,000 ו-100,000 קליעות.'},
+});
+Object.assign(T,{
+ meta_reg:{r:'Регистрация с {d}',e:'Registered {d}',h:'רישום מ-{d}'},
+ meta_total:{r:'{n} из 100 000',e:'{n} of 100,000',h:'{n} מתוך 100,000'},
+ star_eq:{r:'1 ★ = 1 000 попаданий',e:'1 ★ = 1,000 makes',h:'★ 1 = 1,000 קליעות'},
+ meta_star:{r:'до ★ {n}',e:'{n} to ★',h:'עוד {n} ל-★'},
+});
+
+// ================= BUZZER SHOTS — тестовый пилот =================
+const KEY='buzzer_shots_v3',AKEY='buzzer_shots_avatar_v3';
+const blank=()=>({lang:null,profile:null,series:[],drills:[],strength:[],avatar:null,seenAv:null,strikes:[],flags:[],blockUntil:0,seq:1});
+let D=blank();
+try{const s=localStorage.getItem(KEY);if(s)D=Object.assign(blank(),JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const nid=()=>D.seq++;
+const L=()=>D.lang||'r';
+const tr=o=>o==null?'':typeof o==='string'?o:(o[L()]??o.r);
+const t=(k,p={})=>{let s=tr(T[k])||k;for(const[a,b]of Object.entries(p))s=s.split('{'+a+'}').join(b);return s};
+const LOC={r:'ru-RU',e:'en-US',h:'he-IL'};
+const fmt=n=>Number(n).toLocaleString(LOC[L()]).replace(/\u00a0|\u202f/g,' ');
+const q=s=>L()==='r'?'«'+s+'»':L()==='e'?'“'+s+'”':'"'+s+'"';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- Площадка (FIBA, метры; x — вправо со стороны игрока лицом к кольцу, y — от лицевой) ----------
+// BOARD и RIM — где нарисованы щит и кольцо (ближе к лицевой линии).
+const BOARD=.3,RIM=.64,W=15,HY=1.575,PH=2.45,PD=5.8,AR=6.75,CX=6.6,CY=HY+Math.sqrt(AR*AR-CX*CX),VIEW=HY+AR+1;
+const zoneOf=(x,y)=>{if(Math.abs(x)<=PH&&y<=PD)return'PAINT';const out=y<=CY?Math.abs(x)>CX:Math.hypot(x,y-HY)>AR;return out?'THREE':'MID'};
+// «С места»: точки по периметру краски (1, 2, 4, 5 — по боковым линиям, 11, 12, 13 — по линии штрафного),
+// 3 — прямо перед кольцом, средние 9, 10, 14–17 снаружи, трёхочковые 19–23. «Два шага»: 1–5 и флоутер 6–8 в краске.
+const SPOTS=[[1,-2.3,.9],[2,-2.45,3.3],[3,0,3.3],[4,2.45,3.3],[5,2.3,.9],[6,-2.45,5.7],[7,0,5.7],[8,2.45,5.7],
+ [9,-4.65,.9],[10,4.65,.9],[11,-2.45,5.8],[12,0,6.0],[13,2.45,5.8],[14,-5.1,3.0],[15,5.1,3.0],[16,-4.6,4.9],[17,4.6,4.9],
+ [19,-7.0,.6],[20,7.0,.6],[21,-6.0,7.3],[22,6.0,7.3],[23,0,9.0]]
+ .map(([n,x,y])=>({n,x,y,zone:zoneOf(x,y)}));
+const spotN=n=>SPOTS.find(s=>s.n===n);
+const spotIn=(mode,n)=>modeSpots(mode).find(s=>s.n===n)||spotN(n);
+// «Два шага»: 1, 5 — от щита, снизу, реверс; 3 — от щита, снизу; 2, 4, 6, 7, 8 — флоутер. «С места»: все, кроме 6–8.
+const TWO={1:['overhand','underhand','reverse'],5:['overhand','underhand','reverse'],3:['overhand','underhand'],2:['floater'],4:['floater'],6:['floater'],7:['floater'],8:['floater'],9:['floater']};
+const kindsFor=(mode,n)=>mode==='two'?(TWO[n]||[]):(n>=6&&n<=8?[]:['set']);
+// «Два шага» (по рисунку): ряд у кольца 1, 3, 5; средний ряд 2, 4, 6; у штрафного 7, 8, 9. Всё в краске.
+const TWO_POS={1:[-1.0,1.05],3:[0,1.56],5:[1.0,1.05],2:[-1.75,2.72],4:[0,2.72],6:[1.75,2.72],7:[-1.65,4.62],8:[0,4.62],9:[1.65,4.62]};
+const modeSpots=mode=>SPOTS.filter(s=>kindsFor(mode,s.n).length).map(s=>mode==='two'&&TWO_POS[s.n]?{...s,x:TWO_POS[s.n][0],y:TWO_POS[s.n][1],zone:'PAINT'}:s);
+const KIND_LESSON={set:'set_shot',overhand:'overhand',underhand:'underhand',reverse:'reverse',floater:'floater'};
+const STAR=1000,GRAND=100000,UNLOCK=50000,MAXM=999;
+
+// ---------- Подсчёты — всё из сохранённых подходов ----------
+const zoneOfRow=s=>spotIn(s.mode,s.spot)?.zone||'PAINT';
+const totals=()=>{const total=D.series.reduce((a,s)=>a+s.makes,0),mid=D.series.filter(s=>s.mode==='stand'&&zoneOfRow(s)==='MID').reduce((a,s)=>a+s.makes,0);
+ return{total,mid,stars:Math.floor(total/STAR),toStar:STAR-total%STAR,unlocked:mid>=UNLOCK}};
+const drillCount=k=>D.drills.filter(d=>d.key===k).reduce((a,d)=>a+d.reps,0);
+const TIERS=[[100,''],[500,'_9_15'],[1000,'_16plus']];
+// Кадры бросков v2: поверх фото — отдельный прозрачный слой траекторий (оранжевый — мяч, салатовый — шаги игрока).
+const OV=new Set(['bank_1','bank_2','layup_right_1','layup_right_2','layup_right_3','layup_left_1','layup_left_2','layup_left_3','overhand_1','overhand_2','overhand_3','underhand_1','underhand_2','underhand_3','floater_1','floater_2','floater_3','reverse_1','reverse_2','reverse_3','stepback_1','stepback_2','stepback_3']);
+const ART=['cross_step','between_cross','dribble','ball_taps','ball_wraps','figure8_roll','seated','pound','side_to_side','crossover','between','figure8','d333','cbb','behind_back','cone','two_ball','dribble_catch','tennis','wall','inout'];
+// Для новых упражнений своей картинки медали пока нет — временный значок в цветах уровня.
+const genericMedal=i=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${['#FFE7C2','#2B3A55','#3A2A22'][i]}" stroke="#C4FF45" stroke-width="7"/><circle cx="50" cy="52" r="22" fill="#FF821C" stroke="#1A1D1F" stroke-width="3"/><path d="M28 52H72M50 30V74M36 36Q50 52 36 68M64 36Q50 52 64 68" fill="none" stroke="#1A1D1F" stroke-width="3"/></svg>`);
+const medalSrc=(k,i)=>ART.includes(k)?'img/medal_'+k+TIERS[i][1]+'.webp':genericMedal(i);
+// ---------- Сила: 16 зверей × 3 возраста = 48 аватаров. Стадия зависит только от суммы повторений упражнения. ----------
+const SGOAL=[100,500,1000],SST=['100','500','1000'];
+const SLESS=()=>LESSONS.filter(l=>l.g==='strength');
+const avSrc=(an,i)=>'img/av/'+an+'_'+SST[i]+'.webp';
+const sLevel=k=>{const n=drillCount(k);return SGOAL.filter(g=>n>=g).length};
+const avId=(an,i)=>an+'_'+SST[i];
+const avParse=id=>{const m=/^(.+)_(100|500|1000)$/.exec(id||'');return m?{an:m[1],i:SST.indexOf(m[2]),key:'strength_'+m[1]}:null};
+const unlockedAv=()=>{const out=[];for(const l of SLESS()){const lv=sLevel(l.key);for(let i=0;i<lv;i++)out.push(avId(l.an,i))}return out};
+const avOk=id=>{const p=avParse(id);return!!p&&sLevel(p.key)>p.i};
+// Проверка после сохранения/правки/удаления: новые аватары → поздравление; закрытый выбранный → назад к фото.
+function syncAv(announce){
+ const now=unlockedAv();
+ if(!Array.isArray(D.seenAv)){D.seenAv=now;save();return}
+ const fresh=now.filter(x=>!D.seenAv.includes(x));
+ D.seenAv=D.seenAv.filter(x=>now.includes(x)).concat(fresh);
+ if(D.avatar&&!avOk(D.avatar))D.avatar=null;
+ save();
+ if(announce&&fresh.length){fresh.sort((a,b)=>avParse(b).i-avParse(a).i);V.modal={type:'newav',ids:fresh}}
+}
+const startOfDay=(off=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-off);return d.getTime()};
+const dayKey=ms=>{const d=new Date(ms);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const LK=Object.fromEntries(LESSONS.map(l=>[l.key,l]));
+
+if(!Array.isArray(D.strength))D.strength=[];
+for(const k of['strikes','flags'])if(!Array.isArray(D[k]))D[k]=[];if(typeof D.blockUntil!=='number')D.blockUntil=0;
+// ---------- Честная игра: лимиты, предупреждение, блокировка ввода. Те же правила потом проверяет сервер. ----------
+// Лимиты по возрасту: [за одну запись, за день]. shot — попадания, drib — повторения дриблинга, str — повторения силы.
+const AGE_LIM={
+ g6:{shot:[300,300],drib:[150,800],str:[40,150]},       // 6–8 лет
+ g9:{shot:[400,400],drib:[200,1000],str:[50,200]},      // 9–10 лет
+ g11:{shot:[500,500],drib:[300,1500],str:[100,400]},    // 11–14 лет
+ g15:{shot:[999,1000],drib:[400,2000],str:[150,600]}    // 15–18 лет (за одну запись поле принимает до 999)
+};
+const LIM={nightFrom:23,nightTo:6,blockHours:24,windowDays:14,warnings:2,override:null};
+const ageGroup=()=>{const a=D.profile?.age||10;return a<=8?'g6':a<=10?'g9':a<=14?'g11':'g15'};
+const limFor=type=>(LIM.override&&LIM.override[type])||AGE_LIM[ageGroup()][type];
+const kindOf=key=>LK[key]?.g==='strength'?'str':'drib';
+const dayTotal=type=>type==='shot'?D.series.filter(s=>s.at>=startOfDay()).reduce((a,s)=>a+s.makes,0):D.drills.filter(d=>d.at>=startOfDay()&&kindOf(d.key)===type).reduce((a,d)=>a+d.reps,0);
+const isNight=()=>{const h=new Date().getHours();return h>=LIM.nightFrom||h<LIM.nightTo};
+const blocked=()=>D.blockUntil>Date.now();
+// type: 'shot' | 'drib' | 'str'; n — число; edit — правка старой записи (без дневного лимита).
+// Нарушение 1 и 2 (за 14 дней) — предупреждение; 3-е — блокировка записи на 24 часа.
+function honest(type,n,edit){
+ if(blocked()){V.modal={type:'blocked'};render();return false}
+ const [per,day]=limFor(type);
+ let why=null;
+ if(n>per)why={k:'per',lim:per};
+ else if(!edit&&dayTotal(type)+n>day)why={k:'day',lim:day};
+ if(isNight())D.flags.push({at:Date.now(),type:'night',kind:type,n});
+ if(!why){save();return true}
+ D.strikes.push({at:Date.now(),why:why.k,kind:type,n,lim:why.lim,age:ageGroup()});
+ D.flags.push({at:Date.now(),type:'limit_'+why.k,kind:type,n,age:ageGroup()});
+ const recent=D.strikes.filter(x=>x.at>Date.now()-LIM.windowDays*864e5).length;
+ if(recent>LIM.warnings){D.blockUntil=Date.now()+LIM.blockHours*36e5;V.modal={type:'blocked'}}
+ else V.modal={type:'warn',k:why.k,lim:why.lim,kind:type,no:recent};
+ save();render();return false;
+}
+// ---------- Состояние экранов ----------
+let V={stack:[],tab:'court',mode:'stand',spot:null,kind:null,hand:'right',makes:0,dKey:null,reps:0,lesson:null,frame:0,cat:'shot',period:'today',modal:null,toast:null};
+const scr=()=>V.stack[V.stack.length-1]||'tabs';
+let lastScr=null;
+const go=s=>{V.stack.push(s);render(true)};
+const back=()=>{V.stack.pop();V.modal=null;render(true)};
+function toast(msg){V.toast=msg;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{V.toast=null;render()},2200)}
+
+// ---------- Мяч: логотип; оранжевая кожа с пупырышками растёт снизу, две салатовые дуги от «6 часов» к «12» ----------
+function ball(sz,frac,num){
+ frac=Math.max(0,Math.min(1,frac));const S=sz+16,c=S/2,r=sz/2,fy=c+r-2*r*frac,pr=r*.06,u=Math.random().toString(36).slice(2,7);
+ const seams=`M${c} ${c-r}V${c+r}M${c-r} ${c}H${c+r}M${c-r*.62} ${c-r*.79}Q${c-r*.12} ${c} ${c-r*.62} ${c+r*.79}M${c+r*.62} ${c-r*.79}Q${c+r*.12} ${c} ${c+r*.62} ${c+r*.79}`;
+ const sw=Math.max(5,r*.075),arc=frac>0?`<g fill="none" stroke="#C4FF45" stroke-width="${sw}" stroke-linecap="round">
+  <path d="M${c} ${c+r}A${r} ${r} 0 0 1 ${c} ${c-r}" pathLength="100" stroke-dasharray="${frac*100} 101"/>
+  <path d="M${c} ${c+r}A${r} ${r} 0 0 0 ${c} ${c-r}" pathLength="100" stroke-dasharray="${frac*100} 101"/></g>`:'';
+ return `<svg class="ball" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="${esc(num!=null?num+' '+t('of1000'):'BUZZER SHOTS')}"><defs>
+ <radialGradient id="gG${u}" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#8A8F93"/><stop offset=".6" stop-color="#55595D"/><stop offset="1" stop-color="#2C3033"/></radialGradient>
+ <radialGradient id="gO${u}" cx="40%" cy="35%" r="78%"><stop offset="0" stop-color="#FF9B42"/><stop offset=".6" stop-color="#EE6F12"/><stop offset="1" stop-color="#9A3F08"/></radialGradient>
+ <pattern id="p${u}" width="${pr}" height="${pr}" patternUnits="userSpaceOnUse"><circle cx="${pr/2}" cy="${pr/2}" r="${pr*.32}" fill="#FFB46E" opacity=".75"/><circle cx="${pr/2+pr*.08}" cy="${pr/2+pr*.1}" r="${pr*.32}" fill="#7A3207" opacity=".35"/></pattern>
+ <filter id="w${u}"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .9 0 0 0 0 .9 0 0 0 0 .9 0 0 0 -2.4 1.25"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <clipPath id="c${u}"><circle cx="${c}" cy="${c}" r="${r}"/></clipPath><clipPath id="f${u}"><rect x="0" y="${fy}" width="${S}" height="${S}"/></clipPath></defs>
+ <g clip-path="url(#c${u})"><circle cx="${c}" cy="${c}" r="${r}" fill="url(#gG${u})"/><circle cx="${c}" cy="${c}" r="${r}" fill="#fff" filter="url(#w${u})" opacity=".5"/>
+ <g clip-path="url(#f${u})"><circle cx="${c}" cy="${c}" r="${r}" fill="url(#gO${u})"/><circle cx="${c}" cy="${c}" r="${r}" fill="url(#p${u})"/></g>
+ <path d="${seams}" fill="none" stroke="#17191B" stroke-width="${r*.045}" stroke-linecap="round"/></g>
+ <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#111" stroke-width="1.5" opacity=".6"/>${arc}
+ ${num!=null?`<text x="${c}" y="${c+r*.17}" text-anchor="middle" class="bnum" font-size="${r*.42}">${fmt(num)}</text><text x="${c}" y="${c+r*.42}" text-anchor="middle" class="bsub" font-size="${r*.12}">${esc(t('of1000'))}</text>`:''}</svg>`;
+}
+
+function logoBall(){return `<svg class="lball" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="lbc"><circle cx="20" cy="20" r="18"/></clipPath>
+ <radialGradient id="lbg" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#9A9EA1"/><stop offset="1" stop-color="#3A3E41"/></radialGradient>
+ <radialGradient id="lbo" cx="40%" cy="60%" r="75%"><stop offset="0" stop-color="#FF9B42"/><stop offset="1" stop-color="#C4520C"/></radialGradient>
+ <pattern id="lbp" width="2.2" height="2.2" patternUnits="userSpaceOnUse"><circle cx="1.1" cy="1.1" r=".55" fill="#FFB46E" opacity=".7"/></pattern></defs>
+ <g clip-path="url(#lbc)"><rect width="40" height="20" fill="url(#lbg)"/><rect y="20" width="40" height="20" fill="url(#lbo)"/><rect y="20" width="40" height="20" fill="url(#lbp)"/>
+ <path d="M20 2V38M8.5 6Q17 20 8.5 34M31.5 6Q23 20 31.5 34" fill="none" stroke="#17191B" stroke-width="1.6"/><rect x="0" y="18.9" width="40" height="2.2" fill="#C4FF45"/></g></svg>`}
+const brand=()=>`<h1 class="brand" aria-label="BUZZER SHOTS" dir="ltr"><span aria-hidden="true">BUZZER SH</span>${logoBall()}<span aria-hidden="true">TS</span></h1>`;
+// Верхняя панель: кнопка «Назад» сбоку, заголовок строго по центру экрана; панель остаётся видна при прокрутке.
+const topbar=(title,act)=>`<div class="topbar"><div class="tb-side">${act?backBtn(act):''}</div><div class="tb-title">${title}</div><div class="tb-side"></div></div>`;
+// ---------- Площадка ----------
+const R_PX=17,SCREEN=360;
+// «С места» — площадка целиком; «Два шага» — зона у кольца крупнее, чтобы точки рядом с кольцом нажимались пальцем.
+function courtBox(spots){return spots.every(p=>Math.abs(p.x)<=2.6&&p.y<=6)?{x0:-3.1,x1:3.1,y1:7.9}:{x0:-W/2-.25,x1:W/2+.25,y1:VIEW+.5}}
+function court(spots,sel,lockedThree,highlight){
+ const u=30,B=courtBox(spots),wm=B.x1-B.x0,M=24*wm/SCREEN+.1,X=x=>(x-B.x0)*u,Y=y=>(M+y)*u,w=wm*u,h=(B.y1+M)*u,sw=u*.07,ln='rgba(255,255,255,.72)';
+ let s=`<div class="courtwrap" dir="ltr"><svg viewBox="0 0 ${w} ${h}" class="court" role="img" aria-label="${esc(t('tab_court'))}"><rect x="0" y="0" width="${w}" height="${h}" fill="#23272A"/>
+ <path d="M${X(-W/2)} ${Y(VIEW)}V${Y(0)}H${X(W/2)}V${Y(VIEW)}" fill="none" stroke="${ln}" stroke-width="${sw}"/>
+ <rect x="${X(-PH)}" y="${Y(0)}" width="${2*PH*u}" height="${PD*u}" fill="rgba(255,130,28,.10)" stroke="${ln}" stroke-width="${sw}"/>
+ <path d="M${X(-1.8)} ${Y(PD)}A${1.8*u} ${1.8*u} 0 0 0 ${X(1.8)} ${Y(PD)}" fill="none" stroke="${ln}" stroke-width="${sw}"/>
+ <path d="M${X(-1.8)} ${Y(PD)}A${1.8*u} ${1.8*u} 0 0 1 ${X(1.8)} ${Y(PD)}" fill="none" stroke="${ln}" stroke-width="${sw}" stroke-dasharray="${u*.3} ${u*.25}"/>
+ <path d="M${X(-CX)} ${Y(0)}V${Y(CY)}A${AR*u} ${AR*u} 0 0 0 ${X(CX)} ${Y(CY)}V${Y(0)}" fill="none" stroke="${ln}" stroke-width="${sw}"/>
+ <line x1="${X(-.9)}" y1="${Y(BOARD)}" x2="${X(.9)}" y2="${Y(BOARD)}" stroke="#fff" stroke-width="${sw*2}"/>
+ <circle cx="${X(0)}" cy="${Y(RIM)}" r="${.23*u}" fill="none" stroke="#FF821C" stroke-width="${sw*1.6}"/>
+ <text x="${X(0)}" y="${Y(0)-5*w/SCREEN}" text-anchor="middle" class="rimlbl" font-size="${15*w/SCREEN}" fill="#FF821C">${esc(t('hoop'))} ▼</text>`;
+ const r0=R_PX*w/SCREEN;
+ // зона нажатия 48 px; если соседняя точка близко — меньше, чтобы зоны не пересекались
+ const hitR=p=>{let dm=1e9;for(const q of spots)if(q!==p)dm=Math.min(dm,Math.hypot(p.x-q.x,p.y-q.y)*u);return Math.min(24*w/SCREEN,dm/2-3*w/SCREEN)};
+ for(const p of spots){const on=p.n===sel||p.n===highlight,lk=p.zone==='THREE'&&lockedThree,cx=X(p.x),cy=Y(p.y),dim=highlight&&!on?.3:1,r=on&&highlight?r0*1.2:r0;
+  s+=`<g class="spot" data-spot="${p.n}" tabindex="0" role="button" aria-label="${esc(t('spot',{n:p.n}))}${lk?' 🔒':''}" opacity="${dim}">
+  ${on&&highlight?`<circle cx="${cx}" cy="${cy}" r="${r*1.6}" fill="none" stroke="#FF821C" stroke-width="${u*.12}" class="pulse"/>`:''}
+  <circle cx="${cx}" cy="${cy}" r="${hitR(p)}" fill="transparent" class="hit"/>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="${on?'#FF821C':'#272B2E'}" stroke="${on?'#FF821C':lk?'#7D858B':'#C4FF45'}" stroke-width="${u*.1}"/>
+  <text x="${cx}" y="${cy+r*.36}" text-anchor="middle" class="sn" font-size="${r*.95}" fill="${on?'#1A1D1F':lk?'#9AA1A6':'#C4FF45'}">${p.n}</text>`;
+  if(lk){const lx=cx+r*.8,ly=cy-r*.75,k=r*.55;s+=`<rect x="${lx-k*.6}" y="${ly-k*.1}" width="${k*1.2}" height="${k*.9}" rx="${k*.15}" fill="#FF821C"/><path d="M${lx-k*.38} ${ly}V${ly-k*.25}A${k*.38} ${k*.38} 0 0 1 ${lx+k*.38} ${ly-k*.25}V${ly}" fill="none" stroke="#FF821C" stroke-width="${k*.2}"/>`}
+  s+='</g>'}
+ return s+'</svg></div>';
+}
+
+// ---------- Общие куски ----------
+const IC={court:'M4 2.5h16a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 20V4A1.5 1.5 0 0 1 4 2.5zM5 2.5v4.5a7 7 0 0 0 14 0V2.5M9.5 2.5v6h5v-6M12 4.6a1 1 0 1 1-.01 0',
+ coach:'M9 9.5h11.5v4.5H14A5.5 5.5 0 1 1 9 9.5zM8.5 15a1 1 0 1 0 .01 0M9 9.5V5M9 5c0-2 3-2.5 3-2.5M13 9.5V7',
+ diary:'M12 3a9 9 0 1 0 .01 0M3 12h18M12 3v18M6.2 5.2c3.2 3 3.2 10.6 0 13.6M17.8 5.2c-3.2 3-3.2 10.6 0 13.6',
+ skill:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z'};
+const nav=()=>`<nav>${['court','coach','diary','skill'].map(k=>`<button data-tab="${k}" class="${V.tab===k?'on':''}" aria-current="${V.tab===k?'page':'false'}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg></span>${esc(t('tab_'+k))}</button>`).join('')}</nav>`;
+const backBtn=(act='back',cls='')=>`<button class="backbtn ${cls}" data-act="${act}"><span class="arr">‹</span> ${esc(t('back'))}</button>`;
+const bottomBack=(act='back')=>`<button class="ghost wide rowdir" data-act="${act}"><span class="arr">‹</span> ${esc(t('back'))}</button>`;
+const stepper=(val,field)=>`<div class="stepper"><button class="round minus" data-step="${field}" data-d="-1" aria-label="−1">−</button>
+ <input class="num" inputmode="numeric" id="${field}" value="${val}" aria-label="${esc(field==='makes'?t('how_many'):t('how_many_times'))}"><button class="round plus" data-step="${field}" data-d="1" aria-label="+1">+</button></div>
+ <div class="chips c">${[5,10,50].map(d=>`<button class="chip" data-step="${field}" data-d="${d}">+${d}</button>`).join('')}</div>`;
+
+// ---------- Экраны ----------
+function langScreen(){
+ return `<div class="center"><img src="img/app_icon.webp" class="logo" alt=""><img src="img/logo.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr">
+ <div class="mu">${LANGS.map(([k])=>esc(T.lang_pick[k])).join(' · ')}</div>
+ <div class="col">${LANGS.map(([k,n])=>`<button class="big-btn" data-lang="${k}" lang="${k==='r'?'ru':k==='e'?'en':'he'}" dir="${k==='h'?'rtl':'ltr'}">${n}</button>`).join('')}</div></div>`;
+}
+function welcome(){
+ return `<div class="center"><img src="img/app_icon.webp" class="logo" alt=""><img src="img/logo.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr">
+ <form id="wf" class="col"><div class="big">${esc(t('hello'))}</div>
+ <label class="lbl">${esc(t('nick'))}<input class="inp" id="nick" maxlength="24" autocomplete="off"></label>
+ <label class="lbl">${esc(t('how_old'))}<input class="inp" id="age" inputmode="numeric" maxlength="2"></label>
+ <div class="honest">🤝 ${esc(t('honest'))}</div>
+ <div class="err" id="werr"></div><button class="main-btn">${esc(t('start'))}</button></form></div>`;
+}
+function home(){
+ const tt=totals(),inStar=tt.total%STAR;
+ return `<div class="main">
+ <div class="c"><img src="img/logo.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr"></div>
+ <div class="c">${ball(220,inStar/STAR,inStar)}</div>
+ <div class="goal">${esc(t('next_goal',{n:fmt((tt.stars+1)*STAR)}))}</div>
+ <div class="mu c">${esc(t('today_makes',{n:fmt(D.series.filter(s=>s.at>=startOfDay()).reduce((a,s)=>a+s.makes,0))}))}</div>
+ <div class="chips c">${['two','stand'].map(m=>`<button class="chip ${V.mode===m?'on':''}" data-mode="${m}">${esc(t('mode_'+m))}</button>`).join('')}</div>
+ ${court(modeSpots(V.mode),null,!tt.unlocked)}
+ <div class="mu c small">${esc(t('tap_spot'))}</div>
+ <div class="two homebtns"><button class="big-btn" data-tab="coach" data-cat="drib">⛹️ ${esc(t('dribbling'))}</button><button class="big-btn" data-tab="coach" data-cat="strength">💪 ${esc(t('strength'))}</button></div></div>`;
+}
+function spotScreen(){
+ const p=spotIn(V.mode,V.spot),tt=totals(),kinds=kindsFor(V.mode,V.spot);
+ if(!kinds.includes(V.kind))V.kind=kinds[0];
+ const fromHere=D.series.filter(s=>s.spot===V.spot&&s.mode===V.mode).reduce((a,s)=>a+s.makes,0);
+ const twoStep=V.kind!=='set';
+ return `${topbar('','back')}<div class="main">
+ <div class="c"><div class="big gr">${esc(t('spot',{n:p.n}))} · ${esc(t('mode_'+V.mode))}</div><div class="mu">${esc(t('zone_'+p.zone))}</div></div>
+ ${court(modeSpots(V.mode),p.n,!tt.unlocked)}
+ <div class="mu small c">${esc(t('tap_other'))}</div>
+ <div class="note" aria-live="polite">🧴 ${esc(t('marker_n',{n:p.n}))}${V.mode==='two'?'<br>👣 '+esc(t('two_hint')):''}</div>
+ <div class="card"><div class="lbl2">${esc(t('exercise'))}</div><div class="chips">${kinds.map(k=>`<button class="chip ${V.kind===k?'on':''}" data-kind="${k}">${esc(t('k_'+k))}</button>`).join('')}</div>
+ ${twoStep?`<div class="lbl2">${esc(t('hand'))}</div><div class="chips">${['right','left'].map(h=>`<button class="chip ${V.hand===h?'on':''}" data-hand="${h}">${esc(t(h))}</button>`).join('')}</div><div class="mu small">${esc(t('hand_hint'))}</div>`:''}
+ <button class="link-btn" data-act="howShoot">❓ ${esc(t('how_shoot'))}</button></div>
+ <div class="card c"><div class="big">${esc(t('how_many'))}</div>${stepper(V.makes,'makes')}<div class="mu small">${esc(t('only_makes'))}</div>
+ <div class="err" id="merr"></div><button class="main-btn" data-act="saveSeries">${esc(t('save'))}</button>
+ <div class="mu small">${esc(t('from_spot',{n:fmt(fromHere)}))}</div></div>
+ ${bottomBack()}</div>`;
+}
+function coach(){
+ const cnt=g=>LESSONS.filter(l=>l.g===g).length;
+ return `${topbar('<span class="ttl">'+esc(t('tab_coach'))+'</span>','home')}<div class="main">
+ <div class="chips c">${[['shot','shots'],['drib','dribbling'],['strength','strength']].map(([g,k])=>`<button class="chip big-chip ${V.cat===g?'on':''}" data-cat="${g}">${esc(t(k))} (${cnt(g)})</button>`).join('')}</div>
+ ${V.cat==='strength'?`<div class="mu small c">${esc(t('av_hint'))}</div>`:''}
+ ${[1,2,3,4].map(lv=>{const ls=LESSONS.filter(l=>l.g===V.cat&&l.lvl===lv);return ls.length?`<div class="lvl">${esc(t('lvl'+lv))}</div>${ls.map(lessonRow).join('')}`:''}).join('')}
+ ${bottomBack('home')}</div>`;
+}
+function lessonRow(l){
+ if(l.g==='strength'){const n=drillCount(l.key),lv=sLevel(l.key);
+  return `<button class="row" data-lesson="${l.key}"><span class="avthumb ${lv?'':'lockav'}"><img src="${avSrc(l.an,Math.max(0,lv-1))}" alt=""></span><span class="rt"><b class="gr">${esc(tr(l.t))}</b><small class="mu">${esc(tr(SANIMAL[l.an]))}${lv?' · '+esc(t('st'+(lv-1))):''}</small></span><span class="mu small">${fmt(n)}</span></button>`}
+ const extra=l.g==='shot'?`<span class="badge">${l.spot}</span>`:(()=>{const n=drillCount(l.key),got=TIERS.filter(x=>n>=x[0]).length;return `<span class="mu small">${got?'🏅'.repeat(got):''} ${fmt(n)}</span>`})();
+ return `<button class="row" data-lesson="${l.key}"><span class="rt"><b class="gr">${esc(tr(l.t))}</b>${l.say?`<small class="mu">${esc(q(tr(l.say)))}</small>`:''}</span>${extra}</button>`;
+}
+function gallery(l){
+ const fr=l.fr,n=fr.length,i=Math.min(V.frame,n-1);
+ return `<div class="gal"><div class="car" id="car" dir="ltr">${fr.map(([img,cap])=>`<figure><img src="img/lesson_${img}.webp" alt="${esc(tr(cap))}" loading="lazy">${OV.has(img)?`<img class="ovl" src="img/ov/${L()}/${img}.svg" alt="" aria-hidden="true">`:''}</figure>`).join('')}</div>
+ <div class="cap" id="cap"><b class="or" id="capn">${esc(t('step_of',{a:i+1,b:n}))}</b> <span id="capt">${esc(tr(fr[i][1]))}</span></div>
+ ${n>1?`<div class="dots" dir="ltr">${fr.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="galnav"><button class="chip ${i<=0?'hide':''}" data-act="prevFrame" id="prevb"><span class="arr">‹</span> ${esc(t('prev'))}</button><button class="chip ${i>=n-1?'hide':''}" data-act="nextFrame" id="nextb">${esc(t('next'))} <span class="arr">›</span></button></div>`:''}</div>`;
+}
+function avBlock(k){
+ const l=LK[k],n=drillCount(k),lv=sLevel(k);
+ const row=SGOAL.map((g,i)=>{const open=n>=g,f=Math.min(1,n/g);return `<div class="medal"><div class="mwrap avw">
+  <img src="${avSrc(l.an,i)}" class="mbase sil" alt=""><img src="${avSrc(l.an,i)}" class="mfill" alt="${esc(tr(SANIMAL[l.an]))} · ${esc(t('st'+i))}" style="clip-path:inset(${(1-f)*100}% 0 0 0)">
+  ${open?'':'<span class="lock">🔒</span>'}</div><b>${fmt(g)}</b><small class="mu">${esc(t('st'+i))}</small></div>`}).join('');
+ const status=lv<3?t('av_next',{n:fmt(n),g:fmt(SGOAL[lv]),s:t('st'+lv),left:fmt(SGOAL[lv]-n)}):t('av_all',{n:fmt(n)});
+ return `<div class="card c"><div class="lbl2 c">${esc(t('av_progress',{a:tr(SANIMAL[l.an])}))}</div><div class="medals3" dir="ltr">${row}</div><div class="mu">${esc(status)}</div>
+  ${lv?`<button class="chip" data-act="openAvatars">${esc(t('avatars_my'))}</button>`:''}</div>`;
+}
+function medalsBlock(k){
+ if(LK[k].g==='strength')return avBlock(k);
+ const n=drillCount(k),lv=TIERS.filter(x=>n>=x[0]).length,nx=TIERS[lv];
+ const row=TIERS.map(([goal],i)=>{const f=Math.min(1,n/goal),open=n>=goal;return `<div class="medal"><div class="mwrap">
+  <img src="${medalSrc(k,i)}" class="mbase" alt=""><img src="${medalSrc(k,i)}" class="mfill" alt="${esc(tr(ANIMAL[k]))} ${goal}" style="clip-path:inset(${(1-f)*100}% 0 0 0)">
+  ${open?'':'<span class="lock">🔒</span>'}</div><b>${fmt(goal)}</b></div>`}).join('');
+ let status;
+ if(nx)status=t('to_next_medal',{a:fmt(n),b:fmt(nx[0])});
+ else{const m=Math.floor(n/1000);status=t('mult_line',{m,n:fmt(n),m2:m+1,left:fmt((m+1)*1000-n)})}
+ return `<div class="card c"><div class="lbl2 c">${esc(t('medals_for'))} · ${esc(tr(ANIMAL[k]))}</div><div class="medals3" dir="ltr">${row}</div><div class="mu">${esc(status)}</div></div>`;
+}
+function strengthScreen(l){
+ const past=D.strength.filter(e=>e.key===l.key).length;
+ return `${topbar('','back')}<div class="main">
+ <div class="c"><div class="big gr">${esc(tr(l.t))}</div><div class="mu small">${esc(t('lvl'+l.lvl))}</div></div>
+ ${l.photo?`<img src="img/${l.key}.jpg" class="sphoto" alt="${esc(tr(l.t))}">`:''}
+ <div class="card"><b class="gr">${esc(t('what_do'))}</b><ol>${l.steps[L()].map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+ <div class="card"><b class="gr">${esc(t('if_wrong'))}</b><div>${esc(tr(l.tip))}</div></div>
+ ${l.v.map(([u,lab])=>`<a class="ghost wide vid" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><b>▶ ${esc(t('watch'))}</b><small class="mu">${esc(tr(lab))}</small></a>`).join('')}
+ ${avBlock(l.key)}
+ ${past?`<div class="mu small c">${esc(t('strengthDays'))}: ${past}</div>`:''}
+ <div class="card c"><div class="big">${esc(t('how_many_times'))}</div>${stepper(V.reps,'reps')}<div class="err" id="rerr"></div>
+ <button class="main-btn" data-act="saveStrength">${esc(t('save'))}</button></div>
+ <div class="mu small c">${esc(t('strengthGuide'))}</div>${bottomBack()}</div>`;
+}
+function lessonScreen(){
+ if(LK[V.lesson].g==='strength')return strengthScreen(LK[V.lesson]);
+ const l=LK[V.lesson],temp=l.fr.some(f=>/временный/.test(f[1].r));
+ return `${topbar('','back')}<div class="main">
+ <div class="c"><div class="big gr">${esc(tr(l.t))}</div><div class="mu small">${esc(t('lvl'+l.lvl))}</div></div>
+ ${gallery(l)}${temp?`<div class="mu small c">${esc(t('temp_photo'))}</div>`:''}
+ ${l.beg?`<div class="card grb"><b>${esc(t('for_beginners'))}</b><div>${esc(tr(l.beg))}</div></div>`:''}
+ ${l.g==='shot'?`<button class="card tapcard" data-act="showWhere"><b class="gr">${esc(t('where'))}</b><div>${esc(tr(l.where))}</div><span class="link">📍 ${esc(t('show_on_court'))}</span></button>`
+   :`<div class="card"><b class="gr">${esc(t('where'))}</b><div>${esc(tr(l.where))}</div></div>`}
+ ${l.say?`<div class="mu c small">${esc(t('say_aloud'))}</div><div class="say">${esc(q(tr(l.say)))}</div>`:''}
+ <div class="card"><b class="gr">${esc(t('what_do'))}</b><ol>${l.steps[L()].map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+ ${l.diff?`<div class="card"><b class="gr">${esc(t('difference'))}</b><div>${esc(tr(l.diff))}</div></div>`:''}
+ <div class="card"><b class="gr">${esc(t('if_wrong'))}</b><div>${esc(tr(l.tip))}</div></div>
+ ${l.g==='drib'?medalsBlock(l.key):''}
+ ${l.v.map(([u,lab])=>`<a class="ghost wide vid" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><b>▶ ${esc(u.includes('youtube')?t('watch'):t('open_link'))}</b><small class="mu">${esc(tr(lab))}</small></a>`).join('')}
+ <button class="main-btn" data-act="tryLesson">${esc(l.g==='shot'?t('try_spot',{n:l.spot}):t('start_drill'))}</button>
+ <div class="mu small c">${esc(t('safety'))}</div>${bottomBack()}</div>`;
+}
+function drillScreen(){
+ const l=LK[V.dKey];
+ return `${topbar('','back')}<div class="main">
+ <div class="c"><div class="big gr">${esc(tr(l.t))}</div></div>
+ ${medalsBlock(l.key)}
+ <div class="card c"><div class="big">${esc(t('how_many_times'))}</div>${stepper(V.reps,'reps')}<div class="err" id="rerr"></div>
+ <button class="main-btn" data-act="saveDrill">${esc(t('save'))}</button></div>${bottomBack()}</div>`;
+}
+function inPeriod(at){const p=V.period;
+ if(p==='today')return at>=startOfDay();if(p==='yesterday')return at>=startOfDay(1)&&at<startOfDay();
+ if(p==='week')return at>=startOfDay(6);const d=new Date();return at>=new Date(d.getFullYear(),d.getMonth(),1).getTime()}
+function diary(){
+ const S=D.series.filter(s=>inPeriod(s.at)),R=D.drills.filter(d=>inPeriod(d.at));
+ const days=[...new Set([...S,...R].map(x=>dayKey(x.at)))].sort((a,b)=>b-a);
+ const dname=k=>{const d=new Date(Math.floor(k/10000),Math.floor(k/100)%100-1,k%100);return d.toLocaleDateString(LOC[L()],{day:'numeric',month:'long'})};
+ return `${topbar('<span class="ttl">'+esc(t('tab_diary'))+'</span>','home')}<div class="main">
+ <div class="chips c">${['today','yesterday','week','month'].map(p=>`<button class="chip ${V.period===p?'on':''}" data-period="${p}">${esc(t(p))}</button>`).join('')}</div>
+ <div class="two">
+  <div class="card c"><div class="mu">${esc(t('makes'))}</div><div class="bignum">${fmt(S.reduce((a,s)=>a+s.makes,0))}</div></div>
+  <div class="card c"><div class="mu">${esc(t('dribbling'))}</div><div class="bignum">${fmt(R.filter(d=>LK[d.key]?.g!=='strength').reduce((a,d)=>a+d.reps,0))}</div><div class="mu small">${esc(t('reps',{n:''}).trim())}</div></div></div>
+ <div class="card c"><div class="mu">💪 ${esc(t('strength'))}</div><div class="bignum">${fmt(R.filter(d=>LK[d.key]?.g==='strength').reduce((a,d)=>a+d.reps,0))}</div><div class="mu small">${esc(t('reps',{n:''}).trim())}</div></div>
+ ${days.length?`<div class="mu small c">${esc(t('tap_to_fix'))}</div>`:`<div class="mu c">${esc(t('no_records'))}</div>`}
+ ${days.map(k=>{const ds=S.filter(s=>dayKey(s.at)===k).sort((a,b)=>b.at-a.at),dr=R.filter(d=>dayKey(d.at)===k).sort((a,b)=>b.at-a.at);
+  return `<div class="day"><div class="dayh">${esc(dname(k))}</div>
+  ${ds.length?`<div class="sec">${esc(t('shots'))} · ${esc(t('makes_n',{n:fmt(ds.reduce((a,s)=>a+s.makes,0))}))}</div>${ds.map(s=>`<button class="rec" data-edit="s${s.id}"><span>${esc(t('k_'+s.kind))} · ${esc(t('spot',{n:s.spot}))}</span><b>${esc(t('makes_n',{n:fmt(s.makes)}))}</b></button>`).join('')}`:''}
+  ${['drib','strength'].map(g=>{const rr=dr.filter(d=>(LK[d.key]?.g==='strength'?'strength':'drib')===g);return rr.length?`<div class="sec">${esc(t(g==='drib'?'dribbling':'strength'))} · ${esc(t('reps',{n:fmt(rr.reduce((a,d)=>a+d.reps,0))}))}</div>${rr.map(d=>`<button class="rec" data-edit="d${d.id}"><span>${esc(tr(LK[d.key].t))}</span><b>${esc(t('reps',{n:fmt(d.reps)}))}</b></button>`).join('')}`:''}).join('')}</div>`}).join('')}
+ ${bottomBack('home')}</div>`;
+}
+let AVA=null;try{AVA=localStorage.getItem(AKEY)}catch(e){}
+// Кубки: за каждые 1 000 попаданий одного вида. 1-й бронза, 2-й серебро, 3-й золото, 4-й и дальше платина. Каждый следующий крупнее.
+const CUPC=[['#CD7F32','#8C5523'],['#D9DEE2','#8E979D'],['#FFD34D','#C99A00'],['#E8F4FF','#7FA9C9']];
+function cupSVG(i,sz,lock){const c=lock?['#4A5056','#33393E']:CUPC[Math.min(i,3)],s=sz||[22,26,30,35][Math.min(i,3)];
+ return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" class="${lock?'lk':''}" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0z" fill="${c[0]}" stroke="${c[1]}" stroke-width="1"/><path d="M7 4H4a3 3 0 0 0 3 4M17 4h3a3 3 0 0 1-3 4" fill="none" stroke="${c[1]}" stroke-width="1.5"/><rect x="11" y="12" width="2" height="5" fill="${c[1]}"/><rect x="8" y="17" width="8" height="3" rx="1" fill="${c[0]}" stroke="${c[1]}" stroke-width="1"/>${!lock&&i>=3?'<path d="M10 5l1 1.5L12 5l1 1.5L14 5" fill="none" stroke="#fff" stroke-width=".8"/>':''}</svg>`}
+function cups(n){if(!n)return '';const show=Math.min(n,5);return Array.from({length:show},(_,k)=>cupSVG(n-show+k)).join('')+(n>5?`<b class="or"> ×${n}</b>`:'')}
+// Перстни — большие рубежи по всем попаданиям: 10 000, 50 000, 100 000.
+const RINGS=[[10000,'#FFC94D','#E0245E'],[50000,'#E6EEF5','#1FB36B'],[100000,'#FFD34D','#9BE7FF']];
+function ringSVG(i,lock){const [,band,gem]=RINGS[i],b=lock?'#4A5056':band,g=lock?'#5A6167':gem,big=i===2;
+ return `<svg width="${big?30:24}" height="${big?30:24}" viewBox="0 0 24 24" class="${lock?'lk':''}" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="7" ry="6" fill="none" stroke="${b}" stroke-width="2.6"/>${big?`<path d="M7 9h10l-2-4H9z" fill="${b}"/><path d="M9 5h6l-3 5z" fill="${g}" stroke="#fff" stroke-width=".5"/>`:i===1?`<rect x="8.5" y="5" width="7" height="5" rx="1" fill="${g}" stroke="${b}" stroke-width="1.2"/>`:`<circle cx="12" cy="7.5" r="3" fill="${g}" stroke="${b}" stroke-width="1.2"/>`}${lock?'':'<circle cx="10.6" cy="6.6" r=".7" fill="#fff"/>'}</svg>`}
+function animalBig(){
+ const p=avParse(D.avatar);
+ if(p&&avOk(D.avatar))return `<img src="${avSrc(p.an,p.i)}" class="bigav" alt="${esc(tr(SANIMAL[p.an]))}">`;
+ const any=unlockedAv()[0],q=avParse(any);
+ return q?`<img src="${avSrc(q.an,q.i)}" class="bigav dim" alt=""><span class="pick">${esc(t('av_choose'))}</span>`:`<img src="${avSrc('lion',2)}" class="bigav sil" alt=""><span class="pick">🔒 ${esc(t('strength'))}</span>`;
+}
+function avatarBig(){
+ const p=avParse(D.avatar);
+ if(p&&avOk(D.avatar))return `<img src="${avSrc(p.an,p.i)}" class="bigav" alt="${esc(tr(SANIMAL[p.an]))}">`;
+ return avatarSVG(120);
+}
+function avatarSVG(sz){
+ const u='a'+Math.random().toString(36).slice(2,6);
+ const shield='M50 6 L88 18 V48 C88 72 70 88 50 96 C30 88 12 72 12 48 V18 Z';
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="${u}"><path d="${shield}"/></clipPath></defs>
+ <circle cx="50" cy="50" r="49" fill="#23272A" stroke="#C4FF45" stroke-width="2"/>
+ ${AVA?`<image href="${AVA}" x="12" y="6" width="76" height="90" preserveAspectRatio="xMidYMid slice" clip-path="url(#${u})"/>`
+ :`<path d="${shield}" fill="#FF821C"/><path d="${shield}" fill="none" stroke="#1A1D1F" stroke-width="2" transform="translate(50 50) scale(.86) translate(-50 -50)"/>
+  <rect x="30" y="30" width="40" height="22" rx="2" fill="#fff" stroke="#1A1D1F" stroke-width="2.5"/><rect x="42" y="38" width="16" height="10" fill="none" stroke="#1A1D1F" stroke-width="2"/>
+  <ellipse cx="50" cy="56" rx="11" ry="3.5" fill="none" stroke="#C4FF45" stroke-width="3"/><path d="M40 57 L44 70 M50 59.5 V71 M60 57 L56 70 M42 64 H58" stroke="#fff" stroke-width="1.6" fill="none"/>`}
+ <path d="${shield}" fill="none" stroke="#C4FF45" stroke-width="3"/></svg>`;
+}
+function skill(){
+ const tt=totals(),p=D.profile,rg=p.reg?new Date(p.reg).toLocaleDateString(LOC[L()]):null;
+ const by=f=>D.series.filter(f).reduce((a,s)=>a+s.makes,0);
+ const g=[['sk_two',by(s=>s.mode==='two')],['sk_paint',by(s=>s.mode==='stand'&&zoneOfRow(s)==='PAINT')],['sk_mid',by(s=>s.mode==='stand'&&zoneOfRow(s)==='MID')],['sk_three',by(s=>s.mode==='stand'&&zoneOfRow(s)==='THREE')]];
+ const earned=LESSONS.filter(l=>l.g==='drib').map(l=>{const n=drillCount(l.key),lv=TIERS.filter(x=>n>=x[0]).length;return{l,n,lv}}).filter(x=>x.lv);
+ const best=[...earned].sort((a,b)=>b.lv-a.lv||b.n-a.n);
+ g.sort((a,b)=>b[1]-a[1]);const cupTotal=g.reduce((a,[,m])=>a+Math.floor(m/STAR),0);const op=V.open||(V.open={});
+ const tog=(k,title,extra)=>`<button class="acc ${op[k]?'on':''}" data-toggle="${k}" aria-expanded="${!!op[k]}"><span>${esc(title)}${extra?` <small class="mu">${esc(extra)}</small>`:''}</span><b class="pm">${op[k]?'−':'+'}</b></button>`;
+ return `${topbar('<span class="ttl">'+esc(t('tab_skill'))+'</span>','home')}<div class="main">
+ <div class="card prof profc hof">
+  <div class="plaque"><i></i><span>${esc(t('honor_wall'))}</span><i></i></div>
+  <div class="trio" dir="ltr">
+   <button class="ava side frame" data-act="photoMenu" aria-label="${esc(AVA?t('change_photo'):t('add_photo'))}"><span class="fr">${avatarSVG(76)}</span></button>
+   <button class="ava avabig" data-act="openAvatars" aria-label="${esc(t('avatars_my'))}"><span class="spot"></span>${animalBig()}</button>
+   <button class="side wall" data-act="${earned.length?'toggleMed':'goDrib'}" aria-label="${esc(t('medals_drib'))}"><span class="slots">${Array.from({length:4},(_,i)=>`<span class="hang"><b class="nail"></b><span class="rib"></span>${best[i]?`<img src="${medalSrc(best[i].l.key,best[i].lv-1)}" alt="${esc(tr(ANIMAL[best[i].l.key]))}">`:'<i></i>'}</span>`).join('')}</span>${earned.length>4?`<small>+${earned.length-4}</small>`:''}</button>
+  </div>
+  <div class="starsl"><svg class="bigstar" viewBox="0 0 64 64" width="54" height="54" aria-hidden="true"><defs><linearGradient id="gst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".35" stop-color="#f2c44e"/><stop offset=".65" stop-color="#b9801f"/><stop offset="1" stop-color="#ffe08a"/></linearGradient><radialGradient id="gsh" cx=".4" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M32 3l8.6 18.2 19.9 2.5-14.6 13.8 3.8 19.7L32 47.6 14.3 57.2l3.8-19.7L3.5 23.7l19.9-2.5z" fill="url(#gst)" stroke="#5a3a0c" stroke-width="2" stroke-linejoin="round"/><path d="M32 11l6 12.7 13.8 1.7-10.1 9.6 2.6 13.7L32 42z" fill="url(#gsh)"/></svg><b>${fmt(tt.stars)}</b></div>
+  <div class="nick gr">${esc(p.nick)}</div>
+  <div class="nickrow"><div class="shelf cupw" title="${esc(t('cups_title'))}"><span class="cupset">${[0,1,2,3].map(i=>cupSVG(i,null,cupTotal<=i)).join('')}</span><b class="board"></b></div>
+   <div class="ringbox ringw" title="${esc(t('rings_title'))}"><span class="lid"></span><span class="velvet">${[0,1,2].map(i=>ringSVG(i,tt.total<RINGS[i][0])).join('')}</span></div></div>
+  <div class="pair"><button class="chip photobtn" data-act="photoMenu">📷 ${esc(AVA?t('change_photo'):t('add_photo'))}</button><button class="chip" data-act="openAvatars">${esc(t('avatar_btn'))} · ${unlockedAv().length}/48</button></div>
+  <input type="file" accept="image/*" id="avapick" hidden><input type="file" accept="image/*" capture="user" id="avacam" hidden>
+  <div class="pmeta"><span>${esc(rg?t('meta_reg',{d:rg}):t('reg_unknown'))}</span><span class="pm2">${esc(t('meta_total',{n:fmt(tt.stars)}))} <i>★</i></span></div>
+  <div class="pnote">${esc(t('star_eq'))}</div>
+ </div>
+ ${sbOn()?`<div class="card c">${SY.player?`<div class="gr">☁️ ${esc(t('linked'))}</div>`:`<button class="big-btn" data-act="linkStart">☁️ ${esc(t('link_btn'))}</button><div class="mu small">${esc(t('link_hint'))}</div>`}</div>`:''}
+ <div class="honest">🤝 ${esc(t('honest'))}${blocked()?`<br><b class="red">⛔ ${esc(t('blocked_title'))}</b>`:''}</div>
+ <div class="card">${tog('sk',t('skillset'),t('sk_top'))}${g.map(([k,m],i)=>`<div class="sk"${i&&!op.sk?' hidden':''}><div class="row2"><b>${esc(t(k))}</b><span class="cups">${cups(Math.floor(m/STAR))}</span></div>
+  <div class="bar"><i style="width:${(m%STAR)/STAR*100}%"></i></div><div class="row2 small"><span class="gr">${fmt(m)}</span><span class="mu">${esc(t('to_cup',{n:fmt(STAR-m%STAR)}))}</span></div></div>`).join('')}<div class="mu small"${op.sk?'':' hidden'}>${esc(t('red_star_note'))}</div></div>
+ <div class="card" id="medcard">${tog('med',t('medals_drib'),earned.length?fmt(earned.length)+' / 21':'')}
+  ${earned.length?`<div class="mgrid">${best.map(({l,n,lv},i)=>`<button class="mcell" data-lesson="${l.key}"${i>2&&!op.med?' hidden':''}><img src="${medalSrc(l.key,lv-1)}" alt="${esc(tr(ANIMAL[l.key]))}"><b>${esc(tr(ANIMAL[l.key]))}</b><small>${esc(tr(l.t))}</small><small class="gr">${'🏅'.repeat(lv)}${n>=1000?' ×'+Math.floor(n/1000):''}</small></button>`).join('')}</div>`
+  :`<div class="c mu">${esc(t('no_medals'))}</div>`}
+  <div class="howm"${op.med?'':' hidden'}><b>${esc(t('how_medal'))}</b><ul><li>${esc(t('m100'))}</li><li>${esc(t('m500'))}</li><li>${esc(t('m1000'))}</li></ul><div class="mu small">${esc(t('medal_note'))}</div>
+  <div class="example"><b class="c">${esc(t('medal_examples'))}</b><div class="ex3" dir="ltr">${[0,1,2].map(i=>`<button class="medal exbtn" data-exmedal="${i}" aria-label="${esc(t('medal_examples'))}: ${fmt(TIERS[i][0])}"><img src="${medalSrc('pound',i)}" alt=""><small>${fmt(TIERS[i][0])}</small></button>`).join('')}</div><span class="mu small c">${esc(t('tap_to_view'))}</span></div></div></div>
+ <div class="card"><div class="small">${tt.unlocked?esc(t('three_open')):esc(t('to_three',{a:fmt(tt.mid)}))}</div><div class="bar"><i style="width:${Math.min(100,tt.mid/UNLOCK*100)}%"></i></div></div>
+ <div class="card">${[['nick',p.nick],['age',t('years',{n:p.age})],['language',LANGS.find(x=>x[0]===L())[1]]].map(([k,v])=>`<div class="setrow"><span><span class="mu">${esc(t(k))} ·</span> <b>${esc(v)}</b></span><button class="chip" data-edit-prof="${k}">${esc(t('change'))}</button></div>`).join('')}</div>
+ ${bottomBack('home')}</div>`;
+}
+
+function avatarsScreen(){
+ const cur=D.avatar&&avOk(D.avatar)?D.avatar:null,n=unlockedAv().length;
+ return `${topbar('<span class="ttl">'+esc(t('avatars_my'))+'</span>','back')}<div class="main">
+ <div class="mu c">${esc(t('avatars_open',{a:n}))}</div><div class="mu small c">${esc(t('av_hint'))}</div>
+ <button class="card avrow ${cur?'':'on'}" data-act="usePhoto"><span class="avph">${avatarSVG(64)}</span><b>${esc(t('av_photo'))}</b><span class="gr">${cur?esc(t('av_use_photo')):esc(t('av_chosen'))}</span></button>
+ ${SLESS().map(l=>`<div class="card"><div class="row2"><b class="gr">${esc(tr(SANIMAL[l.an]))}</b><span class="mu small">${esc(tr(l.t))} · ${fmt(drillCount(l.key))}</span></div>
+  <div class="avgrid">${SGOAL.map((g,i)=>{const id=avId(l.an,i),open=avOk(id);
+   return open?`<button class="avcell ${cur===id?'on':''}" data-setav="${id}"><img src="${avSrc(l.an,i)}" alt="${esc(tr(SANIMAL[l.an]))} · ${esc(t('st'+i))}"><small>${esc(t('st'+i))}</small><b>${cur===id?esc(t('av_chosen')):esc(t('av_choose'))}</b></button>`
+   :`<button class="avcell locked" data-lesson="${l.key}"><span class="lockwrap"><img src="${avSrc(l.an,i)}" class="sil" alt=""><span class="lock">🔒</span></span><small>${esc(t('st'+i))}</small><b class="mu">${esc(t('av_locked',{ex:'',g:fmt(g)}).replace(/^ · /,''))}</b><span class="link">${esc(t('av_train'))}</span></button>`}).join('')}</div></div>`).join('')}
+ ${bottomBack()}</div>`;
+}
+// ---------- Модальные окна ----------
+function modal(){
+ const m=V.modal;if(!m)return'';
+ let body='';
+ if(m.type==='where'){const l=LK[V.lesson];const sp=l.kinds[0]==='set'?modeSpots('stand'):modeSpots('two');
+  body=`<b class="big gr">${esc(t('where'))}</b><div>${esc(tr(l.where))}</div>${court(sp,null,!totals().unlocked,l.spot)}<button class="main-btn" data-act="closeModal">${esc(t('close'))}</button>`}
+ if(m.type==='confirm'){body=`<b class="big">${esc(t('save_first_n',{a:fmt(V.makes),n:V.spot}))}</b><button class="main-btn" data-act="saveAndGo">${esc(t('save_and_go'))}</button><button class="ghost wide" data-act="dropAndGo">${esc(t('dont_save'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`}
+ if(m.type==='edit'){const isS=m.id[0]==='s',rec=isS?D.series.find(s=>'s'+s.id===m.id):D.drills.find(d=>'d'+d.id===m.id);
+  body=`<b class="big gr">${esc(t('fix'))}</b><div>${esc(isS?t('k_'+rec.kind)+' · '+t('spot',{n:rec.spot}):tr(LK[rec.key].t))}</div>
+  <input class="inp num" id="editv" inputmode="numeric" value="${isS?rec.makes:rec.reps}"><div class="err" id="eerr"></div>
+  <button class="main-btn" data-act="saveEdit">${esc(t('save'))}</button><button class="ghost wide" data-act="delRec">${esc(t('delete'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`}
+if(m.type==='exmedal'){const i=m.i;body=`<button class="backbtn" data-act="closeModal"><span class="arr">‹</span> ${esc(t('back'))}</button>
+  <div class="c mu small">${esc(t('medal_examples'))} · ${esc(t('step_of',{a:i+1,b:3}))}</div>
+  <img src="${medalSrc('pound',i)}" class="bigmedal" alt="${esc(t('lvl_name'+i))}">
+  <div class="c"><div class="big gr">${esc(t('reps',{n:fmt(TIERS[i][0])}))}</div><div class="b">${esc(t('lvl_name'+i))}</div></div>
+  <div class="galnav"><button class="chip ${i===0?'hide':''}" data-exmedal="${i-1}"><span class="arr">‹</span> ${esc(t('prev_medal'))}</button><button class="chip ${i===2?'hide':''}" data-exmedal="${i+1}">${esc(t('next'))} <span class="arr">›</span></button></div>`}
+ if(m.type==='link')body=`<b class="big gr">☁️ ${esc(t('link_btn'))}</b><div class="mu small">${esc(t('link_parent'))}</div>
+  ${m.step==='email'?`<input class="inp" id="lemail" type="email" inputmode="email" placeholder="email" autocomplete="email"><label class="row2 small"><input type="checkbox" id="lcons"> ${esc(t('link_consent'))}</label><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkSend">${esc(t('link_send'))}</button>`
+  :`<div>${esc(t('link_code_sent',{e:m.email}))}</div><input class="inp num" id="lcode" inputmode="numeric" maxlength="8"><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkVerify">${esc(t('link_verify'))}</button>`}
+  <button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
+ if(m.type==='warn')body=`<div class="c"><div style="font-size:44px">⚠️</div><b class="big or">${esc(t('warn_title'))}</b>
+  <div>${esc(t(m.k==='per'?'warn_per':'warn_day',{n:fmt(m.lim),w:t(m.kind==='shot'?'w_makes':'w_reps')}))}</div>
+  <div class="mu small">${esc(t(m.no>=LIM.warnings?'warn_last':'warn_next',{no:m.no,of:LIM.warnings}))}</div></div><button class="main-btn" data-act="closeModal">${esc(t('understood'))}</button>`;
+ if(m.type==='blocked')body=`<div class="c"><div style="font-size:44px">⛔</div><b class="big red">${esc(t('blocked_title'))}</b>
+  <div>${esc(t('blocked_text',{d:new Date(D.blockUntil).toLocaleString(LOC[L()],{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}))}</div>
+  <div class="mu small">${esc(t('honest'))}</div></div><button class="main-btn" data-act="closeModal">${esc(t('understood'))}</button>`;
+ if(m.type==='newav'){const p=avParse(m.ids[0]),more=m.ids.slice(1).map(avParse);
+  body=`<div class="c newav"><div class="confetti" aria-hidden="true">🎉 ✨ 🎉</div><b class="big gr">${esc(t('av_new'))}</b>
+  <img src="${avSrc(p.an,p.i)}" class="bigav pop" alt=""><div class="big">${esc(tr(SANIMAL[p.an]))} · ${esc(t('st'+p.i))}</div>
+  <div class="mu small">${esc(tr(LK[p.key].t))} · ${esc(t('reps',{n:fmt(SGOAL[p.i])}))}</div>
+  ${more.length?`<div class="mu small">${esc(t('av_also',{s:more.map(x=>tr(SANIMAL[x.an])+' · '+t('st'+x.i)).join(', ')}))}</div>`:''}</div>
+  <button class="main-btn" data-setav="${m.ids[0]}">${esc(t('av_set'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('av_later'))}</button>`}
+ if(m.type==='cam')body=`<b class="big gr">📷 ${esc(t('take_photo'))}</b><div class="camwrap"><video id="camv" autoplay playsinline muted></video></div>
+  <div class="two"><button class="big-btn" data-act="camFlip">🔄 ${esc(t('cam_flip'))}</button><button class="main-btn" data-act="camShot">● ${esc(t('cam_shot'))}</button></div>
+  <button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
+ if(m.type==='photo')body=`<b class="big gr">${esc(t('photo_menu'))}</b><button class="big-btn" data-act="pickPhoto">🖼 ${esc(t('pick_photo'))}</button><button class="big-btn" data-act="takePhoto">📷 ${esc(t('take_photo'))}</button>${AVA?`<button class="ghost wide" data-act="removePhoto">${esc(t('remove_photo'))}</button>`:''}<button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
+ if(m.type==='crop')body=`<b class="big gr">${esc(t('photo_menu'))}</b><div class="mu small c">${esc(t('move_zoom'))}</div><div class="cropbox" id="cropbox">${cropSVG()}</div>
+  <label class="lbl c">${esc(t('zoom'))}<input type="range" id="cropz" min="1" max="3" step="0.01" value="${CROP.z}"></label>
+  <button class="main-btn" data-act="saveCrop">${esc(t('save'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
+ if(m.type==='prof'){
+  if(m.k==='language')body=`<b class="big gr">${esc(t('language'))}</b>${LANGS.map(([k,n])=>`<button class="big-btn ${L()===k?'on':''}" data-setlang="${k}" dir="${k==='h'?'rtl':'ltr'}">${n}</button>`).join('')}<button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
+  else body=`<b class="big gr">${esc(t(m.k))}</b><input class="inp" id="profv" ${m.k==='age'?'inputmode="numeric" maxlength="2"':'maxlength="24"'} value="${esc(m.k==='age'?D.profile.age:D.profile.nick)}"><div class="err" id="perr"></div>
+  <button class="main-btn" data-act="saveProf">${esc(t('save'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`}
+ return `<div class="modal" role="dialog" aria-modal="true"><div class="sheet">${body}</div></div>`;
+}
+
+// ---------- Отрисовка ----------
+function render(newScreen){
+ const html=document.documentElement;html.lang=L()==='r'?'ru':L()==='e'?'en':'he';html.dir=L()==='h'?'rtl':'ltr';
+ const key=!D.lang?'lang':!D.profile?'welcome':scr()+(scr()==='tabs'?V.tab:'');
+ const keep=!newScreen&&key===lastScr?window.scrollY:0;
+ let body;
+ if(!D.lang)body=langScreen();else if(!D.profile)body=welcome();
+ else{const s=scr();body=s==='spot'?spotScreen():s==='lesson'?lessonScreen():s==='drill'?drillScreen():s==='avatars'?avatarsScreen():
+  (V.tab==='court'?home():V.tab==='coach'?coach():V.tab==='diary'?diary():skill());body+=nav()}
+ document.getElementById('app').innerHTML=`<div class="screen ${D.profile?'hasnav':''}">${body}</div>${modal()}${V.toast?`<div class="toast" role="status">${esc(V.toast)}</div>`:''}`;
+ lastScr=key;window.scrollTo(0,keep);
+ const car=document.getElementById('car');
+ if(car){car.scrollLeft=V.frame*car.clientWidth;car.addEventListener('scroll',onCar,{passive:true})}
+ for(const id of['avapick','avacam']){const f=document.getElementById(id);if(f)f.addEventListener('change',onAvatar)}
+ const z=document.getElementById('cropz');if(z)z.addEventListener('input',e=>{CROP.z=+e.target.value;drawCrop()});
+ const cb=document.getElementById('cropbox');if(cb)cropDrag(cb);
+}
+function goFrame(i){const c=document.getElementById('car'),l=LK[V.lesson];if(!c||!l)return;i=Math.max(0,Math.min(l.fr.length-1,i));c.scrollTo({left:i*c.clientWidth,behavior:'smooth'});setFrame(i)}
+function onCar(e){const c=e.currentTarget;setFrame(Math.round(c.scrollLeft/(c.clientWidth||1)))}
+function setFrame(i){const l=LK[V.lesson];if(!l||i===V.frame||i<0||i>=l.fr.length)return;V.frame=i;
+ document.getElementById('capn').textContent=t('step_of',{a:i+1,b:l.fr.length});document.getElementById('capt').textContent=tr(l.fr[i][1]);
+ document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i));const nb=document.getElementById('nextb');if(nb)nb.classList.toggle('hide',i>=l.fr.length-1);const pb=document.getElementById('prevb');if(pb)pb.classList.toggle('hide',i<=0)}
+// Фото игрока: выбор или камера → предпросмотр в щите, сдвиг пальцем и увеличение → сохранение на устройстве.
+const SHIELD='M50 6 L88 18 V48 C88 72 70 88 50 96 C30 88 12 72 12 48 V18 Z';
+let CROP={src:null,w:1,h:1,z:1,x:0,y:0};
+let CAM=null;
+function camStop(){if(CAM){CAM.getTracks().forEach(t=>t.stop());CAM=null}}
+async function camStart(){camStop();
+ try{CAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:V.modal.facing},audio:false});const v=document.getElementById('camv');if(v){v.srcObject=CAM;v.classList.toggle('mirror',V.modal.facing==='user')}}
+ catch(e){camStop();V.modal=null;render();toast(t('cam_denied'));document.getElementById('avacam')?.click()}}
+function onAvatar(e){const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;
+ const r=new FileReader();r.onerror=()=>toast(t('photo_err'));r.onload=()=>{const img=new Image();img.onerror=()=>toast(t('photo_err'));
+  img.onload=()=>{CROP={src:r.result,w:img.width,h:img.height,z:1,x:0,y:0};V.modal={type:'crop'};render()};img.src=r.result};r.readAsDataURL(file)}
+function cropGeom(){const base=Math.max(76/CROP.w,90/CROP.h)*CROP.z,w=CROP.w*base,h=CROP.h*base;
+ const mx=Math.max(0,(w-76)/2),my=Math.max(0,(h-90)/2);CROP.x=Math.max(-mx,Math.min(mx,CROP.x));CROP.y=Math.max(-my,Math.min(my,CROP.y));
+ return{w,h,x:50-w/2+CROP.x,y:51-h/2+CROP.y,base}}
+function cropSVG(){const g=cropGeom();return `<svg viewBox="0 0 100 100" class="cropsvg"><defs><clipPath id="cpc"><path d="${SHIELD}"/></clipPath></defs>
+ <circle cx="50" cy="50" r="49" fill="#23272A"/><image id="cropimg" href="${CROP.src}" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" clip-path="url(#cpc)"/>
+ <path d="${SHIELD}" fill="none" stroke="#C4FF45" stroke-width="3"/></svg>`}
+function drawCrop(){const im=document.getElementById('cropimg');if(!im)return;const g=cropGeom();im.setAttribute('x',g.x);im.setAttribute('y',g.y);im.setAttribute('width',g.w);im.setAttribute('height',g.h)}
+function cropDrag(el){let st=null;el.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,ox:CROP.x,oy:CROP.y,k:100/el.clientWidth};el.setPointerCapture&&el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!st)return;CROP.x=st.ox+(e.clientX-st.x)*st.k;CROP.y=st.oy+(e.clientY-st.y)*st.k;drawCrop()});
+ const end=()=>st=null;el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+function saveCrop(){const g=cropGeom(),img=new Image();img.onload=()=>{const k=3,c=document.createElement('canvas');c.width=76*k;c.height=90*k;const x=c.getContext('2d');
+  x.drawImage(img,(g.x-12)*k,(g.y-6)*k,g.w*k,g.h*k);
+  AVA=c.toDataURL('image/jpeg',.85);try{localStorage.setItem(AKEY,AVA)}catch(e){toast(t('photo_err'))}V.modal=null;render()};img.src=CROP.src}
+
+// ---------- Действия ----------
+const readNum=id=>{const v=document.getElementById(id)?.value.trim();return/^\d+$/.test(v||'')?parseInt(v,10):NaN};
+function openSpot(n){
+ const p=spotIn(V.mode,n),tt=totals();
+ if(p.zone==='THREE'&&!tt.unlocked){toast(t('three_locked'));return}
+ V.spot=n;V.kind=kindsFor(V.mode,n)[0];V.hand=p.x<0?'left':'right';V.makes=0;go('spot');
+}
+function switchSpot(n){
+ const p=spotIn(V.mode,n);if(n===V.spot)return;
+ if(p.zone==='THREE'&&!totals().unlocked){toast(t('three_locked'));return}
+ V.makes=readNum('makes')||0;
+ if(V.makes>0){V.modal={type:'confirm',to:n};render();return}
+ applySpot(n);
+}
+function applySpot(n){const p=spotIn(V.mode,n),ks=kindsFor(V.mode,n);V.spot=n;if(!ks.includes(V.kind))V.kind=ks[0];V.hand=p.x<0?'left':p.x>0?'right':V.hand;V.makes=0;V.modal=null;render()}
+function saveSeries(){
+ const m=readNum('makes'),el=document.getElementById('merr');
+ if(!(m>=1&&m<=MAXM)){if(el)el.textContent=t('err_makes');return false}
+ if(!honest('shot',m))return false;
+ D.series.push({id:nid(),at:Date.now(),spot:V.spot,mode:V.mode,kind:V.kind,hand:V.kind==='set'?null:V.hand,makes:m});save();V.makes=0;typeof pushSoon==='function'&&sbOn()&&pushSoon();return true;
+}
+const ACT={
+ back,home(){V.stack=[];V.tab='court';render(true)},
+ nextFrame(){goFrame(V.frame+1)},prevFrame(){goFrame(V.frame-1)},
+ showWhere(){V.modal={type:'where'};render()},closeModal(){camStop();V.modal=null;render()},
+ tryLesson(){const l=LK[V.lesson];
+  if(l.g==='drib'){V.dKey=l.key;V.reps=0;go('drill');return}
+  V.mode=l.kinds[0]==='set'?'stand':'two';V.spot=l.spot;V.kind=l.kinds[0];V.hand=l.hand||(spotIn(V.mode,l.spot).x<0?'left':'right');V.makes=0;go('spot')},
+ howShoot(){V.makes=readNum('makes')||0;V.lesson=KIND_LESSON[V.kind];V.frame=0;go('lesson')},
+ saveAndGo(){const to=V.modal.to;if(saveSeries()){applySpot(to);toast(t('saved'))}else{V.modal=null;render()}},
+ dropAndGo(){applySpot(V.modal.to)},
+ saveSeries(){if(saveSeries())toast(t('saved'))},
+ saveDrill(){const n=readNum('reps'),el=document.getElementById('rerr');if(!(n>=1&&n<=9999)){el.textContent=t('err_makes');return}
+  if(!honest(kindOf(V.dKey),n))return;
+  D.drills.push({id:nid(),at:Date.now(),key:V.dKey,reps:n});save();sbOn()&&pushSoon();V.reps=0;syncAv(true);toast(t('saved'))},
+ saveStrength(){const n=readNum('reps'),el=document.getElementById('rerr');if(!(n>=1&&n<=9999)){el.textContent=t('err_makes');return}
+  if(!honest('str',n))return;
+  D.drills.push({id:nid(),at:Date.now(),key:V.lesson,reps:n});save();sbOn()&&pushSoon();V.reps=0;syncAv(true);toast(t('saved'))},
+ linkStart(){V.modal={type:'link',step:'email'};render()},
+ async linkSend(){const e=document.getElementById('lemail').value.trim(),c=document.getElementById('lcons').checked;
+  if(!/^\S+@\S+\.\S+$/.test(e)||!c){V.modal={type:'link',step:'email',err:t('link_err_form')};render();return}
+  try{await sbFetch('/auth/v1/otp',{email:e,create_user:true},false);V.modal={type:'link',step:'code',email:e};render()}catch(x){V.modal={type:'link',step:'email',err:t('link_err_net')};render()}},
+ async linkVerify(){const m=V.modal,code=document.getElementById('lcode').value.trim();
+  try{const j=await sbFetch('/auth/v1/verify',{type:'email',email:m.email,token:code},false);sbTok(j);
+   const by=new Date().getFullYear()-(D.profile.age||10);
+   SY.player=await sbFetch('/rest/v1/rpc/register_player',{p_nickname:D.profile.nick,p_birth_year:by,p_lang:L(),p_consent_version:SB.consent});sySave();
+   await pushAll(true);V.modal=null;toast(t('linked'))}
+  catch(x){V.modal={...m,err:/nickname_taken/.test(x.message)?t('link_err_nick'):t('link_err_code')};render()}},
+ toggleMed(){V.open=V.open||{};V.open.med=true;render();document.getElementById('medcard')?.scrollIntoView({behavior:'smooth',block:'start'})},
+ goDrib(){V.cat='drib';V.tab='coach';V.stack=[];render(true)},
+ openAvatars(){V.modal=null;go('avatars')},
+ usePhoto(){D.avatar=null;save();render()},
+ saveEdit(){const v=readNum('editv'),id=V.modal.id;if(!(v>=1&&v<=9999)){document.getElementById('eerr').textContent=t('err_makes');return}
+  if(!honest(id[0]==='s'?'shot':kindOf(D.drills.find(d=>'d'+d.id===id)?.key),v,true))return;
+  if(id[0]==='s')D.series.find(s=>'s'+s.id===id).makes=Math.min(v,MAXM);else D.drills.find(d=>'d'+d.id===id).reps=v;save();V.modal=null;syncAv(true);toast(t('saved'))},
+ delRec(){const id=V.modal.id;if(id[0]==='s')D.series=D.series.filter(s=>'s'+s.id!==id);else D.drills=D.drills.filter(d=>'d'+d.id!==id);save();V.modal=null;syncAv(true);render()},
+ photoMenu(){V.modal={type:'photo'};render()},pickPhoto(){V.modal=null;render();document.getElementById('avapick').click()},takePhoto(){if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){V.modal={type:'cam',facing:'user'};render();camStart()}else{V.modal=null;render();document.getElementById('avacam').click()}},
+ camFlip(){V.modal.facing=V.modal.facing==='user'?'environment':'user';camStart()},
+ camShot(){const v=document.getElementById('camv');if(!v||!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+  const x=c.getContext('2d');if(V.modal.facing==='user'){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(v,0,0);const src=c.toDataURL('image/jpeg',.9);camStop();
+  CROP={src,w:c.width,h:c.height,z:1,x:0,y:0};V.modal={type:'crop'};render()},
+ removePhoto(){AVA=null;try{localStorage.removeItem(AKEY)}catch(e){}V.modal=null;render()},saveCrop,
+ saveProf(){const k=V.modal.k,el=document.getElementById('perr'),v=document.getElementById('profv').value.trim();
+  if(k==='age'){const a=parseInt(v,10);if(!(a>=3&&a<=99)){el.textContent=t('err_profile');return}D.profile.age=a}else{if(!v){el.textContent=t('err_profile');return}D.profile.nick=v}
+  save();V.modal=null;toast(t('saved'))},
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-spot],[data-url]');if(!b)return;const d=b.dataset;
+ if(d.lang){D.lang=d.lang;save();render(true);return}
+ if(d.setlang){D.lang=d.setlang;save();V.modal=null;render();return}
+ if(d.tab){if(d.cat)V.cat=d.cat;V.tab=d.tab;V.stack=[];V.modal=null;render(true);return}
+ if(d.toggle){V.open=V.open||{};V.open[d.toggle]=!V.open[d.toggle];render();return}
+ if(d.setav){if(avOk(d.setav)){D.avatar=d.setav;save();V.modal=null;toast(t('av_set_ok'))}return}
+ if(d.mode){V.mode=d.mode;render();return}
+ if(d.cat){V.cat=d.cat;render();return}
+ if(d.period){V.period=d.period;render();return}
+ if(d.kind){V.makes=readNum('makes')||0;V.kind=d.kind;render();return}
+ if(d.hand){V.makes=readNum('makes')||0;V.hand=d.hand;render();return}
+ if(d.step){const inp=document.getElementById(d.step);let v=parseInt(inp.value,10)||0;v=Math.max(0,Math.min(d.step==='makes'?MAXM:9999,v+parseInt(d.d,10)));inp.value=v;V[d.step]=v;return}
+ if(d.lesson){V.lesson=d.lesson;V.frame=0;V.reps=0;V.modal=null;go('lesson');return}
+ if(d.edit){V.modal={type:'edit',id:d.edit};render();return}
+ if(d.exmedal!=null){V.modal={type:'exmedal',i:+d.exmedal};render();return}
+ if(d.editProf){V.modal={type:'prof',k:d.editProf};render();return}
+ if(d.url){window.open(d.url,'_blank','noopener');return}
+ if(d.spot){const n=+d.spot;
+  if(V.modal?.type==='pick'){const p=spotN(n);if(p.zone==='THREE'&&!totals().unlocked){toast(t('three_locked'));return}V.spot=n;V.makes=0;V.modal=null;render();return}
+  if(V.modal)return;
+  if(scr()==='tabs'&&V.tab==='court'){openSpot(n);return}
+  if(scr()==='spot'){switchSpot(n);return}
+  return}
+ if(d.act&&ACT[d.act]){ACT[d.act]();return}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-spot]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('input',e=>{if(e.target.id==='makes'||e.target.id==='reps'){const v=parseInt(e.target.value,10);V[e.target.id]=isNaN(v)?0:v}});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='wf'){const n=document.getElementById('nick').value.trim(),a=parseInt(document.getElementById('age').value,10);
+  if(!n||!(a>=3&&a<=99)){document.getElementById('werr').textContent=t('err_profile');return}
+  D.profile={nick:n,age:a,reg:Date.now()};save();V.tab='court';render(true)}});
+window.addEventListener('popstate',()=>{});
+
+// ---------- Онлайн (Supabase): привязка аккаунта родителя, перенос старых записей, отправка новых ----------
+// Пока SB.url пустой — всё работает офлайн, кнопка привязки не показывается. Ключ anon публичный; service_role сюда НЕЛЬЗЯ.
+const SB={url:'/*SB_URL*/',key:'/*SB_ANON*/',consent:'v1'};
+const SKEY='buzzer_shots_sync_v1';
+const sbOn=()=>/^https:\/\//.test(SB.url)&&SB.key.length>20;
+let SY={};try{SY=JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){}
+const sySave=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SY))}catch(e){}};
+async function sbFetch(path,body,auth=true){
+ if(auth&&SY.exp&&Date.now()>SY.exp-60e3)await sbRefresh();
+ const r=await fetch(SB.url+path,{method:'POST',headers:{'apikey':SB.key,'Content-Type':'application/json',...(auth&&SY.access?{'Authorization':'Bearer '+SY.access}:{})},body:JSON.stringify(body)});
+ const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+ if(!r.ok)throw new Error((j&&(j.message||j.msg||j.error_description))||('HTTP '+r.status));return j}
+async function sbRefresh(){const j=await sbFetch('/auth/v1/token?grant_type=refresh_token',{refresh_token:SY.refresh},false);sbTok(j)}
+function sbTok(j){SY.access=j.access_token;SY.refresh=j.refresh_token;SY.exp=Date.now()+j.expires_in*1000;sySave()}
+const rowS=s=>({client_id:'s'+s.id+'_'+s.at,at:s.at,mode:s.mode,spot:s.spot,kind:s.kind,hand:s.hand,makes:s.makes});
+const rowD=d=>({client_id:'d'+d.id+'_'+d.at,at:d.at,key:d.key,reps:d.reps});
+async function pushAll(imp){
+ if(!sbOn()||!SY.player||!navigator.onLine)return;
+ SY.sent=SY.sent||{};const sent=new Set(Object.keys(SY.sent));
+ const S=D.series.map(rowS).filter(x=>!sent.has(x.client_id)),R=D.drills.map(rowD).filter(x=>!sent.has(x.client_id));
+ if(!S.length&&!R.length)return;
+ const res=await sbFetch('/rest/v1/rpc/submit_entries',{p_player:SY.player,p_shots:S,p_reps:R,p_import:!!imp});
+ for(const x of[...S,...R])SY.sent[x.client_id]=1;sySave();
+ if(res&&res.status==='blocked'&&res.blocked_until){D.blockUntil=Math.max(D.blockUntil,new Date(res.blocked_until).getTime());save()}
+}
+const pushSoon=()=>{clearTimeout(pushSoon.t);pushSoon.t=setTimeout(()=>pushAll(false).catch(()=>{}),1500)};
+window.addEventListener('online',pushSoon);
+const _save=save;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&CAM){camStop();if(V.modal?.type==='cam'){V.modal=null;render()}}});
+syncAv(false);
+if(sbOn()&&SY.player)pushSoon();
+render(true);
+
+</script>
+</body>
+</html>
