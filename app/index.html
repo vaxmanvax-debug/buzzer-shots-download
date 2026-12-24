@@ -52,7 +52,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .note{background:#23272A;border-radius:14px;padding:10px 12px;font-size:14px}
 .center{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:24px;text-align:center}
 .col{display:flex;flex-direction:column;gap:12px;width:100%}
-.logo{width:180px;height:180px;border-radius:24px}
+.logo{width:180px;height:180px;background:none}
 .lbl{display:flex;flex-direction:column;gap:6px;text-align:start;color:var(--mu)}
 .inp{background:#23272A;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:18px;color:#fff;width:100%}
 .err{color:#FF6B6B;min-height:1.2em;font-size:14px}
@@ -1588,12 +1588,12 @@ const stepper=(val,field)=>`<div class="stepper"><button class="round minus" dat
 
 // ---------- Экраны ----------
 function langScreen(){
- return `<div class="center"><img src="img/app_icon.webp" class="logo" alt=""><img src="img/logo.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr">
+ return `<div class="center"><img src="img/ball_icon.webp" class="logo" alt=""><img src="img/logo_ball.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr">
  <div class="mu">${LANGS.map(([k])=>esc(T.lang_pick[k])).join(' · ')}</div>
  <div class="col">${LANGS.map(([k,n])=>`<button class="big-btn" data-lang="${k}" lang="${k==='r'?'ru':k==='e'?'en':'he'}" dir="${k==='h'?'rtl':'ltr'}">${n}</button>`).join('')}</div></div>`;
 }
 function welcome(){
- return `<div class="center"><img src="img/app_icon.webp" class="logo" alt=""><img src="img/logo.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr">
+ return `<div class="center"><img src="img/ball_icon.webp" class="logo" alt=""><img src="img/logo_ball.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr">
  <form id="wf" class="col"><div class="big">${esc(t('hello'))}</div>
  <label class="lbl">${esc(t('nick'))}<input class="inp" id="nick" maxlength="24" autocomplete="off"></label>
  <label class="lbl">${esc(t('how_old'))}<input class="inp" id="age" inputmode="numeric" maxlength="2"></label>
@@ -1605,7 +1605,7 @@ function welcome(){
 function home(){
  const tt=totals(),inStar=tt.total%STAR;
  return `<div class="main">
- <div class="c"><img src="img/logo.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr"></div>
+ <div class="c"><img src="img/logo_ball.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr"></div>
  <div class="c">${ball(220,inStar/STAR,inStar)}</div>
  <div class="goal">${esc(t('next_goal',{n:fmt((tt.stars+1)*STAR)}))}</div>
  <div class="mu c">${esc(t('today_makes',{n:fmt(D.series.filter(s=>s.at>=startOfDay()).reduce((a,s)=>a+s.makes,0))}))}</div>
