@@ -30,8 +30,9 @@ function setup(){$('m').innerHTML=`<div class="card"><h3>Подключение 
 <div class="row"><input id="u" placeholder="https://xxxx.supabase.co" size="40"><input id="k" placeholder="anon public key" size="50"><button class="btn or" onclick="saveCfg()">Сохранить</button></div></div>`}
 function saveCfg(){cfg={url:$('u').value.trim(),key:$('k').value.trim()};localStorage.setItem(CFG_KEY,JSON.stringify(cfg));init()}
 function login(msg){$('m').innerHTML=`<div class="card"><h3>Вход администратора</h3><div class="row"><input id="em" type="email" placeholder="почта администратора" size="34"><button class="btn or" onclick="sendCode()">Получить код</button></div>
-<div class="row" style="margin-top:8px"><input id="cd" placeholder="код из письма" size="12"><button class="btn" onclick="verify()">Войти</button></div><p class="err">${esc(msg||'')}</p>
+<div class="row" style="margin-top:8px"><button class="btn" style="background:#fff;color:#1f1f1f" onclick="gIn()"><b style="color:#4285F4">G</b> Войти через Google</button></div><div class="row" style="margin-top:8px"><input id="cd" placeholder="код из письма" size="12"><button class="btn" onclick="verify()">Войти</button></div><p class="err">${esc(msg||'')}</p>
 <p class="mu small"><a href="#" style="color:var(--mu)" onclick="localStorage.removeItem(CFG_KEY);cfg={};setup()">сменить проект</a></p></div>`}
+async function gIn(){await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}})}
 let EM='';async function sendCode(){EM=$('em').value.trim();const {error}=await sb.auth.signInWithOtp({email:EM,options:{shouldCreateUser:true}});login(error?error.message:'Код отправлен на '+EM);$('em').value=EM}
 async function verify(){const {data,error}=await sb.auth.verifyOtp({email:EM||$('em').value.trim(),token:$('cd').value.trim(),type:'email'});if(error)return login(error.message);me=data.user;checkAdmin()}
 async function checkAdmin(){const {data}=await sb.rpc('is_admin');if(!data){$('m').innerHTML='<div class="card err">Нет прав администратора. Добавь user_id в таблицу admins.</div>';return}
