@@ -226,7 +226,7 @@ nav button span{width:46px;height:26px}nav svg{width:19px;height:19px}
 .toast{bottom:84px}
 .hof .bigav.sil{filter:brightness(0) opacity(.5) drop-shadow(0 0 1px rgba(255,224,138,.9))}.hof .bigav.dim{filter:grayscale(1) opacity(.5)}
 .gbtn{background:#fff!important;color:#1f1f1f!important}.gbtn b{color:#4285F4;font-size:20px;margin-right:6px}
-</style>
+.red-btn{background:#c0392b!important;color:#fff!important}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1204,7 +1204,7 @@ const T={
  age:{r:'Возраст',e:'Age',h:'גיל'},
  how_old:{r:'Сколько тебе лет?',e:'How old are you?',h:'בן/בת כמה את/ה?'},
  start:{r:'Начать',e:'Start',h:'התחלה'},
- err_profile:{r:'Напиши ник и возраст от 3 до 99',e:'Write a nickname and age from 3 to 99',h:'כתבו כינוי וגיל מ-3 עד 99'},
+ err_profile:{r:'Напиши никнейм и возраст от 3 до 99',e:'Write a nickname and age from 3 to 99',h:'כתבו כינוי וגיל מ-3 עד 99'},
  tab_court:{r:'Площадка',e:'Court',h:'מגרש'},tab_coach:{r:'Тренер',e:'Coach',h:'מאמן'},tab_diary:{r:'Дневник',e:'Diary',h:'יומן'},tab_skill:{r:'Скилл',e:'Skill',h:'מיומנות'},
  back:{r:'Назад',e:'Back',h:'חזרה'},
  of1000:{r:'из 1 000',e:'of 1,000',h:'מתוך 1,000'},
@@ -1348,6 +1348,22 @@ Object.assign(T,{
  link_parent:{r:'Это делает родитель. Почта родителя нигде не показывается, у игрока — только никнейм.',e:'A parent does this. The parent’s email is never shown; the player has only a nickname.',h:'הורה עושה זאת. המייל של ההורה לא מוצג, לשחקן יש רק כינוי.'},
  link_consent:{r:'Я родитель и согласен(на) на хранение результатов ребёнка',e:'I am the parent and agree to storing my child’s results',h:'אני ההורה ומסכים/ה לשמירת התוצאות של הילד/ה'},
  link_send:{r:'Получить код',e:'Get code',h:'לקבל קוד'},
+ link_phone_hint:{r:'Номер телефона (Израиль) — чтобы тренер знал, чей это никнейм',e:'Phone number (Israel) — so the coach knows whose nickname it is',h:'מספר טלפון (ישראל) — כדי שהמאמן יידע של מי הכינוי'},
+ link_phone_btn:{r:'Подключить',e:'Connect',h:'לחבר'},
+ link_or_google:{r:'или',e:'or',h:'או'},
+ link_err_phone:{r:'Неправильный номер. Пример: 050-1234567 или +972501234567',e:'Wrong number. Example: 050-1234567 or +972501234567',h:'מספר שגוי. לדוגמה: 050-1234567 או ‎+972501234567'},
+ link_err_consent:{r:'Отметь согласие родителя',e:'Tick the parent consent',h:'סמנו הסכמת הורה'},
+ phone:{r:'Номер телефона',e:'Phone number',h:'מספר טלפון'},
+ have_acc:{r:'Уже зарегистрирован? Войти по номеру',e:'Already registered? Log in with phone',h:'כבר רשום? כניסה עם מספר טלפון'},
+ login_hint:{r:'Введи номер телефона, с которым регистрировался',e:'Enter the phone number you registered with',h:'הזינו את מספר הטלפון שאיתו נרשמתם'},
+ login_btn:{r:'Войти',e:'Log in',h:'כניסה'},
+ welcome_back:{r:'С возвращением, {n}!',e:'Welcome back, {n}!',h:'ברוך שובך, {n}!'},
+ err_phone_taken:{r:'Этот номер уже зарегистрирован — нажми «Войти по номеру»',e:'This number is already registered — tap “Log in with phone”',h:'המספר כבר רשום — לחצו "כניסה עם מספר טלפון"'},
+ err_phone_unknown:{r:'Такой номер не зарегистрирован',e:'This number is not registered',h:'המספר הזה לא רשום'},
+ logout:{r:'Выйти',e:'Log out',h:'יציאה'},
+ logout_q:{r:'Вы уверены, что хотите выйти?',e:'Are you sure you want to log out?',h:'בטוחים שרוצים לצאת?'},
+ logout_note:{r:'Результаты сохранены. Войти снова можно по номеру телефона.',e:'Your results are saved. Log back in with your phone number.',h:'התוצאות שמורות. אפשר להיכנס שוב עם מספר הטלפון.'},
+ logout_warn:{r:'Аккаунт не подключён к интернету — результаты на этом телефоне пропадут!',e:'Account is not synced — results on this phone will be lost!',h:'החשבון לא מסונכרן — התוצאות בטלפון יימחקו!'},
  link_google:{r:'Войти через Google',e:'Sign in with Google',h:'כניסה עם Google'},
  link_or_email:{r:'или по почте',e:'or by email',h:'או באימייל'},
  link_code_sent:{r:'Письмо отправлено на {e}. Открой ссылку из письма на этом устройстве — или введи код, если он есть в письме:',e:'Email sent to {e}. Open the link from it on this device — or enter the code if the email has one:',h:'נשלח מייל אל {e}. פתחו את הקישור במכשיר הזה — או הזינו את הקוד אם יש:'},
@@ -1355,7 +1371,7 @@ Object.assign(T,{
  link_err_form:{r:'Впиши почту и отметь согласие',e:'Enter an email and tick the consent',h:'הזינו מייל וסמנו הסכמה'},
  link_err_net:{r:'Нет связи. Попробуй позже',e:'No connection. Try later',h:'אין חיבור. נסו מאוחר יותר'},
  link_err_code:{r:'Код не подошёл',e:'Wrong code',h:'הקוד שגוי'},
- link_err_nick:{r:'Такой никнейм уже занят. Поменяй ник в Скилле',e:'This nickname is taken. Change it in Skill',h:'הכינוי תפוס. שנו אותו במסך המיומנות'},
+ link_err_nick:{r:'Такой никнейм уже занят. Поменяй никнейм в Скилле',e:'This nickname is taken. Change it in Skill',h:'הכינוי תפוס. שנו אותו במסך המיומנות'},
  linked:{r:'Аккаунт привязан — результаты сохраняются в облаке',e:'Account linked — results are saved to the cloud',h:'החשבון מחובר — התוצאות נשמרות בענן'},
 });
 Object.assign(T,{
@@ -1581,8 +1597,10 @@ function welcome(){
  <form id="wf" class="col"><div class="big">${esc(t('hello'))}</div>
  <label class="lbl">${esc(t('nick'))}<input class="inp" id="nick" maxlength="24" autocomplete="off"></label>
  <label class="lbl">${esc(t('how_old'))}<input class="inp" id="age" inputmode="numeric" maxlength="2"></label>
+ ${sbOn()?`<label class="lbl">${esc(t('phone'))}<input class="inp" id="wphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"></label><label class="row2 small"><input type="checkbox" id="wcons"> ${esc(t('link_consent'))}</label>`:''}
  <div class="honest">🤝 ${esc(t('honest'))}</div>
- <div class="err" id="werr"></div><button class="main-btn">${esc(t('start'))}</button></form></div>`;
+ <div class="err" id="werr"></div><button class="main-btn">${esc(t('start'))}</button></form>
+ ${sbOn()?`<button class="ghost wide" data-act="loginStart">${esc(t('have_acc'))}</button>`:''}</div>`;
 }
 function home(){
  const tt=totals(),inStar=tt.total%STAR;
@@ -1772,6 +1790,7 @@ function skill(){
   <div class="pnote">${esc(t('star_eq'))}</div>
  </div>
  ${sbOn()?`<div class="card c">${SY.player?`<div class="gr">☁️ ${esc(t('linked'))}</div>`:`<button class="big-btn" data-act="linkStart">☁️ ${esc(t('link_btn'))}</button><div class="mu small">${esc(t('link_hint'))}</div>`}</div>`:''}
+ ${D.profile?`<button class="ghost wide" data-act="logoutAsk">🚪 ${esc(t('logout'))}</button>`:''}
  <div class="honest">🤝 ${esc(t('honest'))}${blocked()?`<br><b class="red">⛔ ${esc(t('blocked_title'))}</b>`:''}</div>
  <div class="card">${tog('sk',t('skillset'),t('sk_top'))}${g.map(([k,m],i)=>`<div class="sk"${i&&!op.sk?' hidden':''}><div class="row2"><b>${esc(t(k))}</b><span class="cups">${cups(Math.floor(m/STAR))}</span></div>
   <div class="bar"><i style="width:${(m%STAR)/STAR*100}%"></i></div><div class="row2 small"><span class="gr">${fmt(m)}</span><span class="mu">${esc(t('to_cup',{n:fmt(STAR-m%STAR)}))}</span></div></div>`).join('')}<div class="mu small"${op.sk?'':' hidden'}>${esc(t('red_star_note'))}</div></div>
@@ -1812,8 +1831,10 @@ if(m.type==='exmedal'){const i=m.i;body=`<button class="backbtn" data-act="close
   <img src="${medalSrc('pound',i)}" class="bigmedal" alt="${esc(t('lvl_name'+i))}">
   <div class="c"><div class="big gr">${esc(t('reps',{n:fmt(TIERS[i][0])}))}</div><div class="b">${esc(t('lvl_name'+i))}</div></div>
   <div class="galnav"><button class="chip ${i===0?'hide':''}" data-exmedal="${i-1}"><span class="arr">‹</span> ${esc(t('prev_medal'))}</button><button class="chip ${i===2?'hide':''}" data-exmedal="${i+1}">${esc(t('next'))} <span class="arr">›</span></button></div>`}
+ if(m.type==='login')body=`<b class="big gr">📱 ${esc(t('have_acc'))}</b><div class="mu small">${esc(t('login_hint'))}</div><input class="inp" id="lgphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><div class="err">${esc(m.err||'')}</div><button class="main-btn" data-act="loginPhone">${esc(t('login_btn'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
+ if(m.type==='logout')body=`<div class="c"><div style="font-size:40px">🚪</div><b class="big">${esc(t('logout_q'))}</b><div class="mu small">${esc(t(SY.player?'logout_note':'logout_warn'))}</div></div><button class="main-btn red-btn" data-act="logout">${esc(t('logout'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='link')body=`<b class="big gr">☁️ ${esc(t('link_btn'))}</b><div class="mu small">${esc(t('link_parent'))}</div>
-  ${m.step==='email'?`<label class="row2 small"><input type="checkbox" id="lcons"> ${esc(t('link_consent'))}</label><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn gbtn" data-act="linkGoogle"><b>G</b> ${esc(t('link_google'))}</button><div class="mu small" style="text-align:center;margin:8px 0">${esc(t('link_or_email'))}</div><input class="inp" id="lemail" type="email" inputmode="email" placeholder="email" autocomplete="email"><button class="chip" data-act="linkSend">${esc(t('link_send'))}</button>`
+  ${m.step==='email'?`<div class="mu small">${esc(t('link_phone_hint'))}</div><input class="inp" id="lphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><label class="row2 small"><input type="checkbox" id="lcons"> ${esc(t('link_consent'))}</label><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkPhone">${esc(t('link_phone_btn'))}</button>${location.protocol==='https:'?`<div class="mu small" style="text-align:center;margin:8px 0">${esc(t('link_or_google'))}</div><button class="chip gbtn" data-act="linkGoogle"><b>G</b> ${esc(t('link_google'))}</button>`:''}`
   :`<div>${esc(t('link_code_sent',{e:m.email}))}</div><input class="inp num" id="lcode" inputmode="numeric" maxlength="8"><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkVerify">${esc(t('link_verify'))}</button>`}
   <button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='warn')body=`<div class="c"><div style="font-size:44px">⚠️</div><b class="big or">${esc(t('warn_title'))}</b>
@@ -1927,8 +1948,20 @@ const ACT={
  saveStrength(){const n=readNum('reps'),el=document.getElementById('rerr');if(!(n>=1&&n<=9999)){el.textContent=t('err_makes');return}
   if(!honest('str',n))return;
   D.drills.push({id:nid(),at:Date.now(),key:V.lesson,reps:n});save();sbOn()&&pushSoon();V.reps=0;syncAv(true);toast(t('saved'))},
+ async linkPhone(){const raw=document.getElementById('lphone').value,ph=ilPhone(raw),c=document.getElementById('lcons').checked;
+  if(!ph){V.modal={type:'link',step:'email',err:t('link_err_phone')};render();return}
+  if(!c){V.modal={type:'link',step:'email',err:t('link_err_consent')};render();return}
+  try{const j=await sbFetch('/auth/v1/signup',{},false);sbTok(j);SY.phone=ph;await finishLink()}
+  catch(x){V.modal={type:'link',step:'email',err:/nickname_taken/.test(x.message)?t('link_err_nick'):t('link_err_net')};render()}},
  linkGoogle(){if(!document.getElementById('lcons').checked){V.modal={type:'link',step:'email',err:t('link_err_form')};render();return}
   SY.pending='google';sySave();location.href=SB.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.href.split('#')[0])},
+ loginStart(){V.modal={type:'login'};render()},
+ async loginPhone(){const ph=ilPhone(document.getElementById('lgphone').value);
+  if(!ph){V.modal={type:'login',err:t('link_err_phone')};render();return}
+  try{const j=await sbFetch('/auth/v1/signup',{},false);sbTok(j);const r=await sbFetch('/rest/v1/rpc/login_by_phone',{p_phone:ph});applyLogin(r,ph);V.modal=null;V.tab='court';render(true);toast(t('welcome_back',{n:r.nickname}))}
+  catch(x){V.modal={type:'login',err:/phone_unknown/.test(x.message)?t('err_phone_unknown'):t('link_err_net')};render()}},
+ logoutAsk(){V.modal={type:'logout'};render()},
+ logout(){try{localStorage.removeItem(KEY);localStorage.removeItem(AKEY);localStorage.removeItem(SKEY)}catch(e){}location.reload()},
  linkStart(){V.modal={type:'link',step:'email'};render()},
  async linkSend(){const e=document.getElementById('lemail').value.trim(),c=document.getElementById('lcons').checked;
   if(!/^\S+@\S+\.\S+$/.test(e)||!c){V.modal={type:'link',step:'email',err:t('link_err_form')};render();return}
@@ -1985,7 +2018,15 @@ document.addEventListener('input',e=>{if(e.target.id==='makes'||e.target.id==='r
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='wf'){const n=document.getElementById('nick').value.trim(),a=parseInt(document.getElementById('age').value,10);
   if(!n||!(a>=3&&a<=99)){document.getElementById('werr').textContent=t('err_profile');return}
-  D.profile={nick:n,age:a,reg:Date.now()};save();V.tab='court';render(true)}});
+  if(!sbOn()){D.profile={nick:n,age:a,reg:Date.now()};save();V.tab='court';render(true);return}
+  const ph=ilPhone(document.getElementById('wphone').value),er=document.getElementById('werr');
+  if(!ph){er.textContent=t('link_err_phone');return}
+  if(!document.getElementById('wcons').checked){er.textContent=t('link_err_consent');return}
+  D.profile={nick:n,age:a,reg:Date.now()};SY.phone=ph;sySave();
+  if(!navigator.onLine){save();V.tab='court';render(true);return}
+  er.textContent='⏳';
+  (async()=>{try{const j=await sbFetch('/auth/v1/signup',{},false);sbTok(j);await finishLink();save();V.tab='court';render(true)}
+   catch(x){D.profile=null;delete SY.player;sySave();er.textContent=/phone_taken/.test(x.message)?t('err_phone_taken'):/nickname_taken/.test(x.message)?t('link_err_nick'):t('link_err_net')}})()}});
 window.addEventListener('popstate',()=>{});
 
 // ---------- Онлайн (Supabase): привязка аккаунта родителя, перенос старых записей, отправка новых ----------
@@ -2013,8 +2054,18 @@ async function pushAll(imp){
  for(const x of[...S,...R])SY.sent[x.client_id]=1;sySave();
  if(res&&res.status==='blocked'&&res.blocked_until){D.blockUntil=Math.max(D.blockUntil,new Date(res.blocked_until).getTime());save()}
 }
+function ilPhone(s){let d=String(s||'').replace(/[\s()-]/g,'');if(d.startsWith('+972'))d='0'+d.slice(4);else if(d.startsWith('972'))d='0'+d.slice(3);
+ if(!/^0(5\d{8}|[23489]\d{7}|7\d{8})$/.test(d))return null;return '+972'+d.slice(1)}
+function applyLogin(r,ph){const by=r.birth_year||new Date().getFullYear()-10;
+ D.profile={nick:r.nickname,age:Math.max(3,new Date().getFullYear()-by),reg:new Date(r.created_at||Date.now()).getTime()};
+ if(r.lang)D.lang=r.lang;let id=1;SY.sent={};
+ D.series=(r.shots||[]).map(s=>{SY.sent[s.c]=1;return{id:id++,at:new Date(s.at).getTime(),spot:s.spot,mode:s.mode,kind:s.kind,hand:s.hand,makes:s.makes}});
+ D.drills=(r.reps||[]).map(d=>{SY.sent[d.c]=1;return{id:id++,at:new Date(d.at).getTime(),key:d.key,reps:d.reps}});
+D.series.forEach(x=>SY.sent[rowS(x).client_id]=1);D.drills.forEach(x=>SY.sent[rowD(x).client_id]=1);
+ D.seq=id+1;if(r.blocked_until)D.blockUntil=Math.max(D.blockUntil||0,new Date(r.blocked_until).getTime());
+ SY.player=r.id;SY.phone=ph;sySave();save()}
 async function finishLink(){const by=new Date().getFullYear()-(D.profile.age||10);
- SY.player=await sbFetch('/rest/v1/rpc/register_player',{p_nickname:D.profile.nick,p_birth_year:by,p_lang:L(),p_consent_version:SB.consent});delete SY.pending;sySave();
+ SY.player=await sbFetch('/rest/v1/rpc/register_player',{p_nickname:D.profile.nick,p_birth_year:by,p_lang:L(),p_consent_version:SB.consent,p_phone:SY.phone||null});delete SY.pending;sySave();
  await pushAll(true);V.modal=null;toast(t('linked'))}
 async function linkFromUrl(){const h=new URLSearchParams(location.hash.slice(1));if(!h.get('access_token')||!sbOn()||!D.profile)return;
  sbTok({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600});history.replaceState(null,'',location.href.split('#')[0]);

@@ -54,8 +54,8 @@ async function over(){
 }
 async function players(){const P=await q(sb.from('admin_players').select('*').order('created_at',{ascending:false}));
  $('m').innerHTML=`<input id="flt" placeholder="поиск по нику" oninput="[...document.querySelectorAll('tr[data-n]')].forEach(r=>r.hidden=!r.dataset.n.includes(this.value.toLowerCase()))">
- <table><tr><th>Ник</th><th>Год</th><th>Статус</th><th>Попадания</th><th>Повторы</th><th>Нарушений (14 дн)</th><th>Открытые флаги</th><th>Регистрация</th><th>Был</th><th></th></tr>
- ${P.map(p=>`<tr data-n="${esc(p.nickname.toLowerCase())}"><td><b>${esc(p.nickname)}</b></td><td>${p.birth_year||''}</td><td class="st-${p.status}">${p.status}${p.blocked_until?'<br><small>до '+dt(p.blocked_until)+'</small>':''}</td>
+ <table><tr><th>Никнейм / телефон</th><th>Год</th><th>Статус</th><th>Попадания</th><th>Повторы</th><th>Нарушений (14 дн)</th><th>Открытые флаги</th><th>Регистрация</th><th>Был</th><th></th></tr>
+ ${P.map(p=>`<tr data-n="${esc(p.nickname.toLowerCase())}"><td><b>${esc(p.nickname)}</b>${p.phone?'<br><small>📞 '+esc(p.phone)+'</small>':''}${p.email?'<br><small>✉ '+esc(p.email)+'</small>':''}</td><td>${p.birth_year||''}</td><td class="st-${p.status}">${p.status}${p.blocked_until?'<br><small>до '+dt(p.blocked_until)+'</small>':''}</td>
  <td>${p.makes}</td><td>${p.reps}</td><td>${p.strikes_14d}</td><td>${p.open_flags}</td><td>${dt(p.created_at)}</td><td>${dt(p.last_seen_at)}</td>
  <td>${p.status==='blocked'?`<button class="btn" onclick="blk('${p.id}',false)">Разблокировать</button>`:`<button class="btn red" onclick="blk('${p.id}',true)">Блокировать</button>`}</td></tr>`).join('')}</table>`}
 async function blk(id,b){const h=b?prompt('На сколько часов? Пусто = бессрочно','24'):null;if(b&&h===null)return;const note=prompt('Комментарий (необязательно)')||null;
