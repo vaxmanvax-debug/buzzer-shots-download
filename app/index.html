@@ -226,7 +226,7 @@ nav button span{width:46px;height:26px}nav svg{width:19px;height:19px}
 .toast{bottom:84px}
 .hof .bigav.sil{filter:brightness(0) opacity(.5) drop-shadow(0 0 1px rgba(255,224,138,.9))}.hof .bigav.dim{filter:grayscale(1) opacity(.5)}
 .gbtn{background:#fff!important;color:#1f1f1f!important}.gbtn b{color:#4285F4;font-size:20px;margin-right:6px}
-.red-btn{background:#c0392b!important;color:#fff!important}</style>
+.red-btn{background:#c0392b!important;color:#fff!important}.pair.two .chip{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:14px;line-height:1.15;padding:6px 8px;white-space:normal;text-align:center}.pair.two .chip b{font-size:13.5px;display:block;white-space:nowrap}.pair.two .chip small{display:block;font-size:11.5px;opacity:.8;font-weight:500}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1328,6 +1328,8 @@ Object.assign(T,{
  av_also:{r:'Ещё открыт: {s}',e:'Also unlocked: {s}',h:'נפתח גם: {s}'},
  av_set:{r:'Установить',e:'Set it',h:'להגדיר'},av_later:{r:'Позже',e:'Later',h:'אחר כך'},
  av_set_ok:{r:'Аватар установлен',e:'Avatar set',h:'האווטאר הוגדר'},
+ from_gallery:{r:'выбрать из галереи',e:'choose from gallery',h:'בחירה מהגלריה'},
+ av_open:{r:'открыто {a} из {b}',e:'{a} of {b} unlocked',h:'נפתחו {a} מתוך {b}'},
  avatar_btn:{r:'🦁 Аватары',e:'🦁 Avatars',h:'🦁 אווטארים'},
 });
 // ===== Честная игра =====
@@ -1784,7 +1786,7 @@ function skill(){
   <div class="nick gr">${esc(p.nick)}</div>
   <div class="nickrow"><div class="shelf cupw" title="${esc(t('cups_title'))}"><span class="cupset">${[0,1,2,3].map(i=>cupSVG(i,null,cupTotal<=i)).join('')}</span><b class="board"></b></div>
    <div class="ringbox ringw" title="${esc(t('rings_title'))}"><span class="lid"></span><span class="velvet">${[0,1,2].map(i=>ringSVG(i,tt.total<RINGS[i][0])).join('')}</span></div></div>
-  <div class="pair"><button class="chip photobtn" data-act="photoMenu">📷 ${esc(AVA?t('change_photo'):t('add_photo'))}</button><button class="chip" data-act="openAvatars">${esc(t('avatar_btn'))} · ${unlockedAv().length}/48</button></div>
+  <div class="pair two"><button class="chip" data-act="pickPhoto"><b>📷 ${esc(AVA?t('change_photo'):t('add_photo'))}</b><small>${esc(t('from_gallery'))}</small></button><button class="chip" data-act="openAvatars"><b>${esc(t('avatar_btn'))}</b><small>${esc(t('av_open',{a:unlockedAv().length,b:48}))}</small></button></div>
   <input type="file" accept="image/*" id="avapick" hidden><input type="file" accept="image/*" capture="user" id="avacam" hidden>
   <div class="pmeta"><span>${esc(rg?t('meta_reg',{d:rg}):t('reg_unknown'))}</span><span class="pm2">${esc(t('meta_total',{n:fmt(tt.stars)}))} <i>★</i></span></div>
   <div class="pnote">${esc(t('star_eq'))}</div>
