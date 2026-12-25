@@ -38,8 +38,8 @@ let EM='';async function sendCode(){EM=$('em').value.trim();const {error}=await 
 async function verify(){const {data,error}=await sb.auth.verifyOtp({email:EM||$('em').value.trim(),token:$('cd').value.trim(),type:'email'});if(error)return login(error.message);me=data.user;checkAdmin()}
 async function checkAdmin(){const {data}=await sb.rpc('is_admin');if(!data){$('m').innerHTML='<div class="card err">Нет прав администратора. Добавь user_id в таблицу admins.</div>';return}
  $('who').innerHTML=esc(me.email)+' · <a href="#" style="color:var(--mu)" onclick="setPw();return false">задать пароль</a> · <a href="#" style="color:var(--mu)" onclick="sb.auth.signOut().then(()=>location.reload())">выйти</a>';navR();show()}
-function navR(){$('nav').innerHTML=[['over','Обзор'],['players','Игроки'],['flags','Нарушения'],['limits','Лимиты'],['ex','Упражнения'],['audit','Журнал'],['errors','Ошибки'],['costs','Расходы']].map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';navR();show()">${n}</button>`).join(' ')}
-async function show(){const f={over,players,flags,limits,ex,audit,errors,costs}[tab];$('m').innerHTML='<div class="mu">Загрузка…</div>';try{await f()}catch(e){$('m').innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+function navR(){$('nav').innerHTML=[['over','Обзор'],['players','Игроки'],['fb','Отзывы'],['flags','Нарушения'],['limits','Лимиты'],['ex','Упражнения'],['audit','Журнал'],['errors','Ошибки'],['costs','Расходы']].map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';navR();show()">${n}</button>`).join(' ')}
+async function show(){const f={over,fb,players,flags,limits,ex,audit,errors,costs}[tab];$('m').innerHTML='<div class="mu">Загрузка…</div>';try{await f()}catch(e){$('m').innerHTML=`<div class="err">${esc(e.message)}</div>`}}
 const q=async p=>{const {data,error}=await p;if(error)throw error;return data};
 async function over(){
  const P=await q(sb.from('admin_players').select('*')),now=Date.now(),wk=now-7*864e5,d0=new Date();d0.setHours(0,0,0,0);
@@ -78,6 +78,9 @@ async function saveAge(){for(const g of['g6','g9','g11','g15'])for(const k of['s
 async function setL(k){await q(sb.rpc('admin_set_limit',{p_key:k,p_value:parseInt($('L_'+k).value,10)}));show()}
 async function ex(){const E=await q(sb.from('exercises').select('*').order('grp').order('level'));
  $('m').innerHTML=E.length?`<table><tr><th>Ключ</th><th>Группа</th><th>Уровень</th><th>Лимит записи</th><th>Лимит дня</th><th>Возраст</th><th>Активно</th></tr>${E.map(e=>`<tr><td>${esc(e.key)}</td><td>${e.grp}</td><td>${e.level}</td><td>${e.entry_limit??'общий'}</td><td>${e.day_limit??'общий'}</td><td>${e.min_age}–${e.max_age}</td><td>${e.active?'да':'нет'}</td></tr>`).join('')}</table>`:'<div class="card mu">Справочник упражнений пуст — заполняется миграцией seed.</div>'}
+async function fb(){const F=await q(sb.from('admin_feedback').select('*').order('created_at',{ascending:false}).limit(300));
+ $('m').innerHTML=F.length?`<table><tr><th>Когда</th><th>Никнейм / телефон</th><th>Отзыв</th><th></th></tr>${F.map(f=>`<tr style="${f.read?'opacity:.6':''}"><td>${dt(f.created_at)}</td><td><b>${esc(f.nickname||'—')}</b><br><small>${esc(f.phone||'')}</small></td><td style="white-space:pre-wrap;max-width:520px">${esc(f.text)}</td><td>${f.read?'✓':`<button class="btn" onclick="fbRead(${f.id})">прочитано</button>`}</td></tr>`).join('')}</table>`:'<div class="mu">Отзывов пока нет</div>'}
+async function fbRead(id){await q(sb.from('feedback').update({read:true}).eq('id',id));show()}
 async function audit(){const A=await q(sb.from('admin_audit').select('*').order('at',{ascending:false}).limit(200));
  $('m').innerHTML=`<table><tr><th>Когда</th><th>Действие</th><th>Цель</th><th>Детали</th></tr>${A.map(a=>`<tr><td>${dt(a.at)}</td><td>${esc(a.action)}</td><td class="mu">${esc(a.target)}</td><td class="mu">${esc(JSON.stringify(a.details))}</td></tr>`).join('')}</table>`}
 async function errors(){const E=await q(sb.from('error_log').select('*').order('at',{ascending:false}).limit(200));

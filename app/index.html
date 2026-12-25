@@ -1362,6 +1362,13 @@ Object.assign(T,{
  welcome_back:{r:'С возвращением, {n}!',e:'Welcome back, {n}!',h:'ברוך שובך, {n}!'},
  err_phone_taken:{r:'Этот номер уже зарегистрирован — нажми «Войти по номеру»',e:'This number is already registered — tap “Log in with phone”',h:'המספר כבר רשום — לחצו "כניסה עם מספר טלפון"'},
  err_phone_unknown:{r:'Такой номер не зарегистрирован',e:'This number is not registered',h:'המספר הזה לא רשום'},
+ fb_btn:{r:'Отправить отзыв',e:'Send feedback',h:'שליחת משוב'},
+ fb_hint:{r:'Что понравилось, что не работает, что добавить?',e:'What do you like, what’s broken, what should we add?',h:'מה אהבתם, מה לא עובד, מה להוסיף?'},
+ fb_send:{r:'Отправить',e:'Send',h:'שליחה'},
+ fb_ok:{r:'Спасибо! Отзыв отправлен',e:'Thanks! Feedback sent',h:'תודה! המשוב נשלח'},
+ fb_empty:{r:'Напиши хоть пару слов',e:'Write a few words',h:'כתבו כמה מילים'},
+ fb_many:{r:'Слишком много отзывов, попробуй через час',e:'Too many messages, try again in an hour',h:'יותר מדי הודעות, נסו בעוד שעה'},
+ fb_need_link:{r:'Сначала подключи номер телефона (кнопка выше)',e:'Connect your phone number first (button above)',h:'קודם חברו מספר טלפון (הכפתור למעלה)'},
  logout:{r:'Выйти',e:'Log out',h:'יציאה'},
  logout_q:{r:'Вы уверены, что хотите выйти?',e:'Are you sure you want to log out?',h:'בטוחים שרוצים לצאת?'},
  logout_note:{r:'Результаты сохранены. Войти снова можно по номеру телефона.',e:'Your results are saved. Log back in with your phone number.',h:'התוצאות שמורות. אפשר להיכנס שוב עם מספר הטלפון.'},
@@ -1792,6 +1799,7 @@ function skill(){
   <div class="pnote">${esc(t('star_eq'))}</div>
  </div>
  ${sbOn()?`<div class="card c">${SY.player?`<div class="gr">☁️ ${esc(t('linked'))}</div>${SY.phone?`<div class="mu small" dir="ltr">📞 ${esc(SY.phone)}</div>`:''}`:`<button class="big-btn" data-act="linkStart">☁️ ${esc(t('link_btn'))}</button><div class="mu small">${esc(t('link_hint'))}</div>`}</div>`:''}
+ ${sbOn()&&D.profile?`<button class="ghost wide" data-act="fbStart">💬 ${esc(t('fb_btn'))}</button>`:''}
  ${D.profile?`<button class="ghost wide" data-act="logoutAsk">🚪 ${esc(t('logout'))}</button>`:''}
  <div class="honest">🤝 ${esc(t('honest'))}${blocked()?`<br><b class="red">⛔ ${esc(t('blocked_title'))}</b>`:''}</div>
  <div class="card">${tog('sk',t('skillset'),t('sk_top'))}${g.map(([k,m],i)=>`<div class="sk"${i&&!op.sk?' hidden':''}><div class="row2"><b>${esc(t(k))}</b><span class="cups">${cups(Math.floor(m/STAR))}</span></div>
@@ -1834,6 +1842,7 @@ if(m.type==='exmedal'){const i=m.i;body=`<button class="backbtn" data-act="close
   <div class="c"><div class="big gr">${esc(t('reps',{n:fmt(TIERS[i][0])}))}</div><div class="b">${esc(t('lvl_name'+i))}</div></div>
   <div class="galnav"><button class="chip ${i===0?'hide':''}" data-exmedal="${i-1}"><span class="arr">‹</span> ${esc(t('prev_medal'))}</button><button class="chip ${i===2?'hide':''}" data-exmedal="${i+1}">${esc(t('next'))} <span class="arr">›</span></button></div>`}
  if(m.type==='login')body=`<b class="big gr">📱 ${esc(t('have_acc'))}</b><div class="mu small">${esc(t('login_hint'))}</div><input class="inp" id="lgphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><div class="err">${esc(m.err||'')}</div><button class="main-btn" data-act="loginPhone">${esc(t('login_btn'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
+ if(m.type==='fb')body=`<b class="big gr">💬 ${esc(t('fb_btn'))}</b><div class="mu small">${esc(t('fb_hint'))}</div><textarea class="inp" id="fbtxt" rows="5" maxlength="2000" style="width:100%;resize:vertical">${esc(m.txt||'')}</textarea><div class="err">${esc(m.err||'')}</div><button class="main-btn" data-act="fbSend">${esc(t('fb_send'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='logout')body=`<div class="c"><div style="font-size:40px">🚪</div><b class="big">${esc(t('logout_q'))}</b><div class="mu small">${esc(t(SY.player?'logout_note':'logout_warn'))}</div></div><button class="main-btn red-btn" data-act="logout">${esc(t('logout'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='link')body=`<b class="big gr">☁️ ${esc(t('link_btn'))}</b><div class="mu small">${esc(t('link_parent'))}</div>
   ${m.step==='email'?`<div class="mu small">${esc(t('link_phone_hint'))}</div><input class="inp" id="lphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkPhone">${esc(t('link_phone_btn'))}</button>`
@@ -1961,6 +1970,11 @@ const ACT={
   if(!ph){V.modal={type:'login',err:t('link_err_phone')};render();return}
   try{const j=await sbFetch('/auth/v1/signup',{},false);sbTok(j);const r=await sbFetch('/rest/v1/rpc/login_by_phone',{p_phone:ph});applyLogin(r,ph);V.modal=null;V.tab='court';render(true);toast(t('welcome_back',{n:r.nickname}))}
   catch(x){V.modal={type:'login',err:/phone_unknown/.test(x.message)?t('err_phone_unknown'):t('link_err_net')};render()}},
+ fbStart(){V.modal={type:'fb'};render()},
+ async fbSend(){const x=document.getElementById('fbtxt').value.trim();if(!x){V.modal={type:'fb',err:t('fb_empty')};render();return}
+  if(!SY.player){V.modal={type:'fb',err:t('fb_need_link'),txt:x};render();return}
+  try{await sbFetch('/rest/v1/rpc/send_feedback',{p_player:SY.player,p_text:x});V.modal=null;render();toast(t('fb_ok'))}
+  catch(e){V.modal={type:'fb',txt:x,err:/too_many/.test(e.message)?t('fb_many'):t('link_err_net')};render()}},
  logoutAsk(){V.modal={type:'logout'};render()},
  logout(){try{localStorage.removeItem(KEY);localStorage.removeItem(AKEY);localStorage.removeItem(SKEY)}catch(e){}location.reload()},
  linkStart(){V.modal={type:'link',step:'email'};render()},
