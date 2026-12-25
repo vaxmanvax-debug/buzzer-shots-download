@@ -1362,6 +1362,7 @@ Object.assign(T,{
  welcome_back:{r:'С возвращением, {n}!',e:'Welcome back, {n}!',h:'ברוך שובך, {n}!'},
  err_phone_taken:{r:'Этот номер уже зарегистрирован — нажми «Войти по номеру»',e:'This number is already registered — tap “Log in with phone”',h:'המספר כבר רשום — לחצו "כניסה עם מספר טלפון"'},
  err_phone_unknown:{r:'Такой номер не зарегистрирован',e:'This number is not registered',h:'המספר הזה לא רשום'},
+ settings_t:{r:'Никнейм, возраст и язык',e:'Nickname, age and language',h:'כינוי, גיל ושפה'},
  fb_btn:{r:'Отправить отзыв',e:'Send feedback',h:'שליחת משוב'},
  fb_hint:{r:'Что понравилось, что не работает, что добавить?',e:'What do you like, what’s broken, what should we add?',h:'מה אהבתם, מה לא עובד, מה להוסיף?'},
  fb_send:{r:'Отправить',e:'Send',h:'שליחה'},
@@ -1798,9 +1799,6 @@ function skill(){
   <div class="pmeta"><span>${esc(rg?t('meta_reg',{d:rg}):t('reg_unknown'))}</span><span class="pm2">${esc(t('meta_total',{n:fmt(tt.stars)}))} <i>★</i></span></div>
   <div class="pnote">${esc(t('star_eq'))}</div>
  </div>
- ${sbOn()?`<div class="card c">${SY.player?`<div class="gr">☁️ ${esc(t('linked'))}</div>${SY.phone?`<div class="mu small" dir="ltr">📞 ${esc(SY.phone)}</div>`:''}`:`<button class="big-btn" data-act="linkStart">☁️ ${esc(t('link_btn'))}</button><div class="mu small">${esc(t('link_hint'))}</div>`}</div>`:''}
- ${sbOn()&&D.profile?`<button class="ghost wide" data-act="fbStart">💬 ${esc(t('fb_btn'))}</button>`:''}
- ${D.profile?`<button class="ghost wide" data-act="logoutAsk">🚪 ${esc(t('logout'))}</button>`:''}
  <div class="honest">🤝 ${esc(t('honest'))}${blocked()?`<br><b class="red">⛔ ${esc(t('blocked_title'))}</b>`:''}</div>
  <div class="card">${tog('sk',t('skillset'),t('sk_top'))}${g.map(([k,m],i)=>`<div class="sk"${i&&!op.sk?' hidden':''}><div class="row2"><b>${esc(t(k))}</b><span class="cups">${cups(Math.floor(m/STAR))}</span></div>
   <div class="bar"><i style="width:${(m%STAR)/STAR*100}%"></i></div><div class="row2 small"><span class="gr">${fmt(m)}</span><span class="mu">${esc(t('to_cup',{n:fmt(STAR-m%STAR)}))}</span></div></div>`).join('')}<div class="mu small"${op.sk?'':' hidden'}>${esc(t('red_star_note'))}</div></div>
@@ -1810,7 +1808,11 @@ function skill(){
   <div class="howm"${op.med?'':' hidden'}><b>${esc(t('how_medal'))}</b><ul><li>${esc(t('m100'))}</li><li>${esc(t('m500'))}</li><li>${esc(t('m1000'))}</li></ul><div class="mu small">${esc(t('medal_note'))}</div>
   <div class="example"><b class="c">${esc(t('medal_examples'))}</b><div class="ex3" dir="ltr">${[0,1,2].map(i=>`<button class="medal exbtn" data-exmedal="${i}" aria-label="${esc(t('medal_examples'))}: ${fmt(TIERS[i][0])}"><img src="${medalSrc('pound',i)}" alt=""><small>${fmt(TIERS[i][0])}</small></button>`).join('')}</div><span class="mu small c">${esc(t('tap_to_view'))}</span></div></div></div>
  <div class="card"><div class="small">${tt.unlocked?esc(t('three_open')):esc(t('to_three',{a:fmt(tt.mid)}))}</div><div class="bar"><i style="width:${Math.min(100,tt.mid/UNLOCK*100)}%"></i></div></div>
- <div class="card">${[['nick',p.nick],['age',t('years',{n:p.age})],['language',LANGS.find(x=>x[0]===L())[1]]].map(([k,v])=>`<div class="setrow"><span><span class="mu">${esc(t(k))} ·</span> <b>${esc(v)}</b></span><button class="chip" data-edit-prof="${k}">${esc(t('change'))}</button></div>`).join('')}</div>
+ 
+ <div class="card">${tog('set',t('settings_t'),'')}${[['nick',p.nick],['age',t('years',{n:p.age})],['language',LANGS.find(x=>x[0]===L())[1]]].map(([k,v])=>`<div class="setrow"${op.set?'':' hidden'}><span><span class="mu">${esc(t(k))} ·</span> <b>${esc(v)}</b></span><button class="chip" data-edit-prof="${k}">${esc(t('change'))}</button></div>`).join('')}</div>
+ ${sbOn()?`<div class="card c">${SY.player?`<div class="gr">☁️ ${esc(t('linked'))}</div>${SY.phone?`<div class="mu small" dir="ltr">📞 ${esc(SY.phone)}</div>`:''}`:`<button class="big-btn" data-act="linkStart">☁️ ${esc(t('link_btn'))}</button><div class="mu small">${esc(t('link_hint'))}</div>`}</div>`:''}
+ ${sbOn()&&D.profile?`<button class="ghost wide" data-act="fbStart">💬 ${esc(t('fb_btn'))}</button>`:''}
+ ${D.profile?`<button class="ghost wide" data-act="logoutAsk">🚪 ${esc(t('logout'))}</button>`:''}
  ${bottomBack('home')}</div>`;
 }
 
