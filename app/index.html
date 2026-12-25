@@ -226,7 +226,7 @@ nav button span{width:46px;height:26px}nav svg{width:19px;height:19px}
 .toast{bottom:84px}
 .hof .bigav.sil{filter:brightness(0) opacity(.5) drop-shadow(0 0 1px rgba(255,224,138,.9))}.hof .bigav.dim{filter:grayscale(1) opacity(.5)}
 .gbtn{background:#fff!important;color:#1f1f1f!important}.gbtn b{color:#4285F4;font-size:20px;margin-right:6px}
-.red-btn{background:#c0392b!important;color:#fff!important}.pair.two .chip{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:14px;line-height:1.15;padding:6px 8px;white-space:normal;text-align:center}.pair.two .chip b{font-size:13.5px;display:block;white-space:nowrap}.pair.two .chip small{display:block;font-size:11.5px;opacity:.8;font-weight:500}</style>
+.red-btn{background:#c0392b!important;color:#fff!important}.pair.two .chip{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:14px;line-height:1.15;padding:6px 8px;white-space:normal;text-align:center}.pair.two .chip b{font-size:13.5px;display:block;white-space:nowrap}.pair.two .chip small{display:block;font-size:11.5px;opacity:.8;font-weight:500}.byline{text-align:center;font-size:12px;letter-spacing:.08em;opacity:.55;margin:18px 0 6px}.byline b{color:#c8f03c;letter-spacing:.12em}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1599,10 +1599,10 @@ function welcome(){
  <form id="wf" class="col"><div class="big">${esc(t('hello'))}</div>
  <label class="lbl">${esc(t('nick'))}<input class="inp" id="nick" maxlength="24" autocomplete="off"></label>
  <label class="lbl">${esc(t('how_old'))}<input class="inp" id="age" inputmode="numeric" maxlength="2"></label>
- ${sbOn()?`<label class="lbl">${esc(t('phone'))}<input class="inp" id="wphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"></label><label class="row2 small"><input type="checkbox" id="wcons"> ${esc(t('link_consent'))}</label>`:''}
+ ${sbOn()?`<label class="lbl">${esc(t('phone'))}<input class="inp" id="wphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"></label>`:''}
  <div class="honest">🤝 ${esc(t('honest'))}</div>
  <div class="err" id="werr"></div><button class="main-btn">${esc(t('start'))}</button></form>
- ${sbOn()?`<button class="ghost wide" data-act="loginStart">${esc(t('have_acc'))}</button>`:''}</div>`;
+ ${sbOn()?`<button class="ghost wide" data-act="loginStart">${esc(t('have_acc'))}</button>`:''}<div class="byline">produced by <b>SYABARS</b></div></div>`;
 }
 function home(){
  const tt=totals(),inStar=tt.total%STAR;
@@ -1836,7 +1836,7 @@ if(m.type==='exmedal'){const i=m.i;body=`<button class="backbtn" data-act="close
  if(m.type==='login')body=`<b class="big gr">📱 ${esc(t('have_acc'))}</b><div class="mu small">${esc(t('login_hint'))}</div><input class="inp" id="lgphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><div class="err">${esc(m.err||'')}</div><button class="main-btn" data-act="loginPhone">${esc(t('login_btn'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='logout')body=`<div class="c"><div style="font-size:40px">🚪</div><b class="big">${esc(t('logout_q'))}</b><div class="mu small">${esc(t(SY.player?'logout_note':'logout_warn'))}</div></div><button class="main-btn red-btn" data-act="logout">${esc(t('logout'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='link')body=`<b class="big gr">☁️ ${esc(t('link_btn'))}</b><div class="mu small">${esc(t('link_parent'))}</div>
-  ${m.step==='email'?`<div class="mu small">${esc(t('link_phone_hint'))}</div><input class="inp" id="lphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><label class="row2 small"><input type="checkbox" id="lcons"> ${esc(t('link_consent'))}</label><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkPhone">${esc(t('link_phone_btn'))}</button>`
+  ${m.step==='email'?`<div class="mu small">${esc(t('link_phone_hint'))}</div><input class="inp" id="lphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkPhone">${esc(t('link_phone_btn'))}</button>`
   :`<div>${esc(t('link_code_sent',{e:m.email}))}</div><input class="inp num" id="lcode" inputmode="numeric" maxlength="8"><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkVerify">${esc(t('link_verify'))}</button>`}
   <button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='warn')body=`<div class="c"><div style="font-size:44px">⚠️</div><b class="big or">${esc(t('warn_title'))}</b>
@@ -1950,9 +1950,8 @@ const ACT={
  saveStrength(){const n=readNum('reps'),el=document.getElementById('rerr');if(!(n>=1&&n<=9999)){el.textContent=t('err_makes');return}
   if(!honest('str',n))return;
   D.drills.push({id:nid(),at:Date.now(),key:V.lesson,reps:n});save();sbOn()&&pushSoon();V.reps=0;syncAv(true);toast(t('saved'))},
- async linkPhone(){const raw=document.getElementById('lphone').value,ph=ilPhone(raw),c=document.getElementById('lcons').checked;
+ async linkPhone(){const raw=document.getElementById('lphone').value,ph=ilPhone(raw);
   if(!ph){V.modal={type:'link',step:'email',err:t('link_err_phone')};render();return}
-  if(!c){V.modal={type:'link',step:'email',err:t('link_err_consent')};render();return}
   try{const j=await sbFetch('/auth/v1/signup',{},false);sbTok(j);SY.phone=ph;await finishLink()}
   catch(x){V.modal={type:'link',step:'email',err:/nickname_taken/.test(x.message)?t('link_err_nick'):t('link_err_net')};render()}},
  linkGoogle(){if(!document.getElementById('lcons').checked){V.modal={type:'link',step:'email',err:t('link_err_form')};render();return}
@@ -1965,7 +1964,7 @@ const ACT={
  logoutAsk(){V.modal={type:'logout'};render()},
  logout(){try{localStorage.removeItem(KEY);localStorage.removeItem(AKEY);localStorage.removeItem(SKEY)}catch(e){}location.reload()},
  linkStart(){V.modal={type:'link',step:'email'};render()},
- async linkSend(){const e=document.getElementById('lemail').value.trim(),c=document.getElementById('lcons').checked;
+ async linkSend(){const e=document.getElementById('lemail').value.trim();
   if(!/^\S+@\S+\.\S+$/.test(e)||!c){V.modal={type:'link',step:'email',err:t('link_err_form')};render();return}
   try{const back=location.href.split('#')[0];await sbFetch('/auth/v1/otp?redirect_to='+encodeURIComponent(back),{email:e,create_user:true},false);SY.pending=e;sySave();V.modal={type:'link',step:'code',email:e};render()}catch(x){V.modal={type:'link',step:'email',err:t('link_err_net')};render()}},
  async linkVerify(){const m=V.modal,code=document.getElementById('lcode').value.trim();
@@ -2023,7 +2022,6 @@ document.addEventListener('submit',e=>{e.preventDefault();
   if(!sbOn()){D.profile={nick:n,age:a,reg:Date.now()};save();V.tab='court';render(true);return}
   const ph=ilPhone(document.getElementById('wphone').value),er=document.getElementById('werr');
   if(!ph){er.textContent=t('link_err_phone');return}
-  if(!document.getElementById('wcons').checked){er.textContent=t('link_err_consent');return}
   D.profile={nick:n,age:a,reg:Date.now()};SY.phone=ph;sySave();
   if(!navigator.onLine){save();V.tab='court';render(true);return}
   er.textContent='⏳';
