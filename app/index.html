@@ -1345,8 +1345,8 @@ Object.assign(T,{
  blocked_text:{r:'Записывать результаты можно будет снова {d}. Смотреть уроки и тренироваться можно.',e:'You can log results again on {d}. Lessons and training stay open.',h:'אפשר יהיה לרשום שוב ב-{d}. השיעורים והאימונים פתוחים.'},
 });
 Object.assign(T,{
- link_btn:{r:'Привязать аккаунт',e:'Link account',h:'לחבר חשבון'},
- link_hint:{r:'Для рейтинга и сохранения прогресса в облаке. Нужна помощь родителя.',e:'For rankings and cloud backup. A parent’s help is needed.',h:'לדירוג ולגיבוי בענן. צריך עזרה של הורה.'},
+ link_btn:{r:'Подключить по номеру телефона',e:'Connect with phone number',h:'חיבור עם מספר טלפון'},
+ link_hint:{r:'Чтобы результаты сохранялись и можно было войти снова.',e:'So results are saved and you can log in again.',h:'כדי שהתוצאות יישמרו ואפשר יהיה להיכנס שוב.'},
  link_parent:{r:'Это делает родитель. Почта родителя нигде не показывается, у игрока — только никнейм.',e:'A parent does this. The parent’s email is never shown; the player has only a nickname.',h:'הורה עושה זאת. המייל של ההורה לא מוצג, לשחקן יש רק כינוי.'},
  link_consent:{r:'Я родитель и согласен(на) на хранение результатов ребёнка',e:'I am the parent and agree to storing my child’s results',h:'אני ההורה ומסכים/ה לשמירת התוצאות של הילד/ה'},
  link_send:{r:'Получить код',e:'Get code',h:'לקבל קוד'},
@@ -1374,7 +1374,7 @@ Object.assign(T,{
  link_err_net:{r:'Нет связи. Попробуй позже',e:'No connection. Try later',h:'אין חיבור. נסו מאוחר יותר'},
  link_err_code:{r:'Код не подошёл',e:'Wrong code',h:'הקוד שגוי'},
  link_err_nick:{r:'Такой никнейм уже занят. Поменяй никнейм в Скилле',e:'This nickname is taken. Change it in Skill',h:'הכינוי תפוס. שנו אותו במסך המיומנות'},
- linked:{r:'Аккаунт привязан — результаты сохраняются в облаке',e:'Account linked — results are saved to the cloud',h:'החשבון מחובר — התוצאות נשמרות בענן'},
+ linked:{r:'Подключено — результаты сохраняются',e:'Connected — results are saved',h:'מחובר — התוצאות נשמרות'},
 });
 Object.assign(T,{
  medals_n:{r:'Медалей: {n}',e:'Medals: {n}',h:'מדליות: {n}'},
@@ -1791,7 +1791,7 @@ function skill(){
   <div class="pmeta"><span>${esc(rg?t('meta_reg',{d:rg}):t('reg_unknown'))}</span><span class="pm2">${esc(t('meta_total',{n:fmt(tt.stars)}))} <i>★</i></span></div>
   <div class="pnote">${esc(t('star_eq'))}</div>
  </div>
- ${sbOn()?`<div class="card c">${SY.player?`<div class="gr">☁️ ${esc(t('linked'))}</div>`:`<button class="big-btn" data-act="linkStart">☁️ ${esc(t('link_btn'))}</button><div class="mu small">${esc(t('link_hint'))}</div>`}</div>`:''}
+ ${sbOn()?`<div class="card c">${SY.player?`<div class="gr">☁️ ${esc(t('linked'))}</div>${SY.phone?`<div class="mu small" dir="ltr">📞 ${esc(SY.phone)}</div>`:''}`:`<button class="big-btn" data-act="linkStart">☁️ ${esc(t('link_btn'))}</button><div class="mu small">${esc(t('link_hint'))}</div>`}</div>`:''}
  ${D.profile?`<button class="ghost wide" data-act="logoutAsk">🚪 ${esc(t('logout'))}</button>`:''}
  <div class="honest">🤝 ${esc(t('honest'))}${blocked()?`<br><b class="red">⛔ ${esc(t('blocked_title'))}</b>`:''}</div>
  <div class="card">${tog('sk',t('skillset'),t('sk_top'))}${g.map(([k,m],i)=>`<div class="sk"${i&&!op.sk?' hidden':''}><div class="row2"><b>${esc(t(k))}</b><span class="cups">${cups(Math.floor(m/STAR))}</span></div>
@@ -1836,7 +1836,7 @@ if(m.type==='exmedal'){const i=m.i;body=`<button class="backbtn" data-act="close
  if(m.type==='login')body=`<b class="big gr">📱 ${esc(t('have_acc'))}</b><div class="mu small">${esc(t('login_hint'))}</div><input class="inp" id="lgphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><div class="err">${esc(m.err||'')}</div><button class="main-btn" data-act="loginPhone">${esc(t('login_btn'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='logout')body=`<div class="c"><div style="font-size:40px">🚪</div><b class="big">${esc(t('logout_q'))}</b><div class="mu small">${esc(t(SY.player?'logout_note':'logout_warn'))}</div></div><button class="main-btn red-btn" data-act="logout">${esc(t('logout'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='link')body=`<b class="big gr">☁️ ${esc(t('link_btn'))}</b><div class="mu small">${esc(t('link_parent'))}</div>
-  ${m.step==='email'?`<div class="mu small">${esc(t('link_phone_hint'))}</div><input class="inp" id="lphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><label class="row2 small"><input type="checkbox" id="lcons"> ${esc(t('link_consent'))}</label><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkPhone">${esc(t('link_phone_btn'))}</button>${location.protocol==='https:'?`<div class="mu small" style="text-align:center;margin:8px 0">${esc(t('link_or_google'))}</div><button class="chip gbtn" data-act="linkGoogle"><b>G</b> ${esc(t('link_google'))}</button>`:''}`
+  ${m.step==='email'?`<div class="mu small">${esc(t('link_phone_hint'))}</div><input class="inp" id="lphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><label class="row2 small"><input type="checkbox" id="lcons"> ${esc(t('link_consent'))}</label><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkPhone">${esc(t('link_phone_btn'))}</button>`
   :`<div>${esc(t('link_code_sent',{e:m.email}))}</div><input class="inp num" id="lcode" inputmode="numeric" maxlength="8"><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkVerify">${esc(t('link_verify'))}</button>`}
   <button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='warn')body=`<div class="c"><div style="font-size:44px">⚠️</div><b class="big or">${esc(t('warn_title'))}</b>
