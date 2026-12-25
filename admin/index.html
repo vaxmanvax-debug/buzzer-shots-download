@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://drbaocgbaklselltcpnn.supabase.co; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BUZZER SHOTS Admin</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <style>
 :root{--bg:#1A1D1F;--card:#23272A;--line:#2E3337;--or:#FF821C;--gr:#C4FF45;--red:#FF5A5A;--mu:#9AA3A8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
@@ -20,22 +20,22 @@ input{background:#111;border:1px solid var(--line);color:#fff;border-radius:8px;
 <main id="m"></main>
 <script>
 // Доступ только для пользователей из таблицы public.admins (проверяет сервер через RLS и is_admin()).
-const CFG_KEY='bs_admin_cfg';let cfg={url:'https://drbaocgbaklselltcpnn.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyYmFvY2diYWtsc2VsbHRjcG5uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NjY0OTUsImV4cCI6MjExMzU0MjQ5NX0.qPfBfjn1ulVNR4j_pHKBluMvaU1VS7dIm4D4e5vorag'};
+const cfg={url:'https://drbaocgbaklselltcpnn.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyYmFvY2diYWtsc2VsbHRjcG5uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NjY0OTUsImV4cCI6MjExMzU0MjQ5NX0.qPfBfjn1ulVNR4j_pHKBluMvaU1VS7dIm4D4e5vorag'};
 let sb=null,tab='over',me=null;const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dt=x=>x?new Date(x).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
 const TYPE={limit_entry:'Лимит за запись',limit_day:'Дневной лимит',night:'Ночью',too_fast:'Слишком быстро',duplicate:'Дубль',import:'Перенос'};
-function init(){ if(cfg.url&&cfg.key){sb=supabase.createClient(cfg.url,cfg.key);sb.auth.getUser().then(({data})=>{me=data.user;me?checkAdmin():login()})}else setup()}
-function setup(){$('m').innerHTML=`<div class="card"><h3>Подключение к проекту Supabase</h3><p class="mu">Project URL и anon public key — Supabase → Project Settings → API. Хранятся только в этом браузере.</p>
-<div class="row"><input id="u" placeholder="https://xxxx.supabase.co" size="40"><input id="k" placeholder="anon public key" size="50"><button class="btn or" onclick="saveCfg()">Сохранить</button></div></div>`}
-function saveCfg(){cfg={url:$('u').value.trim(),key:$('k').value.trim()};localStorage.setItem(CFG_KEY,JSON.stringify(cfg));init()}
-function login(msg){$('m').innerHTML=`<div class="card" style="max-width:360px"><h3>Вход администратора</h3><form onsubmit="event.preventDefault();pwIn()"><input id="em" type="text" placeholder="логин" autocomplete="username" style="width:100%;margin-bottom:8px"><input id="pw" type="password" placeholder="пароль" autocomplete="current-password" style="width:100%;margin-bottom:8px"><button class="btn or" style="width:100%">Войти</button></form><div class="err">${msg||''}</div></div>`}
-const LOGINS={'yauheni ma':'ymayeuski@gmail.com'};
-async function pwIn(){const l=$('em').value.trim(),e=LOGINS[l.toLowerCase().replace(/\s+/g,' ')]||l;const {data,error}=await sb.auth.signInWithPassword({email:e,password:$('pw').value});if(error)return login('Неверный логин или пароль');me=data.user;checkAdmin()}
-async function setPw(){const a=prompt('Новый пароль (минимум 8 символов)');if(!a)return;if(a.length<8)return alert('Минимум 8 символов');const {error}=await sb.auth.updateUser({password:a});alert(error?error.message:'Пароль сохранён. Теперь можно входить по почте и паролю.')}
-async function gIn(){await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}})}
-let EM='';async function sendCode(){EM=$('em').value.trim();const {error}=await sb.auth.signInWithOtp({email:EM,options:{shouldCreateUser:true}});login(error?error.message:'Код отправлен на '+EM);$('em').value=EM}
-async function verify(){const {data,error}=await sb.auth.verifyOtp({email:EM||$('em').value.trim(),token:$('cd').value.trim(),type:'email'});if(error)return login(error.message);me=data.user;checkAdmin()}
+const REC=/type=recovery/.test(location.hash);
+function init(){ if(cfg.url&&cfg.key){sb=supabase.createClient(cfg.url,cfg.key);sb.auth.getUser().then(({data})=>{me=data.user;me?(REC?setPw():checkAdmin()):login()})}}
+function login(msg){$('m').innerHTML=`<div class="card" style="max-width:360px"><h3>Вход администратора</h3><form onsubmit="event.preventDefault();pwIn()"><input id="em" type="text" placeholder="логин" autocomplete="username" style="width:100%;margin-bottom:8px"><input id="pw" type="password" placeholder="пароль" autocomplete="current-password" style="width:100%;margin-bottom:8px"><button class="btn or" style="width:100%">Войти</button></form><div class="err">${msg||''}</div><p><a href="#" style="color:var(--mu)" onclick="forgot();return false">Задать пароль / забыл пароль</a></p></div>`}
+// Почта администратора зашифрована логином — в коде страницы её нет.
+const ENC=["lJkxcOmoZlcRLh8UcmBf7A==","U4FVgY6adEvlx5r7","7vSbFjY6WfVMmtHLojCdbSbAwRiL+lo4yj3sGfN0YyNIilg="];
+async function mailOf(l){try{const te=new TextEncoder(),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(ENC[0]),iterations:300000,hash:'SHA-256'},await crypto.subtle.importKey('raw',te.encode(l.trim().toLowerCase().replace(/\s+/g,' ')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(ENC[1])},k,u(ENC[2])))}catch(e){return null}}
+async function pwIn(){const l=$('em').value,p=$('pw').value,e=await mailOf(l);if(!e)return login('Неверный логин или пароль');const {data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)return login('Неверный логин или пароль');me=data.user;checkAdmin()}
+async function forgot(){const e=await mailOf($('em').value);if(!e)return login('Сначала впиши логин, потом нажми эту ссылку');const {error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split(/[?#]/)[0]});login(error?'Письмо не отправилось: '+esc(error.message):'Письмо отправлено на твою почту. Открой ссылку из него и задай пароль.')}
+function setPw(msg){$('m').innerHTML=`<div class="card" style="max-width:360px"><h3>Новый пароль</h3><form onsubmit="event.preventDefault();savePw()"><input id="p1" type="password" placeholder="новый пароль" autocomplete="new-password" style="width:100%;margin-bottom:8px"><input id="p2" type="password" placeholder="ещё раз" autocomplete="new-password" style="width:100%;margin-bottom:8px"><button class="btn or" style="width:100%">Сохранить</button></form><div class="mu">Минимум 10 символов, буквы и цифры.</div><div class="err">${msg||''}</div></div>`}
+async function savePw(){const a=$('p1').value;if(a!==$('p2').value)return setPw('Пароли не совпадают');if(a.length<10||!/\d/.test(a)||!/[^\d\W]|[а-яё]/i.test(a))return setPw('Минимум 10 символов, буквы и цифры');const {error}=await sb.auth.updateUser({password:a});if(error)return setPw(esc(error.message));alert('Пароль сохранён');checkAdmin()}
 async function checkAdmin(){const {data}=await sb.rpc('is_admin');if(!data){$('m').innerHTML='<div class="card err">Нет прав администратора. Добавь user_id в таблицу admins.</div>';return}
  $('who').innerHTML=esc(me.email)+' · <a href="#" style="color:var(--mu)" onclick="setPw();return false">задать пароль</a> · <a href="#" style="color:var(--mu)" onclick="sb.auth.signOut().then(()=>location.reload())">выйти</a>';navR();show()}
 function navR(){$('nav').innerHTML=[['over','Обзор'],['players','Игроки'],['fb','Отзывы'],['flags','Нарушения'],['limits','Лимиты'],['ex','Упражнения'],['audit','Журнал'],['errors','Ошибки'],['costs','Расходы']].map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';navR();show()">${n}</button>`).join(' ')}
