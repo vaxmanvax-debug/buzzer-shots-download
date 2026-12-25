@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1" id="vp"><script>/* Планшет: всё приложение увеличивается под экран, на телефоне — как было. */
@@ -226,7 +226,7 @@ nav button span{width:46px;height:26px}nav svg{width:19px;height:19px}
 .toast{bottom:84px}
 .hof .bigav.sil{filter:brightness(0) opacity(.5) drop-shadow(0 0 1px rgba(255,224,138,.9))}.hof .bigav.dim{filter:grayscale(1) opacity(.5)}
 .gbtn{background:#fff!important;color:#1f1f1f!important}.gbtn b{color:#4285F4;font-size:20px;margin-right:6px}
-.red-btn{background:#c0392b!important;color:#fff!important}.pair.two .chip{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:14px;line-height:1.15;padding:6px 8px;white-space:normal;text-align:center}.pair.two .chip b{font-size:13.5px;display:block;white-space:nowrap}.pair.two .chip small{display:block;font-size:11.5px;opacity:.8;font-weight:500}.byline{text-align:center;font-size:12px;letter-spacing:.08em;opacity:.55;margin:18px 0 6px}.byline b{color:#c8f03c;letter-spacing:.12em}</style>
+.red-btn{background:#c0392b!important;color:#fff!important}.pair.two .chip{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:14px;line-height:1.15;padding:6px 8px;white-space:normal;text-align:center}.pair.two .chip b{font-size:13.5px;display:block;white-space:nowrap}.pair.two .chip small{display:block;font-size:11.5px;opacity:.8;font-weight:500}.byline{text-align:center;font-size:12px;letter-spacing:.08em;opacity:.55;margin:18px 0 6px}.byline b{color:#c8f03c;letter-spacing:.12em}.langrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:4px}.langrow .chip{margin:0;min-height:44px}.langrow .chip.on{color:#111}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1307,7 +1307,7 @@ const T={
  photo_hint:{r:'Нажми, чтобы поставить фото',e:'Tap to add a photo',h:'לחצו כדי להוסיף תמונה'},
  avatar:{r:'Аватар',e:'Avatar',h:'תמונת פרופיל'},
 };
-const LANGS=[['r','Русский'],['e','English'],['h','עברית']];
+const LANGS=[['h','עברית'],['r','Русский'],['e','English']];
 // ===== Сила и аватары =====
 Object.assign(T,{
  strength:{r:'Сила',e:'Strength',h:'כוח'},
@@ -1420,7 +1420,7 @@ let D=blank();
 try{const s=localStorage.getItem(KEY);if(s)D=Object.assign(blank(),JSON.parse(s))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 const nid=()=>D.seq++;
-const L=()=>D.lang||'r';
+const L=()=>D.lang||'h';
 const tr=o=>o==null?'':typeof o==='string'?o:(o[L()]??o.r);
 const t=(k,p={})=>{let s=tr(T[k])||k;for(const[a,b]of Object.entries(p))s=s.split('{'+a+'}').join(b);return s};
 const LOC={r:'ru-RU',e:'en-US',h:'he-IL'};
@@ -1597,13 +1597,8 @@ const stepper=(val,field)=>`<div class="stepper"><button class="round minus" dat
  <div class="chips c">${[5,10,50].map(d=>`<button class="chip" data-step="${field}" data-d="${d}">+${d}</button>`).join('')}</div>`;
 
 // ---------- Экраны ----------
-function langScreen(){
- return `<div class="center"><img src="img/ball_icon.webp" class="logo" alt=""><img src="img/logo_ball.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr">
- <div class="mu">${LANGS.map(([k])=>esc(T.lang_pick[k])).join(' · ')}</div>
- <div class="col">${LANGS.map(([k,n])=>`<button class="big-btn" data-lang="${k}" lang="${k==='r'?'ru':k==='e'?'en':'he'}" dir="${k==='h'?'rtl':'ltr'}">${n}</button>`).join('')}</div></div>`;
-}
 function welcome(){
- return `<div class="center"><img src="img/ball_icon.webp" class="logo" alt=""><img src="img/logo_ball.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr">
+ return `<div class="center"><div class="langrow">${LANGS.map(([k,n])=>`<button type="button" class="chip${L()===k?' on':''}" data-setlang="${k}" dir="${k==='h'?'rtl':'ltr'}">${n}</button>`).join('')}</div><img src="img/ball_icon.webp" class="logo" alt=""><img src="img/logo_ball.webp" class="logoimg" alt="BUZZER SHOTS" dir="ltr">
  <form id="wf" class="col"><div class="big">${esc(t('hello'))}</div>
  <label class="lbl">${esc(t('nick'))}<input class="inp" id="nick" maxlength="24" autocomplete="off"></label>
  <label class="lbl">${esc(t('how_old'))}<input class="inp" id="age" inputmode="numeric" maxlength="2"></label>
@@ -1879,10 +1874,10 @@ if(m.type==='exmedal'){const i=m.i;body=`<button class="backbtn" data-act="close
 // ---------- Отрисовка ----------
 function render(newScreen){
  const html=document.documentElement;html.lang=L()==='r'?'ru':L()==='e'?'en':'he';html.dir=L()==='h'?'rtl':'ltr';
- const key=!D.lang?'lang':!D.profile?'welcome':scr()+(scr()==='tabs'?V.tab:'');
+ const key=!D.profile?'welcome':scr()+(scr()==='tabs'?V.tab:'');
  const keep=!newScreen&&key===lastScr?window.scrollY:0;
  let body;
- if(!D.lang)body=langScreen();else if(!D.profile)body=welcome();
+ if(!D.profile)body=welcome();
  else{const s=scr();body=s==='spot'?spotScreen():s==='lesson'?lessonScreen():s==='drill'?drillScreen():s==='avatars'?avatarsScreen():
   (V.tab==='court'?home():V.tab==='coach'?coach():V.tab==='diary'?diary():skill());body+=nav()}
  document.getElementById('app').innerHTML=`<div class="screen ${D.profile?'hasnav':''}">${body}</div>${modal()}${V.toast?`<div class="toast" role="status">${esc(V.toast)}</div>`:''}`;
@@ -2007,7 +2002,7 @@ const ACT={
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-spot],[data-url]');if(!b)return;const d=b.dataset;
  if(d.lang){D.lang=d.lang;save();render(true);return}
- if(d.setlang){D.lang=d.setlang;save();V.modal=null;render();return}
+ if(d.setlang){const ids=['nick','age','wphone'],keep=D.profile?[]:ids.map(i=>(document.getElementById(i)||{}).value||'');D.lang=d.setlang;save();V.modal=null;render();keep.forEach((v,i)=>{const f=document.getElementById(ids[i]);if(f)f.value=v});return}
  if(d.tab){if(d.cat)V.cat=d.cat;V.tab=d.tab;V.stack=[];V.modal=null;render(true);return}
  if(d.toggle){V.open=V.open||{};V.open[d.toggle]=!V.open[d.toggle];render();return}
  if(d.setav){if(avOk(d.setav)){D.avatar=d.setav;save();V.modal=null;toast(t('av_set_ok'))}return}
@@ -2047,7 +2042,7 @@ window.addEventListener('popstate',()=>{});
 
 // ---------- Онлайн (Supabase): привязка аккаунта родителя, перенос старых записей, отправка новых ----------
 // Пока SB.url пустой — всё работает офлайн, кнопка привязки не показывается. Ключ anon публичный; service_role сюда НЕЛЬЗЯ.
-const SB={url:'https://drbaocgbaklselltcpnn.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyYmFvY2diYWtsc2VsbHRjcG5uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NjY0OTUsImV4cCI6MjExMzU0MjQ5NX0.qPfBfjn1ulVNR4j_pHKBluMvaU1VS7dIm4D4e5vorag',consent:'v1'};
+const SB={url:'https://drbaocgbaklselltcpnn.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRyYmFvY2diYWtsc2VsbHRjcG5uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NjY0OTUsImV4cCI6MjExMzU0MjQ5NX0.qPfBfjn1ulVNR4j_pHKBluMvaU1VS7dIm4D4e5vorag',consent:'not-collected'};
 const SKEY='buzzer_shots_sync_v1';
 const sbOn=()=>/^https:\/\//.test(SB.url)&&SB.key.length>20;
 let SY={};try{SY=JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){}
