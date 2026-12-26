@@ -56,13 +56,13 @@ h:{dir:'rtl',p1:'▶ לנסות אונליין',p2:'בדפדפן · טלפון, 
  h1:'איך מתקינים',steps:['לוחצים "להוריד למכשיר" ומחכים לקובץ.','פותחים אותו מההורדות. אם מבקשים — מאשרים התקנה מהמקור הזה.','לוחצים "התקנה". אם יש גרסה ישנה — "עדכון", וההתקדמות נשמרת.'],
  h2:'מה יש בפנים',feat:[['מגרש','נקודות סביב הצבע, ממקום וצעד וחצי, כדור התקדמות וכוכבים'],['מאמן','9 זריקות עם תמונות ומסלולים, 21 תרגילי כדרור, 16 תרגילי כוח'],['מדליות ואווטארים','63 מדליות כדרור ו-48 חיות כוח: גור, נער, בוגר'],['יומן','כל האימונים לפי ימים, תיקון רישומים'],['3 שפות','רוסית, אנגלית, עברית']],
  hon:'BUZZER SHOTS היא אפליקציה הוגנת. רושמים רק מה שבאמת עשיתם.',foot:'גרסת ניסיון. אחרי ההרשמה התוצאות נשמרות בשרת.'}};
-const $=id=>document.getElementById(id);let L='h';try{L=localStorage.getItem('bs_dl_lang')||'h'}catch(e){}
+const $=id=>document.getElementById(id);let L='h'; // страница всегда открывается на иврите
 function draw(){const x=T[L];document.documentElement.dir=x.dir;document.documentElement.lang=L==='r'?'ru':L==='e'?'en':'he';
  for(const k of['p1','p2','t1','t2','t3','t4','h1','h2','hon','foot'])$(k).textContent=x[k];
  $('steps').innerHTML=x.steps.map((s,i)=>`<div class="st"><b>${i+1}</b>${s}</div>`).join('');
  $('feat').innerHTML=x.feat.map(([a,b])=>`<div><strong>${a}</strong><br>${b}</div>`).join('');
  $('lang').innerHTML=[['h','עברית'],['r','Русский'],['e','English']].map(([k,n])=>`<button data-l="${k}" class="${k===L?'on':''}">${n}</button>`).join('')}
-$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('bs_dl_lang',L)}catch(e){}draw()});
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;draw()});
 draw();
 }
 </script></body></html>
