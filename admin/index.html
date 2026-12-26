@@ -38,8 +38,8 @@ function setPw(msg){$('m').innerHTML=`<div class="card" style="max-width:360px">
 async function savePw(){const a=$('p1').value;if(a!==$('p2').value)return setPw('Пароли не совпадают');if(a.length<10||!/\d/.test(a)||!/[^\d\W]|[а-яё]/i.test(a))return setPw('Минимум 10 символов, буквы и цифры');const {error}=await sb.auth.updateUser({password:a});if(error)return setPw(esc(error.message));alert('Пароль сохранён');checkAdmin()}
 async function checkAdmin(){const {data}=await sb.rpc('is_admin');if(!data){$('m').innerHTML='<div class="card err">Нет прав администратора. Добавь user_id в таблицу admins.</div>';return}
  $('who').innerHTML=esc(me.email)+' · <a href="#" style="color:var(--mu)" onclick="setPw();return false">задать пароль</a> · <a href="#" style="color:var(--mu)" onclick="sb.auth.signOut().then(()=>location.reload())">выйти</a>';navR();show()}
-function navR(){$('nav').innerHTML=[['over','Обзор'],['players','Игроки'],['fb','Отзывы'],['flags','Нарушения'],['limits','Лимиты'],['ex','Упражнения'],['audit','Журнал'],['errors','Ошибки'],['costs','Расходы']].map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';navR();show()">${n}</button>`).join(' ')}
-async function show(){const f={over,fb,players,flags,limits,ex,audit,errors,costs}[tab];$('m').innerHTML='<div class="mu">Загрузка…</div>';try{await f()}catch(e){$('m').innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+function navR(){$('nav').innerHTML=[['over','Обзор'],['rank','Рейтинг'],['players','Игроки'],['fb','Отзывы'],['flags','Нарушения'],['limits','Лимиты'],['ex','Упражнения'],['audit','Журнал'],['errors','Ошибки'],['costs','Расходы']].map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';navR();show()">${n}</button>`).join(' ')}
+async function show(){const f={over,fb,rank,players,flags,limits,ex,audit,errors,costs}[tab];$('m').innerHTML='<div class="mu">Загрузка…</div>';try{await f()}catch(e){$('m').innerHTML=`<div class="err">${esc(e.message)}</div>`}}
 const q=async p=>{const {data,error}=await p;if(error)throw error;return data};
 async function over(){
  const P=await q(sb.from('admin_players').select('*')),now=Date.now(),wk=now-7*864e5,d0=new Date();d0.setHours(0,0,0,0);
@@ -57,6 +57,10 @@ async function players(){const P=await q(sb.from('admin_players').select('*').or
  ${P.map(p=>`<tr data-n="${esc(p.nickname.toLowerCase())}"><td><b>${esc(p.nickname)}</b>${p.phone?'<br><small>📞 '+esc(p.phone)+'</small>':''}${p.email?'<br><small>✉ '+esc(p.email)+'</small>':''}</td><td>${p.birth_year||''}</td><td class="st-${p.status}">${p.status}${p.blocked_until?'<br><small>до '+dt(p.blocked_until)+'</small>':''}</td>
  <td>${p.makes}</td><td>${p.reps}</td><td>${p.strikes_14d}</td><td>${p.open_flags}</td><td>${dt(p.created_at)}</td><td>${dt(p.last_seen_at)}</td>
  <td>${p.status==='blocked'?`<button class="btn" onclick="blk('${p.id}',false)">Разблокировать</button>`:`<button class="btn red" onclick="blk('${p.id}',true)">Блокировать</button>`}</td></tr>`).join('')}</table>`}
+async function rank(){const R=await q(sb.rpc('get_ranking',{p_player:null})),n=x=>Number(x||0).toLocaleString('ru-RU');
+ $('m').innerHTML=`<div class="mu">Попадание = 2 очка. Повторение дриблинга или силы = 1 очко. На ${dt(R.at)}, игроков: ${n(R.total)}. Без номера телефона и заблокированные в рейтинг не входят.</div>
+ <div style="overflow-x:auto"><table><tr><th>Место</th><th>Никнейм</th><th>Очки</th><th>🏀 Попадания</th><th>⛹️ Дриблинг</th><th>🏅 Медали</th><th>💪 Сила</th><th>🦁 Аватары</th><th>🏆 Кубки</th><th>💍 Перстни</th></tr>
+ ${R.rows.map(r=>`<tr><td><b>${n(r.p)}</b></td><td><b>${esc(r.n)}</b></td><td><b style="color:var(--gr)">${n(r.pt)}</b></td>${[r.mk,r.dr,r.md,r.sg,r.av,r.cp,r.rg].map(v=>`<td>${n(v)}</td>`).join('')}</tr>`).join('')}</table></div>`}
 async function blk(id,b){const h=b?prompt('На сколько часов? Пусто = бессрочно','24'):null;if(b&&h===null)return;const note=prompt('Комментарий (необязательно)')||null;
  await q(sb.rpc('admin_set_block',{p_player:id,p_block:b,p_hours:b&&h?parseInt(h,10):null,p_note:note}));show()}
 async function flags(){const F=await q(sb.from('flags').select('*,players(nickname,status)').order('at',{ascending:false}).limit(300));

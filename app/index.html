@@ -231,7 +231,7 @@ nav button span{width:46px;height:26px}nav svg{width:19px;height:19px}
 .rank{gap:6px;padding:12px 10px}.rank .big{font-size:17px}.rk{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid transparent}.rk.me{border:2px solid #c4ff45;background:rgba(196,255,69,.16)}.rk.me .rkp,.rk.me .rkn{color:#c4ff45}.rkgap{text-align:center;color:#5a6167;line-height:.8}.rkmore{margin-top:2px}
 .rkp{min-width:22px;text-align:center;color:#9aa3a8;font-size:16px}.rk.top1 .rkp{color:#ffd34d}.rk.top2 .rkp{color:#d9dee2}.rk.top3 .rkp{color:#e0954f}
 .rka{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center}.rka img{max-width:100%;max-height:100%}.rka i{width:34px;height:34px;border-radius:50%;border:2px dashed #5a6167;color:#5a6167;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
-.rkm{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px}.rkn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.rkn small{color:#c4ff45;font-weight:600}.rks{grid-column:1/-1;display:flex;justify-content:space-between;gap:3px;font-size:11px;color:#b8c0c4;white-space:nowrap}.rkst{color:#ffd34d;white-space:nowrap;font-size:15px}.updbar{position:fixed;z-index:14;bottom:72px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 32px);max-width:480px;padding:8px 12px;border:2px solid #c4ff45;border-radius:14px;background:#2b3320;box-shadow:0 4px 14px rgba(0,0,0,.5);color:#fff;font:inherit;font-weight:600;font-size:15px}.updbar b{background:#c4ff45;color:#111;border-radius:999px;padding:6px 14px}</style>
+.rkm{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px}.rkn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.rkn small{color:#c4ff45;font-weight:600}.rks{grid-column:1/-1;display:flex;justify-content:flex-start;gap:9px;font-size:13px;color:#e6eaec;white-space:nowrap}.rkst{color:#ffd34d;white-space:nowrap;font-size:17px}.rkst small{font-size:11px;font-weight:600}.rkform{color:#fff;margin-top:4px}.updbar{position:fixed;z-index:14;bottom:72px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 32px);max-width:480px;padding:8px 12px;border:2px solid #c4ff45;border-radius:14px;background:#2b3320;box-shadow:0 4px 14px rgba(0,0,0,.5);color:#fff;font:inherit;font-weight:600;font-size:15px}.updbar b{background:#c4ff45;color:#111;border-radius:999px;padding:6px 14px}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1382,7 +1382,9 @@ Object.assign(T,{
  rank_all:{r:'Вся таблица ({n})',e:'Full table ({n})',h:'כל הטבלה ({n})'},rank_less:{r:'Свернуть',e:'Collapse',h:'לצמצם'},
  rank_load:{r:'Загружаю…',e:'Loading…',h:'טוען…'},
  rank_off:{r:'Нужен интернет, чтобы загрузить рейтинг',e:'Internet is needed to load the ranking',h:'צריך אינטרנט כדי לטעון את הדירוג'},
- rank_legend:{r:'★ звёзды · 🏀 попадания · 🏅 медали · 🏆 кубки · 💍 перстни · 🦁 аватары · 💪 повторения',e:'★ stars · 🏀 makes · 🏅 medals · 🏆 cups · 💍 rings · 🦁 avatars · 💪 reps',h:'★ כוכבים · 🏀 קליעות · 🏅 מדליות · 🏆 גביעים · 💍 טבעות · 🦁 אווטארים · 💪 חזרות'},
+ rank_pt:{r:'очк.',e:'pts',h:'נק׳'},
+ rank_form:{r:'Попадание 🏀 = 2 очка. Повторение дриблинга ⛹️ или силы 💪 = 1 очко.',e:'A make 🏀 = 2 points. A dribbling ⛹️ or strength 💪 rep = 1 point.',h:'קליעה 🏀 = 2 נקודות. חזרת כדרור ⛹️ או כוח 💪 = נקודה אחת.'},
+ rank_legend:{r:'🏀 попадания · ⛹️ дриблинг · 🏅 медали за дриблинг · 💪 сила · 🦁 аватары · 🏆 кубки · 💍 перстни',e:'🏀 makes · ⛹️ dribbling · 🏅 dribbling medals · 💪 strength · 🦁 avatars · 🏆 cups · 💍 rings',h:'🏀 קליעות · ⛹️ כדרור · 🏅 מדליות כדרור · 💪 כוח · 🦁 אווטארים · 🏆 גביעים · 💍 טבעות'},
  fb_btn:{r:'Отправить отзыв',e:'Send feedback',h:'שליחת משוב'},
  fb_hint:{r:'Что понравилось, что не работает, что добавить?',e:'What do you like, what’s broken, what should we add?',h:'מה אהבתם, מה לא עובד, מה להוסיף?'},
  fb_send:{r:'Отправить',e:'Send',h:'שליחה'},
@@ -1756,7 +1758,7 @@ function diary(){
  ${bottomBack('home')}</div>`;
 }
 // ---------- Обновление: version.json на сайте сравнивается с номером этой сборки ----------
-const BUILD=29,SITE='https://vaxmanvax-debug.github.io/buzzer-shots-download/';let NEWV=0,NEWAPK=0;
+const BUILD=30,SITE='https://vaxmanvax-debug.github.io/buzzer-shots-download/';let NEWV=0,NEWAPK=0;
 const updBar=()=>NEWV>BUILD?`<button class="updbar" data-act="doUpdate">⬆️ ${esc(t('upd_new'))} <b>${esc(t('upd_btn'))}</b></button>`:'';
 async function checkUpd(force){if(!/^(https|file):$/.test(location.protocol)||!navigator.onLine||(!force&&Date.now()-(checkUpd.at||0)<6e5))return false;checkUpd.at=Date.now();
  try{const j=await (await fetch(SITE+'version.json?t='+Date.now(),{cache:'no-store'})).json();NEWAPK=+j.apk||0;if(+j.build>BUILD){NEWV=+j.build;if(D.profile&&scr()==='tabs'&&!V.modal)render()}return true}catch(e){checkUpd.at=0;return false}}
@@ -1768,13 +1770,13 @@ async function installUpd(){const tx=await (await fetch(SITE+'app/index.html?v='
 document.addEventListener('error',e=>{const m=e.target;if(location.protocol==='file:'&&m&&m.tagName==='IMG'&&!m.dataset.net){const p=/\/(img\/.+)$/.exec(m.src);if(p){m.dataset.net=1;m.src=SITE+'app/'+p[1]}}},true);
 // ---------- Рейтинг игроков: последний загруженный список хранится на телефоне и виден без интернета ----------
 function ranking(){if(!sbOn())return '';
- const R=SY.rank,day=R?new Date(R.at).toLocaleString(LOC[L()],{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+ const R=SY.rank&&SY.rank.rows[0]&&SY.rank.rows[0].pt!==undefined?SY.rank:null,num=v=>v>=100000?fmt(Math.floor(v/1000))+'K':fmt(v),cells=l=>l.map(([i,v])=>`<span>${i} ${num(v)}</span>`).join(''),day=R?new Date(R.at).toLocaleString(LOC[L()],{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
  const row=r=>{const p=avParse(r.a),ok=p&&SANIMAL[p.an];return `<div class="rk${r.me?' me':''}${r.p<4?' top'+r.p:''}"><b class="rkp">${fmt(r.p)}</b><span class="rka">${ok?`<img src="${avSrc(p.an,p.i)}" alt="">`:'<i>?</i>'}</span>
-  <span class="rkm"><b class="rkn"><bdi>${esc(r.n)}</bdi>${r.me?` <small>${esc(t('rank_me'))}</small>`:''}</b><b class="rkst">★ ${fmt(r.st)}</b><span class="rks">${[['🏀',r.mk],['🏅',r.md],['🏆',r.cp],['💍',r.rg],['🦁',r.av],['💪',r.rp]].map(([i,v])=>`<span>${i}${v>=10000?fmt(Math.floor(v/1000))+'K':fmt(v)}</span>`).join('')}</span></span></div>`};
+  <span class="rkm"><b class="rkn"><bdi>${esc(r.n)}</bdi>${r.me?` <small>${esc(t('rank_me'))}</small>`:''}</b><b class="rkst">${num(r.pt)} <small>${esc(t('rank_pt'))}</small></b><span class="rks">${cells([['🏀',r.mk],['⛹️',r.dr],['🏅',r.md]])}</span><span class="rks">${cells([['💪',r.sg],['🦁',r.av],['🏆',r.cp],['💍',r.rg]])}</span></span></div>`};
  return `<div class="card rank"><div class="big c">🏆 ${esc(t('rank_t'))}</div>${R&&SY.player?`<div class="small c gr">${esc(t('rank_on',{d:day}))}</div>`:''}
  ${!SY.player?`<div class="mu small c">${esc(SY.phone?t('phone_wait',{p:SY.phone}):t('rank_link'))}</div><button class="main-btn" data-act="linkStart">${esc(t('link_btn'))}</button>`:!R?`<div class="mu small c">${esc(t(navigator.onLine?'rank_load':'rank_off'))}</div>`:(()=>{const op=!!(V.open&&V.open.rk),top=R.rows.filter(r=>r.p<=3),mine=R.rows.filter(r=>r.me&&r.p>3),more=R.rows.length-top.length-mine.length;
   return (op?R.rows.map(row).join(''):top.map(row).join('')+(mine.length&&mine[0].p>4?'<div class="rkgap">···</div>':'')+mine.map(row).join(''))
-   +(more>0?`<button class="acc rkmore ${op?'on':''}" data-toggle="rk" aria-expanded="${op}"><span>${esc(t(op?'rank_less':'rank_all',{n:fmt(R.rows.length)}))}</span><b class="pm">${op?'−':'+'}</b></button>`:'')})()+`<div class="mu small c">${esc(t('rank_legend'))}</div>`}</div>`}
+   +(more>0?`<button class="acc rkmore ${op?'on':''}" data-toggle="rk" aria-expanded="${op}"><span>${esc(t(op?'rank_less':'rank_all',{n:fmt(R.rows.length)}))}</span><b class="pm">${op?'−':'+'}</b></button>`:'')})()+`<div class="small c rkform">${esc(t('rank_form'))}</div><div class="mu small c">${esc(t('rank_legend'))}</div>`}</div>`}
 async function loadRank(){if(!sbOn()||!SY.player||!navigator.onLine||loadRank.busy||Date.now()-(loadRank.at||0)<30e3)return;loadRank.busy=true;
  try{await pushAll(false).catch(()=>{});const r=await sbFetch('/rest/v1/rpc/get_ranking',{p_player:SY.player});if(r&&Array.isArray(r.rows)){SY.rank={at:Date.now(),rows:r.rows};sySave();loadRank.at=Date.now();if(D.profile&&V.tab==='diary'&&scr()==='tabs'&&!V.modal)render()}}
  catch(e){}finally{loadRank.busy=false}}
@@ -2158,7 +2160,7 @@ render(true);
 </script>
 <script>
 /* Загрузчик. В APK берёт обновлённый код, который приложение само скачало с сайта; если он не запустился — возвращает встроенный. */
-(function(){var K='bs_code',own=29,code=document.getElementById('src').textContent,css=null,live=0;window.__apk=own;
+(function(){var K='bs_code',own=30,code=document.getElementById('src').textContent,css=null,live=0;window.__apk=own;
  if(location.protocol==='file:'){try{var c=JSON.parse(localStorage.getItem(K)||'null');
   if(c&&c.build>own&&(c.tries||0)<3){c.tries=(c.tries||0)+1;localStorage.setItem(K,JSON.stringify(c));code=c.js;css=c.css;live=c.build}else if(c)localStorage.removeItem(K)}catch(e){}}
  if(css)document.getElementById('css').textContent=css;
