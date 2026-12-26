@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://drbaocgbaklselltcpnn.supabase.co; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; connect-src https://drbaocgbaklselltcpnn.supabase.co; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BUZZER SHOTS Admin</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1A1D1F"><link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="icon192.png">
 <script src="supabase.js"></script>
 <style>
 :root{--bg:#1A1D1F;--card:#23272A;--line:#2E3337;--or:#FF821C;--gr:#C4FF45;--red:#FF5A5A;--mu:#9AA3A8}
@@ -15,8 +16,12 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;bord
 input{background:#111;border:1px solid var(--line);color:#fff;border-radius:8px;padding:8px;font:inherit}
 .bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:10px}.bars i{flex:1;background:var(--or);border-radius:3px 3px 0 0;position:relative}.bars i.n{background:#6b4a2b}
 .err{color:var(--red)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#inst{margin:0}#inst[hidden]{display:none}
+@media(max-width:760px){header{flex-wrap:wrap;gap:8px;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5}header>span[style]{display:none}#who{font-size:12px;overflow-wrap:anywhere}
+nav{order:9;width:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}nav button{flex:none;padding:10px 14px}main{padding:12px}.cards{grid-template-columns:1fr 1fr;gap:8px}.big{font-size:24px}
+table{display:block;overflow-x:auto;font-size:14px}td,th{padding:9px 8px;white-space:nowrap}td.wrap{white-space:pre-wrap!important;min-width:220px}.btn{min-height:42px}input{font-size:16px}}
 </style></head><body>
-<header><b>BUZZER SHOTS · Admin</b><nav id="nav"></nav><span style="flex:1"></span><span class="mu" id="who"></span></header>
+<header><b>BUZZER SHOTS · Admin</b><nav id="nav"></nav><span style="flex:1"></span><button class="btn or" id="inst" hidden onclick="inst()">⬇ На телефон</button><span class="mu" id="who"></span></header>
 <main id="m"></main>
 <script>
 // Доступ только для пользователей из таблицы public.admins (проверяет сервер через RLS и is_admin()).
@@ -29,7 +34,7 @@ const REC=/type=recovery/.test(location.hash);
 function init(){ if(cfg.url&&cfg.key){sb=supabase.createClient(cfg.url,cfg.key);sb.auth.getUser().then(({data})=>{me=data.user;me?(REC?setPw():checkAdmin()):login()})}}
 function login(msg){$('m').innerHTML=`<div class="card" style="max-width:360px"><h3>Вход администратора</h3><form onsubmit="event.preventDefault();pwIn()"><input id="em" type="text" placeholder="логин" autocomplete="username" style="width:100%;margin-bottom:8px"><input id="pw" type="password" placeholder="пароль" autocomplete="current-password" style="width:100%;margin-bottom:8px"><button class="btn or" style="width:100%">Войти</button></form><div class="err">${msg||''}</div><p><a href="#" style="color:var(--mu)" onclick="forgot();return false">Задать пароль / забыл пароль</a></p></div>`}
 // Почта администратора зашифрована логином — в коде страницы её нет.
-const ENC=["lJkxcOmoZlcRLh8UcmBf7A==","U4FVgY6adEvlx5r7","7vSbFjY6WfVMmtHLojCdbSbAwRiL+lo4yj3sGfN0YyNIilg="];
+const ENC=["omfEWVNXF9rHFl4ykC1WwA==","o8cP1r/SDz6UF4bJ","8fmIL/dg0QxzlfNAshnEVE+Q6ACp9xZqcHiJ1G3EV/SECH8="];
 async function mailOf(l){try{const te=new TextEncoder(),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(ENC[0]),iterations:300000,hash:'SHA-256'},await crypto.subtle.importKey('raw',te.encode(l.trim().toLowerCase().replace(/\s+/g,' ')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(ENC[1])},k,u(ENC[2])))}catch(e){return null}}
 async function pwIn(){const l=$('em').value,p=$('pw').value,e=await mailOf(l);if(!e)return login('Неверный логин или пароль');const {data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)return login('Неверный логин или пароль');me=data.user;checkAdmin()}
@@ -83,7 +88,7 @@ async function setL(k){await q(sb.rpc('admin_set_limit',{p_key:k,p_value:parseIn
 async function ex(){const E=await q(sb.from('exercises').select('*').order('grp').order('level'));
  $('m').innerHTML=E.length?`<table><tr><th>Ключ</th><th>Группа</th><th>Уровень</th><th>Лимит записи</th><th>Лимит дня</th><th>Возраст</th><th>Активно</th></tr>${E.map(e=>`<tr><td>${esc(e.key)}</td><td>${e.grp}</td><td>${e.level}</td><td>${e.entry_limit??'общий'}</td><td>${e.day_limit??'общий'}</td><td>${e.min_age}–${e.max_age}</td><td>${e.active?'да':'нет'}</td></tr>`).join('')}</table>`:'<div class="card mu">Справочник упражнений пуст — заполняется миграцией seed.</div>'}
 async function fb(){const F=await q(sb.from('admin_feedback').select('*').order('created_at',{ascending:false}).limit(300));
- $('m').innerHTML=F.length?`<table><tr><th>Когда</th><th>Никнейм / телефон</th><th>Отзыв</th><th></th></tr>${F.map(f=>`<tr style="${f.read?'opacity:.6':''}"><td>${dt(f.created_at)}</td><td><b>${esc(f.nickname||'—')}</b><br><small>${esc(f.phone||'')}</small></td><td style="white-space:pre-wrap;max-width:520px">${esc(f.text)}</td><td>${f.read?'✓':`<button class="btn" onclick="fbRead(${f.id})">прочитано</button>`}</td></tr>`).join('')}</table>`:'<div class="mu">Отзывов пока нет</div>'}
+ $('m').innerHTML=F.length?`<table><tr><th>Когда</th><th>Никнейм / телефон</th><th>Отзыв</th><th></th></tr>${F.map(f=>`<tr style="${f.read?'opacity:.6':''}"><td>${dt(f.created_at)}</td><td><b>${esc(f.nickname||'—')}</b><br><small>${esc(f.phone||'')}</small></td><td class="wrap" style="white-space:pre-wrap;max-width:520px">${esc(f.text)}</td><td>${f.read?'✓':`<button class="btn" onclick="fbRead(${f.id})">прочитано</button>`}</td></tr>`).join('')}</table>`:'<div class="mu">Отзывов пока нет</div>'}
 async function fbRead(id){await q(sb.from('feedback').update({read:true}).eq('id',id));show()}
 async function audit(){const A=await q(sb.from('admin_audit').select('*').order('at',{ascending:false}).limit(200));
  $('m').innerHTML=`<table><tr><th>Когда</th><th>Действие</th><th>Цель</th><th>Детали</th></tr>${A.map(a=>`<tr><td>${dt(a.at)}</td><td>${esc(a.action)}</td><td class="mu">${esc(a.target)}</td><td class="mu">${esc(JSON.stringify(a.details))}</td></tr>`).join('')}</table>`}
@@ -91,5 +96,10 @@ async function errors(){const E=await q(sb.from('error_log').select('*').order('
  $('m').innerHTML=E.length?`<table><tr><th>Когда</th><th>Версия</th><th>Ошибка</th></tr>${E.map(e=>`<tr><td>${dt(e.at)}</td><td>${esc(e.app_version)}</td><td>${esc(e.message)}</td></tr>`).join('')}</table>`:'<div class="card mu">Ошибок нет.</div>'}
 function costs(){$('m').innerHTML=`<div class="card"><h3>Расходы и нагрузка</h3><p>Тариф сейчас: <b>Free</b> (0 $). Лимиты Free: база 500 МБ, ~50 000 активных пользователей/мес, 1 ГБ файлов; проект засыпает после недели без активности.</p>
 <p>Точные цифры использования — в панели Supabase: <a style="color:var(--gr)" target="_blank" href="${esc(cfg.url?.replace('.supabase.co','').replace('https://','https://supabase.com/dashboard/project/'))}/settings/billing/usage">Usage</a>.</p><p class="mu">Переход на Pro (≈25 $/мес) — только по решению владельца.</p></div>`}
+// Установка на телефон: кнопка видна, пока админка не установлена.
+let bip=null;const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('inst').hidden=isApp()||!/Android|iPhone|iPad/i.test(navigator.userAgent);
+async function inst(){if(bip){const p=bip;bip=null;p.prompt();return}alert(/iPhone|iPad/i.test(navigator.userAgent)?'Safari: «Поделиться» → «На экран Домой».':'Открой меню браузера (⋮) и выбери «Установить приложение» или «Добавить на главный экран».')}
 init();
 </script></body></html>
