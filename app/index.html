@@ -226,7 +226,12 @@ nav button span{width:46px;height:26px}nav svg{width:19px;height:19px}
 .toast{bottom:84px}
 .hof .bigav.sil{filter:brightness(0) opacity(.5) drop-shadow(0 0 1px rgba(255,224,138,.9))}.hof .bigav.dim{filter:grayscale(1) opacity(.5)}
 .gbtn{background:#fff!important;color:#1f1f1f!important}.gbtn b{color:#4285F4;font-size:20px;margin-right:6px}
-.red-btn{background:#c0392b!important;color:#fff!important}.pair.two .chip{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:14px;line-height:1.15;padding:6px 8px;white-space:normal;text-align:center}.pair.two .chip b{font-size:13.5px;display:block;white-space:nowrap}.pair.two .chip small{display:block;font-size:11.5px;opacity:.8;font-weight:500}.byline{text-align:center;font-size:12px;letter-spacing:.08em;opacity:.55;margin:18px 0 6px}.byline b{color:#c8f03c;letter-spacing:.12em}.langrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:4px}.langrow .chip{margin:0;min-height:44px}.langrow .chip.on{color:#111}</style>
+.red-btn{background:#c0392b!important;color:#fff!important}.pair.two .chip{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:14px;line-height:1.15;padding:6px 8px;white-space:normal;text-align:center}.pair.two .chip b{font-size:13.5px;display:block;white-space:nowrap}.pair.two .chip small{display:block;font-size:11.5px;opacity:.8;font-weight:500}.byline{text-align:center;font-size:12px;letter-spacing:.08em;opacity:.55;margin:18px 0 6px}.byline b{color:#c8f03c;letter-spacing:.12em}.langrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:4px}.langrow .chip{margin:0;min-height:44px}.langrow .chip.on{color:#111}.per3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.per3 .chip{margin:0;width:100%;justify-content:center;padding:8px 4px;min-height:44px;font-size:15px}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st3 .card{padding:9px 4px;gap:2px;text-align:center}.st3 .bignum{font-size:23px}.st3 .small{font-size:12px;white-space:nowrap}
+.rank{gap:6px;padding:12px 10px}.rank .big{font-size:17px}.rk{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid transparent}.rk.me{border-color:#c4ff45}
+.rkp{min-width:22px;text-align:center;color:#9aa3a8;font-size:16px}.rk.top1 .rkp{color:#ffd34d}.rk.top2 .rkp{color:#d9dee2}.rk.top3 .rkp{color:#e0954f}
+.rka{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center}.rka img{max-width:100%;max-height:100%}.rka i{width:34px;height:34px;border-radius:50%;border:2px dashed #5a6167;color:#5a6167;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
+.rkm{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px}.rkn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.rkn small{color:#c4ff45;font-weight:600}.rks{grid-column:1/-1;display:flex;justify-content:space-between;gap:3px;font-size:11px;color:#b8c0c4;white-space:nowrap}.rkst{color:#ffd34d;white-space:nowrap;font-size:15px}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1366,6 +1371,13 @@ Object.assign(T,{
  err_many_reg:{r:'Слишком много входов из этой сети. Попробуй через час или с мобильного интернета',e:'Too many sign-ins from this network. Try in an hour or use mobile data',h:'יותר מדי כניסות מהרשת הזו. נסו בעוד שעה או עם גלישה סלולרית'},
  err_login_mismatch:{r:'Данные не совпадают. Проверь никнейм, номер и возраст',e:'Details do not match. Check nickname, number and age',h:'הפרטים לא תואמים. בדקו כינוי, מספר וגיל'},
  settings_t:{r:'Никнейм, возраст и язык',e:'Nickname, age and language',h:'כינוי, גיל ושפה'},
+ rank_t:{r:'Рейтинг игроков',e:'Player ranking',h:'דירוג השחקנים'},
+ rank_on:{r:'на {d}',e:'as of {d}',h:'נכון ל-{d}'},
+ rank_me:{r:'это ты',e:'you',h:'זה אתם'},
+ rank_link:{r:'Подключи номер телефона в «Скилле», чтобы видеть рейтинг',e:'Connect your phone number in Skill to see the ranking',h:'חברו מספר טלפון במסך המיומנות כדי לראות את הדירוג'},
+ rank_load:{r:'Загружаю…',e:'Loading…',h:'טוען…'},
+ rank_off:{r:'Нужен интернет, чтобы загрузить рейтинг',e:'Internet is needed to load the ranking',h:'צריך אינטרנט כדי לטעון את הדירוג'},
+ rank_legend:{r:'★ звёзды · 🏀 попадания · 🏅 медали · 🏆 кубки · 💍 перстни · 🦁 аватары · 💪 повторения',e:'★ stars · 🏀 makes · 🏅 medals · 🏆 cups · 💍 rings · 🦁 avatars · 💪 reps',h:'★ כוכבים · 🏀 קליעות · 🏅 מדליות · 🏆 גביעים · 💍 טבעות · 🦁 אווטארים · 💪 חזרות'},
  fb_btn:{r:'Отправить отзыв',e:'Send feedback',h:'שליחת משוב'},
  fb_hint:{r:'Что понравилось, что не работает, что добавить?',e:'What do you like, what’s broken, what should we add?',h:'מה אהבתם, מה לא עובד, מה להוסיף?'},
  fb_send:{r:'Отправить',e:'Send',h:'שליחה'},
@@ -1728,18 +1740,26 @@ function diary(){
  const days=[...new Set([...S,...R].map(x=>dayKey(x.at)))].sort((a,b)=>b-a);
  const dname=k=>{const d=new Date(Math.floor(k/10000),Math.floor(k/100)%100-1,k%100);return d.toLocaleDateString(LOC[L()],{day:'numeric',month:'long'})};
  return `${topbar('<span class="ttl">'+esc(t('tab_diary'))+'</span>','home')}<div class="main">
- <div class="chips c">${['today','yesterday','week','month'].map(p=>`<button class="chip ${V.period===p?'on':''}" data-period="${p}">${esc(t(p))}</button>`).join('')}</div>
- <div class="two">
-  <div class="card c"><div class="mu">${esc(t('makes'))}</div><div class="bignum">${fmt(S.reduce((a,s)=>a+s.makes,0))}</div></div>
-  <div class="card c"><div class="mu">${esc(t('dribbling'))}</div><div class="bignum">${fmt(R.filter(d=>LK[d.key]?.g!=='strength').reduce((a,d)=>a+d.reps,0))}</div><div class="mu small">${esc(t('reps',{n:''}).trim())}</div></div></div>
- <div class="card c"><div class="mu">💪 ${esc(t('strength'))}</div><div class="bignum">${fmt(R.filter(d=>LK[d.key]?.g==='strength').reduce((a,d)=>a+d.reps,0))}</div><div class="mu small">${esc(t('reps',{n:''}).trim())}</div></div>
+ <div class="chips c per3">${['today','yesterday','month'].map(p=>`<button class="chip ${V.period===p?'on':''}" data-period="${p}">${esc(t(p))}</button>`).join('')}</div>
+ <div class="st3">${[['🏀',t('makes'),S.reduce((a,s)=>a+s.makes,0)],['⛹️',t('dribbling'),R.filter(d=>LK[d.key]?.g!=='strength').reduce((a,d)=>a+d.reps,0)],['💪',t('strength'),R.filter(d=>LK[d.key]?.g==='strength').reduce((a,d)=>a+d.reps,0)]].map(([i,n,v])=>`<div class="card c"><div class="mu small">${i} ${esc(n)}</div><div class="bignum">${fmt(v)}</div></div>`).join('')}</div>
  ${days.length?`<div class="mu small c">${esc(t('tap_to_fix'))}</div>`:`<div class="mu c">${esc(t('no_records'))}</div>`}
  ${days.map(k=>{const ds=S.filter(s=>dayKey(s.at)===k).sort((a,b)=>b.at-a.at),dr=R.filter(d=>dayKey(d.at)===k).sort((a,b)=>b.at-a.at);
   return `<div class="day"><div class="dayh">${esc(dname(k))}</div>
   ${ds.length?`<div class="sec">${esc(t('shots'))} · ${esc(t('makes_n',{n:fmt(ds.reduce((a,s)=>a+s.makes,0))}))}</div>${ds.map(s=>`<button class="rec" data-edit="s${s.id}"><span>${esc(t('k_'+s.kind))} · ${esc(t('spot',{n:s.spot}))}</span><b>${esc(t('makes_n',{n:fmt(s.makes)}))}</b></button>`).join('')}`:''}
   ${['drib','strength'].map(g=>{const rr=dr.filter(d=>(LK[d.key]?.g==='strength'?'strength':'drib')===g);return rr.length?`<div class="sec">${esc(t(g==='drib'?'dribbling':'strength'))} · ${esc(t('reps',{n:fmt(rr.reduce((a,d)=>a+d.reps,0))}))}</div>${rr.map(d=>`<button class="rec" data-edit="d${d.id}"><span>${esc(tr(LK[d.key].t))}</span><b>${esc(t('reps',{n:fmt(d.reps)}))}</b></button>`).join('')}`:''}).join('')}</div>`}).join('')}
+ ${ranking()}
  ${bottomBack('home')}</div>`;
 }
+// ---------- Рейтинг игроков: последний загруженный список хранится на телефоне и виден без интернета ----------
+function ranking(){if(!sbOn())return '';
+ const R=SY.rank,day=R?new Date(R.at).toLocaleString(LOC[L()],{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+ const row=r=>{const p=avParse(r.a),ok=p&&SANIMAL[p.an];return `<div class="rk${r.me?' me':''}${r.p<4?' top'+r.p:''}"><b class="rkp">${fmt(r.p)}</b><span class="rka">${ok?`<img src="${avSrc(p.an,p.i)}" alt="">`:'<i>?</i>'}</span>
+  <span class="rkm"><b class="rkn"><bdi>${esc(r.n)}</bdi>${r.me?` <small>${esc(t('rank_me'))}</small>`:''}</b><b class="rkst">★ ${fmt(r.st)}</b><span class="rks">${[['🏀',r.mk],['🏅',r.md],['🏆',r.cp],['💍',r.rg],['🦁',r.av],['💪',r.rp]].map(([i,v])=>`<span>${i}${v>=10000?fmt(Math.floor(v/1000))+'K':fmt(v)}</span>`).join('')}</span></span></div>`};
+ return `<div class="card rank"><div class="big c">🏆 ${esc(t('rank_t'))}</div>${R&&SY.player?`<div class="small c gr">${esc(t('rank_on',{d:day}))}</div>`:''}
+ ${!SY.player?`<div class="mu small c">${esc(t('rank_link'))}</div>`:!R?`<div class="mu small c">${esc(t(navigator.onLine?'rank_load':'rank_off'))}</div>`:R.rows.map(row).join('')+`<div class="mu small c">${esc(t('rank_legend'))}</div>`}</div>`}
+async function loadRank(){if(!sbOn()||!SY.player||!navigator.onLine||loadRank.busy||Date.now()-(loadRank.at||0)<30e3)return;loadRank.busy=true;
+ try{await pushAll(false).catch(()=>{});const r=await sbFetch('/rest/v1/rpc/get_ranking',{p_player:SY.player});if(r&&Array.isArray(r.rows)){SY.rank={at:Date.now(),rows:r.rows};sySave();loadRank.at=Date.now();if(D.profile&&V.tab==='diary'&&scr()==='tabs'&&!V.modal)render()}}
+ catch(e){}finally{loadRank.busy=false}}
 let AVA=null;try{AVA=localStorage.getItem(AKEY)}catch(e){}
 // Кубки: за каждые 1 000 попаданий одного вида. 1-й бронза, 2-й серебро, 3-й золото, 4-й и дальше платина. Каждый следующий крупнее.
 const CUPC=[['#CD7F32','#8C5523'],['#D9DEE2','#8E979D'],['#FFD34D','#C99A00'],['#E8F4FF','#7FA9C9']];
@@ -1880,6 +1900,7 @@ function render(newScreen){
  const key=!D.profile?'welcome':scr()+(scr()==='tabs'?V.tab:'');
  const keep=!newScreen&&key===lastScr?window.scrollY:0;
  let body;
+ if(D.profile&&scr()==='tabs'&&V.tab==='diary')setTimeout(loadRank,0);
  if(!D.profile)body=welcome();
  else{const s=scr();body=s==='spot'?spotScreen():s==='lesson'?lessonScreen():s==='drill'?drillScreen():s==='avatars'?avatarsScreen():
   (V.tab==='court'?home():V.tab==='coach'?coach():V.tab==='diary'?diary():skill());body+=nav()}
@@ -1987,11 +2008,11 @@ const ACT={
  toggleMed(){V.open=V.open||{};V.open.med=true;render();document.getElementById('medcard')?.scrollIntoView({behavior:'smooth',block:'start'})},
  goDrib(){V.cat='drib';V.tab='coach';V.stack=[];render(true)},
  openAvatars(){V.modal=null;go('avatars')},
- usePhoto(){D.avatar=null;save();render()},
+ usePhoto(){D.avatar=null;save();pushSoon();render()},
  saveEdit(){const v=readNum('editv'),id=V.modal.id;if(!(v>=1&&v<=9999)){document.getElementById('eerr').textContent=t('err_makes');return}
   if(!honest(id[0]==='s'?'shot':kindOf(D.drills.find(d=>'d'+d.id===id)?.key),v,true))return;
-  if(id[0]==='s')D.series.find(s=>'s'+s.id===id).makes=Math.min(v,MAXM);else D.drills.find(d=>'d'+d.id===id).reps=v;save();V.modal=null;syncAv(true);toast(t('saved'))},
- delRec(){const id=V.modal.id;if(id[0]==='s')D.series=D.series.filter(s=>'s'+s.id!==id);else D.drills=D.drills.filter(d=>'d'+d.id!==id);save();V.modal=null;syncAv(true);render()},
+  if(id[0]==='s'){const x=D.series.find(s=>'s'+s.id===id);x.makes=Math.min(v,MAXM);queueFix(rowS(x),x.makes)}else{const x=D.drills.find(d=>'d'+d.id===id);x.reps=v;queueFix(rowD(x),v)}save();V.modal=null;syncAv(true);toast(t('saved'))},
+ delRec(){const id=V.modal.id;if(id[0]==='s'){const x=D.series.find(s=>'s'+s.id===id);if(x)queueFix(rowS(x),0);D.series=D.series.filter(s=>'s'+s.id!==id)}else{const x=D.drills.find(d=>'d'+d.id===id);if(x)queueFix(rowD(x),0);D.drills=D.drills.filter(d=>'d'+d.id!==id)}save();V.modal=null;syncAv(true);render()},
  photoMenu(){V.modal={type:'photo'};render()},pickPhoto(){V.modal=null;render();document.getElementById('avapick').click()},takePhoto(){if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){V.modal={type:'cam',facing:'user'};render();camStart()}else{V.modal=null;render();document.getElementById('avacam').click()}},
  camFlip(){V.modal.facing=V.modal.facing==='user'?'environment':'user';camStart()},
  camShot(){const v=document.getElementById('camv');if(!v||!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
@@ -2009,7 +2030,7 @@ document.addEventListener('click',e=>{
  if(d.setlang){const ids=['nick','age','wphone'],keep=D.profile?[]:ids.map(i=>(document.getElementById(i)||{}).value||'');D.lang=d.setlang;save();if(sbOn()&&SY.player&&D.profile)pushProfile(D.profile.nick,D.profile.age).catch(()=>{});V.modal=null;render();keep.forEach((v,i)=>{const f=document.getElementById(ids[i]);if(f)f.value=v});return}
  if(d.tab){if(d.cat)V.cat=d.cat;V.tab=d.tab;V.stack=[];V.modal=null;render(true);return}
  if(d.toggle){V.open=V.open||{};V.open[d.toggle]=!V.open[d.toggle];render();return}
- if(d.setav){if(avOk(d.setav)){D.avatar=d.setav;save();V.modal=null;toast(t('av_set_ok'))}return}
+ if(d.setav){if(avOk(d.setav)){D.avatar=d.setav;save();pushSoon();V.modal=null;toast(t('av_set_ok'))}return}
  if(d.mode){V.mode=d.mode;render();return}
  if(d.cat){V.cat=d.cat;render();return}
  if(d.period){V.period=d.period;render();return}
@@ -2059,9 +2080,16 @@ async function sbFetch(path,body,auth=true){
  if(!r.ok)throw new Error((j&&(j.message||j.msg||j.error_description))||('HTTP '+r.status));return j}
 async function sbRefresh(){const j=await sbFetch('/auth/v1/token?grant_type=refresh_token',{refresh_token:SY.refresh},false);sbTok(j)}
 function sbTok(j){SY.access=j.access_token;SY.refresh=j.refresh_token;SY.exp=Date.now()+j.expires_in*1000;sySave()}
-const rowS=s=>({client_id:'s'+s.id+'_'+s.at,at:s.at,mode:s.mode,spot:s.spot,kind:s.kind,hand:s.hand,makes:s.makes});
-const rowD=d=>({client_id:'d'+d.id+'_'+d.at,at:d.at,key:d.key,reps:d.reps});
-async function pushAll(imp){
+const rowS=s=>({client_id:s.c||'s'+s.id+'_'+s.at,at:s.at,mode:s.mode,spot:s.spot,kind:s.kind,hand:s.hand,makes:s.makes});
+const rowD=d=>({client_id:d.c||'d'+d.id+'_'+d.at,at:d.at,key:d.key,reps:d.reps});
+// Изменения дневника, которые сервер ещё не знает: {client_id: значение}, 0 = удалено.
+const queueFix=(row,v)=>{const id=row.client_id;if(SY.sent&&SY.sent[id]){SY.fix=SY.fix||{};SY.fix[id]=v;sySave()}pushSoon()};
+async function pushExtras(){
+ if(!SY.fix1){SY.fix=SY.fix||{};const s=SY.sent||{};for(const x of D.series.map(rowS))if(s[x.client_id])SY.fix[x.client_id]=x.makes;for(const x of D.drills.map(rowD))if(s[x.client_id])SY.fix[x.client_id]=x.reps;SY.fix1=1;sySave()}
+ const f=SY.fix||{};if(Object.keys(f).length){await sbFetch('/rest/v1/rpc/fix_entries',{p_player:SY.player,p_fix:f});for(const k in f)if(SY.fix[k]===f[k])delete SY.fix[k];sySave()}
+ const av=D.avatar&&avOk(D.avatar)?D.avatar:null;if((SY.av||null)!==av){await sbFetch('/rest/v1/rpc/set_avatar',{p_player:SY.player,p_avatar:av});SY.av=av;sySave()}}
+async function pushAll(imp){await pushRows(imp);if(sbOn()&&SY.player&&navigator.onLine)await pushExtras()}
+async function pushRows(imp){
  if(!sbOn()||!SY.player||!navigator.onLine)return;
  SY.sent=SY.sent||{};const sent=new Set(Object.keys(SY.sent));
  const S=D.series.map(rowS).filter(x=>!sent.has(x.client_id)),R=D.drills.map(rowD).filter(x=>!sent.has(x.client_id));
@@ -2075,11 +2103,11 @@ function ilPhone(s){let d=String(s||'').replace(/[\s()-]/g,'');if(d.startsWith('
 function applyLogin(r,ph){const by=r.birth_year||new Date().getFullYear()-10;
  D.profile={nick:r.nickname,age:Math.max(3,new Date().getFullYear()-by),reg:new Date(r.created_at||Date.now()).getTime()};
  if(r.lang)D.lang=r.lang;let id=1;SY.sent={};
- D.series=(r.shots||[]).map(s=>{SY.sent[s.c]=1;return{id:id++,at:new Date(s.at).getTime(),spot:s.spot,mode:s.mode,kind:s.kind,hand:s.hand,makes:s.makes}});
- D.drills=(r.reps||[]).map(d=>{SY.sent[d.c]=1;return{id:id++,at:new Date(d.at).getTime(),key:d.key,reps:d.reps}});
+ D.series=(r.shots||[]).map(s=>{SY.sent[s.c]=1;return{id:id++,c:s.c,at:new Date(s.at).getTime(),spot:s.spot,mode:s.mode,kind:s.kind,hand:s.hand,makes:s.makes}});
+ D.drills=(r.reps||[]).map(d=>{SY.sent[d.c]=1;return{id:id++,c:d.c,at:new Date(d.at).getTime(),key:d.key,reps:d.reps}});
 D.series.forEach(x=>SY.sent[rowS(x).client_id]=1);D.drills.forEach(x=>SY.sent[rowD(x).client_id]=1);
  D.seq=id+1;if(r.blocked_until)D.blockUntil=Math.max(D.blockUntil||0,new Date(r.blocked_until).getTime());
- SY.player=r.id;SY.phone=ph;sySave();save()}
+ D.avatar=r.avatar||null;SY.av=D.avatar;SY.fix={};SY.fix1=1;SY.player=r.id;SY.phone=ph;D.seenAv=null;syncAv(false);sySave();save()}
 async function finishLink(){const by=new Date().getFullYear()-(D.profile.age||10);
  SY.player=await sbFetch('/rest/v1/rpc/register_player',{p_nickname:D.profile.nick,p_birth_year:by,p_lang:L(),p_consent_version:SB.consent,p_phone:SY.phone||null});delete SY.pending;sySave();
  SY.imp=1;sySave();await pushAll(true).catch(()=>{});V.modal=null;toast(t('linked'))}
