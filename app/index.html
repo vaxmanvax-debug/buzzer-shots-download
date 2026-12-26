@@ -11,7 +11,7 @@ fit();window.addEventListener('orientationchange',function(){setTimeout(fit,200)
 <title>BUZZER SHOTS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
+<style id="css">
 :root{color-scheme:dark;--font:Rubik,Roboto,"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;--bg:#1A1D1F;--card:#272B2E;--line:#3A4045;--or:#FF821C;--gr:#C4FF45;--mu:#A9B0B5;--red:#FF3B3B}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#0f1112;color:#fff;font:16px/1.5 var(--font);overflow-x:clip}
@@ -99,7 +99,7 @@ ol,ul{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:
 .mcell{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:4px}.mcell img{width:76px;height:76px}.mcell small{font-size:12px;color:var(--mu)}
 .howm{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
 .example{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px dashed var(--line);border-radius:12px;padding:10px}.ex3{display:flex;gap:16px;justify-content:center}.ex3 img{width:64px;height:64px}
-.setrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.setrow:last-child{border:0}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.setrow:last-child{border:0}.setrow>span{min-width:0;overflow-wrap:anywhere}.setrow .chip{flex:none;white-space:nowrap}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet{background:var(--bg);width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto}
 .toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#fff;color:#1A1D1F;font-weight:700;padding:12px 18px;border-radius:14px;z-index:30;max-width:90%;text-align:center}
@@ -235,7 +235,7 @@ nav button span{width:46px;height:26px}nav svg{width:19px;height:19px}
 </head>
 <body>
 <div id="app"></div>
-<script>
+<script type="text/plain" id="src">
 // Уроки. Тексты на трёх языках: r — русский, e — English, h — עברית.
 // fr — кадры по порядку: [файл в img/, подпись]. v — видео: [ссылка, источник].
 const yt=id=>'https://www.youtube.com/watch?v='+id;
@@ -1372,6 +1372,7 @@ Object.assign(T,{
  err_login_mismatch:{r:'Данные не совпадают. Проверь никнейм, номер и возраст',e:'Details do not match. Check nickname, number and age',h:'הפרטים לא תואמים. בדקו כינוי, מספר וגיל'},
  settings_t:{r:'Никнейм, возраст и язык',e:'Nickname, age and language',h:'כינוי, גיל ושפה'},
  upd_new:{r:'Вышла новая версия',e:'New version available',h:'יש גרסה חדשה'},upd_btn:{r:'Обновить',e:'Update',h:'לעדכן'},upd_how:{r:'Скачается файл. Открой его и нажми «Обновить». Результаты сохранятся.',e:'A file will download. Open it and tap Update. Your results are kept.',h:'יורד קובץ. פתחו אותו ולחצו "עדכון". התוצאות נשמרות.'},
+ upd_app:{r:'Обновить приложение',e:'Update app',h:'עדכון האפליקציה'},upd_wait:{r:'Обновляю…',e:'Updating…',h:'מעדכן…'},upd_check:{r:'Проверяю…',e:'Checking…',h:'בודק…'},upd_last:{r:'У тебя последняя версия',e:'You have the latest version',h:'יש לכם את הגרסה האחרונה'},
  rank_t:{r:'Рейтинг игроков',e:'Player ranking',h:'דירוג השחקנים'},
  rank_on:{r:'на {d}',e:'as of {d}',h:'נכון ל-{d}'},
  rank_me:{r:'это ты',e:'you',h:'זה אתם'},
@@ -1753,10 +1754,16 @@ function diary(){
  ${bottomBack('home')}</div>`;
 }
 // ---------- Обновление: version.json на сайте сравнивается с номером этой сборки ----------
-const BUILD=25,SITE='https://vaxmanvax-debug.github.io/buzzer-shots-download/';let NEWV=0;
+const BUILD=26,SITE='https://vaxmanvax-debug.github.io/buzzer-shots-download/';let NEWV=0,NEWAPK=0;
 const updBar=()=>NEWV>BUILD?`<button class="updbar" data-act="doUpdate">⬆️ ${esc(t('upd_new'))} <b>${esc(t('upd_btn'))}</b></button>`:'';
-async function checkUpd(){if(!/^(https|file):$/.test(location.protocol)||!navigator.onLine||Date.now()-(checkUpd.at||0)<6e5)return;checkUpd.at=Date.now();
- try{const v=+(await (await fetch(SITE+'version.json?t='+Date.now(),{cache:'no-store'})).json()).build;if(v>BUILD){NEWV=v;if(D.profile&&scr()==='tabs'&&!V.modal)render()}}catch(e){checkUpd.at=0}}
+async function checkUpd(force){if(!/^(https|file):$/.test(location.protocol)||!navigator.onLine||(!force&&Date.now()-(checkUpd.at||0)<6e5))return false;checkUpd.at=Date.now();
+ try{const j=await (await fetch(SITE+'version.json?t='+Date.now(),{cache:'no-store'})).json();NEWAPK=+j.apk||0;if(+j.build>BUILD){NEWV=+j.build;if(D.profile&&scr()==='tabs'&&!V.modal)render()}return true}catch(e){checkUpd.at=0;return false}}
+// В APK новый код скачивается с нашего сайта и хранится в телефоне; результаты игрока не затрагиваются.
+async function installUpd(){const tx=await (await fetch(SITE+'app/index.html?v='+NEWV+'-'+Date.now(),{cache:'no-store'})).text(),d=new DOMParser().parseFromString(tx,'text/html');
+ const js=(d.getElementById('src')||{}).textContent||'',css=(d.getElementById('css')||{}).textContent||'',b=+(/const BUILD=(\d+)/.exec(js)||[])[1];
+ if(!(b>BUILD)||css.length<1000||!/<\/html>\s*$/.test(tx))throw new Error('bad');localStorage.setItem('bs_code',JSON.stringify({build:b,js,css}));location.reload()}
+// Картинки, которых нет внутри старого APK, берём с сайта.
+document.addEventListener('error',e=>{const m=e.target;if(location.protocol==='file:'&&m&&m.tagName==='IMG'&&!m.dataset.net){const p=/\/(img\/.+)$/.exec(m.src);if(p){m.dataset.net=1;m.src=SITE+'app/'+p[1]}}},true);
 // ---------- Рейтинг игроков: последний загруженный список хранится на телефоне и виден без интернета ----------
 function ranking(){if(!sbOn())return '';
  const R=SY.rank,day=R?new Date(R.at).toLocaleString(LOC[L()],{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
@@ -1839,6 +1846,7 @@ function skill(){
  <div class="card">${tog('set',t('settings_t'),'')}${[['nick',p.nick],['age',t('years',{n:p.age})],['language',LANGS.find(x=>x[0]===L())[1]]].map(([k,v])=>`<div class="setrow"${op.set?'':' hidden'}><span><span class="mu">${esc(t(k))} ·</span> <b>${esc(v)}</b></span><button class="chip" data-edit-prof="${k}">${esc(t('change'))}</button></div>`).join('')}</div>
  ${sbOn()?`<div class="card c">${SY.player?`<div class="gr">☁️ ${esc(t('linked'))}</div>${SY.phone?`<div class="mu small" dir="ltr">📞 ${esc(SY.phone)}</div>`:''}`:`<button class="big-btn" data-act="linkStart">☁️ ${esc(t('link_btn'))}</button><div class="mu small">${esc(t('link_hint'))}</div>`}</div>`:''}
  ${sbOn()&&D.profile?`<button class="ghost wide" data-act="fbStart">💬 ${esc(t('fb_btn'))}</button>`:''}
+ <button class="ghost wide" data-act="askUpdate">🔄 ${esc(t('upd_app'))} <small class="mu">v${BUILD}</small></button>
  ${D.profile?`<button class="ghost wide" data-act="logoutAsk">🚪 ${esc(t('logout'))}</button>`:''}
  ${bottomBack('home')}</div>`;
 }
@@ -2000,7 +2008,10 @@ const ACT={
    if(!r||r.error)return bad(r&&r.error==='too_many'?'err_login_many':'err_login_mismatch');
    applyLogin(r,ph);V.modal=null;V.tab='court';render(true);toast(t('welcome_back',{n:r.nickname}))}
   catch(x){bad('link_err_net')}},
- doUpdate(){if(location.protocol==='file:'){toast(t('upd_how'));location.href=SITE+'buzzer-shots-1.4.apk?v='+NEWV}else location.href=location.pathname+'?v='+NEWV},
+ async doUpdate(){if(location.protocol!=='file:'){location.href=location.pathname+'?v='+NEWV;return}
+  if((window.__apk||0)<NEWAPK){toast(t('upd_how'));location.href=SITE+'buzzer-shots-1.4.apk?v='+NEWV;return}
+  toast(t('upd_wait'));try{await installUpd()}catch(e){toast(t('link_err_net'))}},
+ async askUpdate(){toast(t('upd_check'));const ok=await checkUpd(true);if(NEWV>BUILD)return ACT.doUpdate();toast(t(ok?'upd_last':'link_err_net'))},
  fbStart(){V.modal={type:'fb'};render()},
  async fbSend(){const x=document.getElementById('fbtxt').value.trim();if(!x){V.modal={type:'fb',err:t('fb_empty')};render();return}
   if(!SY.player){V.modal={type:'fb',err:t('fb_need_link'),txt:x};render();return}
@@ -2133,6 +2144,16 @@ syncAv(false);
 if(sbOn()&&SY.player)pushSoon();setTimeout(autoLink,1500);setTimeout(checkUpd,800);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 render(true);
 
+</script>
+<script>
+/* Загрузчик. В APK берёт обновлённый код, который приложение само скачало с сайта; если он не запустился — возвращает встроенный. */
+(function(){var K='bs_code',own=26,code=document.getElementById('src').textContent,css=null,live=0;window.__apk=own;
+ if(location.protocol==='file:'){try{var c=JSON.parse(localStorage.getItem(K)||'null');
+  if(c&&c.build>own&&(c.tries||0)<3){c.tries=(c.tries||0)+1;localStorage.setItem(K,JSON.stringify(c));code=c.js;css=c.css;live=c.build}else if(c)localStorage.removeItem(K)}catch(e){}}
+ if(css)document.getElementById('css').textContent=css;
+ var s=document.createElement('script');s.textContent=code+'\n;window.__ok=1;';document.body.appendChild(s);
+ if(live){if(!window.__ok){localStorage.removeItem(K);location.reload()}else try{var d=JSON.parse(localStorage.getItem(K));if(d){d.tries=0;localStorage.setItem(K,JSON.stringify(d))}}catch(e){}}
+})();
 </script>
 </body>
 </html>
