@@ -1352,7 +1352,6 @@ Object.assign(T,{
 Object.assign(T,{
  link_btn:{r:'Подключить по номеру телефона',e:'Connect with phone number',h:'חיבור עם מספר טלפון'},
  link_hint:{r:'Чтобы результаты сохранялись и можно было войти снова.',e:'So results are saved and you can log in again.',h:'כדי שהתוצאות יישמרו ואפשר יהיה להיכנס שוב.'},
- link_parent:{r:'Это делает родитель. Почта родителя нигде не показывается, у игрока — только никнейм.',e:'A parent does this. The parent’s email is never shown; the player has only a nickname.',h:'הורה עושה זאת. המייל של ההורה לא מוצג, לשחקן יש רק כינוי.'},
  link_consent:{r:'Я родитель и согласен(на) на хранение результатов ребёнка',e:'I am the parent and agree to storing my child’s results',h:'אני ההורה ומסכים/ה לשמירת התוצאות של הילד/ה'},
  link_send:{r:'Получить код',e:'Get code',h:'לקבל קוד'},
  link_phone_hint:{r:'Номер телефона (Израиль) — чтобы тренер знал, чей это никнейм',e:'Phone number (Israel) — so the coach knows whose nickname it is',h:'מספר טלפון (ישראל) — כדי שהמאמן יידע של מי הכינוי'},
@@ -1363,6 +1362,7 @@ Object.assign(T,{
  phone:{r:'Номер телефона',e:'Phone number',h:'מספר טלפון'},
  have_acc:{r:'Уже зарегистрирован? Войти',e:'Already registered? Log in',h:'כבר רשום? כניסה'},
  login_hint:{r:'Никнейм, номер телефона и возраст — как при регистрации',e:'Nickname, phone number and age, as when you registered',h:'כינוי, מספר טלפון וגיל — כמו בהרשמה'},
+ taken_login:{r:'Этот номер уже зарегистрирован. Проверь никнейм и возраст и нажми «Войти». Броски с этого устройства добавятся к аккаунту.',e:'This number is already registered. Check nickname and age, then tap Log in. Shots from this device will be added to the account.',h:'המספר כבר רשום. בדקו כינוי וגיל ולחצו "כניסה". הזריקות מהמכשיר הזה יתווספו לחשבון.'},
  login_btn:{r:'Войти',e:'Log in',h:'כניסה'},
  welcome_back:{r:'С возвращением, {n}!',e:'Welcome back, {n}!',h:'ברוך שובך, {n}!'},
  err_phone_taken:{r:'Этот номер уже зарегистрирован — нажми «Уже зарегистрирован? Войти»',e:'This number is already registered. Tap “Already registered? Log in”',h:'המספר כבר רשום — לחצו "כבר רשום? כניסה"'},
@@ -1754,7 +1754,7 @@ function diary(){
  ${bottomBack('home')}</div>`;
 }
 // ---------- Обновление: version.json на сайте сравнивается с номером этой сборки ----------
-const BUILD=26,SITE='https://vaxmanvax-debug.github.io/buzzer-shots-download/';let NEWV=0,NEWAPK=0;
+const BUILD=27,SITE='https://vaxmanvax-debug.github.io/buzzer-shots-download/';let NEWV=0,NEWAPK=0;
 const updBar=()=>NEWV>BUILD?`<button class="updbar" data-act="doUpdate">⬆️ ${esc(t('upd_new'))} <b>${esc(t('upd_btn'))}</b></button>`:'';
 async function checkUpd(force){if(!/^(https|file):$/.test(location.protocol)||!navigator.onLine||(!force&&Date.now()-(checkUpd.at||0)<6e5))return false;checkUpd.at=Date.now();
  try{const j=await (await fetch(SITE+'version.json?t='+Date.now(),{cache:'no-store'})).json();NEWAPK=+j.apk||0;if(+j.build>BUILD){NEWV=+j.build;if(D.profile&&scr()==='tabs'&&!V.modal)render()}return true}catch(e){checkUpd.at=0;return false}}
@@ -1881,8 +1881,8 @@ if(m.type==='exmedal'){const i=m.i;body=`<button class="backbtn" data-act="close
  if(m.type==='login')body=`<b class="big gr">📱 ${esc(t('have_acc'))}</b><div class="mu small">${esc(t('login_hint'))}</div><input class="inp" id="lgnick" maxlength="24" autocomplete="off" placeholder="${esc(t('nick'))}" aria-label="${esc(t('nick'))}" value="${esc(m.n||'')}"><input class="inp" id="lgphone" type="tel" inputmode="tel" placeholder="050-1234567" aria-label="${esc(t('phone'))}" autocomplete="tel" value="${esc(m.p||'')}"><input class="inp" id="lgage" inputmode="numeric" maxlength="2" placeholder="${esc(t('how_old'))}" aria-label="${esc(t('how_old'))}" value="${esc(m.a||'')}"><div class="err">${esc(m.err||'')}</div><button class="main-btn" data-act="loginPhone">${esc(t('login_btn'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='fb')body=`<b class="big gr">💬 ${esc(t('fb_btn'))}</b><div class="mu small">${esc(t('fb_hint'))}</div><textarea class="inp" id="fbtxt" rows="5" maxlength="2000" style="width:100%;resize:vertical">${esc(m.txt||'')}</textarea><div class="err">${esc(m.err||'')}</div><button class="main-btn" data-act="fbSend">${esc(t('fb_send'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='logout')body=`<div class="c"><div style="font-size:40px">🚪</div><b class="big">${esc(t('logout_q'))}</b><div class="mu small">${esc(t(SY.player?'logout_note':'logout_warn'))}</div></div><button class="main-btn red-btn" data-act="logout">${esc(t('logout'))}</button><button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
- if(m.type==='link')body=`<b class="big gr">☁️ ${esc(t('link_btn'))}</b><div class="mu small">${esc(t('link_parent'))}</div>
-  ${m.step==='email'?`<div class="mu small">${esc(t('link_phone_hint'))}</div><input class="inp" id="lphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkPhone">${esc(t('link_phone_btn'))}</button>`
+ if(m.type==='link')body=`<b class="big gr">☁️ ${esc(t('link_btn'))}</b>
+  ${m.step==='email'?`<div class="mu small">${esc(t('link_phone_hint'))}</div><input class="inp" id="lphone" type="tel" inputmode="tel" placeholder="050-1234567" autocomplete="tel"><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkPhone">${esc(t('link_phone_btn'))}</button><button class="ghost wide" data-act="loginStart">${esc(t('have_acc'))}</button>`
   :`<div>${esc(t('link_code_sent',{e:m.email}))}</div><input class="inp num" id="lcode" inputmode="numeric" maxlength="8"><div class="err" id="lerr">${esc(m.err||'')}</div><button class="main-btn" data-act="linkVerify">${esc(t('link_verify'))}</button>`}
   <button class="ghost wide" data-act="closeModal">${esc(t('cancel'))}</button>`;
  if(m.type==='warn')body=`<div class="c"><div style="font-size:44px">⚠️</div><b class="big or">${esc(t('warn_title'))}</b>
@@ -2000,13 +2000,13 @@ const ACT={
  async linkPhone(){const raw=document.getElementById('lphone').value,ph=ilPhone(raw);
   if(!ph){V.modal={type:'link',step:'email',err:t('link_err_phone')};render();return}
   try{await ensureAnon();SY.phone=ph;await finishLink()}
-  catch(x){V.modal={type:'link',step:'email',err:regErr(x)};render()}},
- loginStart(){V.modal={type:'login'};render()},
+  catch(x){delete SY.phone;sySave();if(/phone_taken/.test(x.message))V.modal={type:'login',err:t('taken_login'),n:D.profile.nick,p:raw,a:D.profile.age};else V.modal={type:'link',step:'email',err:regErr(x)};render()}},
+ loginStart(){const i=document.getElementById('lphone')||document.getElementById('wphone'),q=k=>(document.getElementById(k)||{}).value,P=D.profile||{};V.modal={type:'login',n:P.nick||q('nick'),p:i?i.value:'',a:P.age||q('age')};render()},
  async loginPhone(){const g=id=>document.getElementById(id).value.trim(),n=g('lgnick'),p=g('lgphone'),ag=g('lgage'),ph=ilPhone(p),bad=k=>{V.modal={type:'login',err:t(k),n,p,a:ag};render()};
   if(!n||!(+ag>=3&&+ag<=99))return bad('err_profile');if(!ph)return bad('link_err_phone');
   try{await ensureAnon();const r=await sbFetch('/rest/v1/rpc/login_player',{p_nickname:n,p_phone:ph,p_age:+ag});
    if(!r||r.error)return bad(r&&r.error==='too_many'?'err_login_many':'err_login_mismatch');
-   applyLogin(r,ph);V.modal=null;V.tab='court';render(true);toast(t('welcome_back',{n:r.nickname}))}
+   applyLogin(r,ph);V.modal=null;V.tab='court';render(true);toast(t('welcome_back',{n:r.nickname}));pushSoon()}
   catch(x){bad('link_err_net')}},
  async doUpdate(){if(location.protocol!=='file:'){location.href=location.pathname+'?v='+NEWV;return}
   if((window.__apk||0)<NEWAPK){toast(t('upd_how'));location.href=SITE+'buzzer-shots-1.4.apk?v='+NEWV;return}
@@ -2109,7 +2109,7 @@ async function pushExtras(){
  if(!SY.fix1){SY.fix=SY.fix||{};const s=SY.sent||{};for(const x of D.series.map(rowS))if(s[x.client_id])SY.fix[x.client_id]=x.makes;for(const x of D.drills.map(rowD))if(s[x.client_id])SY.fix[x.client_id]=x.reps;SY.fix1=1;sySave()}
  const f=SY.fix||{};if(Object.keys(f).length){await sbFetch('/rest/v1/rpc/fix_entries',{p_player:SY.player,p_fix:f});for(const k in f)if(SY.fix[k]===f[k])delete SY.fix[k];sySave()}
  const av=D.avatar&&avOk(D.avatar)?D.avatar:null;if((SY.av||null)!==av){await sbFetch('/rest/v1/rpc/set_avatar',{p_player:SY.player,p_avatar:av});SY.av=av;sySave()}}
-async function autoLink(){if(!sbOn()||!D.profile||SY.player||!SY.phone||!navigator.onLine||autoLink.busy)return;autoLink.busy=true;try{await ensureAnon();await finishLink()}catch(e){}finally{autoLink.busy=false}}
+async function autoLink(){if(!sbOn()||!D.profile||SY.player||!SY.phone||!navigator.onLine||autoLink.busy)return;autoLink.busy=true;try{await ensureAnon();await finishLink()}catch(e){if(/phone_taken/.test(e.message)){delete SY.phone;sySave()}}finally{autoLink.busy=false}}
 async function pushAll(imp){await pushRows(imp);if(sbOn()&&SY.player&&navigator.onLine)await pushExtras()}
 async function pushRows(imp){
  if(!sbOn()||!SY.player||!navigator.onLine)return;
@@ -2122,13 +2122,19 @@ async function pushRows(imp){
 }
 function ilPhone(s){let d=String(s||'').replace(/[\s()-]/g,'');if(d.startsWith('+972'))d='0'+d.slice(4);else if(d.startsWith('972'))d='0'+d.slice(3);
  if(!/^0(5\d{8}|[23489]\d{7}|7\d{8})$/.test(d))return null;return '+972'+d.slice(1)}
-function applyLogin(r,ph){const by=r.birth_year||new Date().getFullYear()-10;
+// Записи, сделанные на этом устройстве до входа, не теряются: добавляем их к аккаунту в пределах дневного лимита.
+function mergeLocal(S,R){const sum={},day=x=>dayKey(x.at),add=(k,x,n)=>{const q=k+day(x);sum[q]=(sum[q]||0)+n};
+ D.series.forEach(x=>add('shot',x,x.makes));D.drills.forEach(x=>add(kindOf(x.key),x,x.reps));
+ const fit=(k,x,n)=>{const [per,lim]=limFor(k);if(n>per||(sum[k+day(x)]||0)+n>lim)return false;add(k,x,n);return true};
+ for(const x of S)if(fit('shot',x,x.makes))D.series.push({...x,id:nid(),c:undefined});
+ for(const x of R)if(fit(kindOf(x.key),x,x.reps))D.drills.push({...x,id:nid(),c:undefined})}
+function applyLogin(r,ph){const own=D.profile&&!SY.player?[D.series.slice(),D.drills.slice()]:null;const by=r.birth_year||new Date().getFullYear()-10;
  D.profile={nick:r.nickname,age:Math.max(3,new Date().getFullYear()-by),reg:new Date(r.created_at||Date.now()).getTime()};
  if(r.lang)D.lang=r.lang;let id=1;SY.sent={};
  D.series=(r.shots||[]).map(s=>{SY.sent[s.c]=1;return{id:id++,c:s.c,at:new Date(s.at).getTime(),spot:s.spot,mode:s.mode,kind:s.kind,hand:s.hand,makes:s.makes}});
  D.drills=(r.reps||[]).map(d=>{SY.sent[d.c]=1;return{id:id++,c:d.c,at:new Date(d.at).getTime(),key:d.key,reps:d.reps}});
 D.series.forEach(x=>SY.sent[rowS(x).client_id]=1);D.drills.forEach(x=>SY.sent[rowD(x).client_id]=1);
- D.seq=id+1;if(r.blocked_until)D.blockUntil=Math.max(D.blockUntil||0,new Date(r.blocked_until).getTime());
+ D.seq=id+1;if(own)mergeLocal(own[0],own[1]);if(r.blocked_until)D.blockUntil=Math.max(D.blockUntil||0,new Date(r.blocked_until).getTime());
  D.avatar=r.avatar||null;SY.av=D.avatar;SY.fix={};SY.fix1=1;SY.player=r.id;SY.phone=ph;D.seenAv=null;syncAv(false);sySave();save()}
 async function finishLink(){const by=new Date().getFullYear()-(D.profile.age||10);
  SY.player=await sbFetch('/rest/v1/rpc/register_player',{p_nickname:D.profile.nick,p_birth_year:by,p_lang:L(),p_consent_version:SB.consent,p_phone:SY.phone||null});delete SY.pending;sySave();
@@ -2147,7 +2153,7 @@ render(true);
 </script>
 <script>
 /* Загрузчик. В APK берёт обновлённый код, который приложение само скачало с сайта; если он не запустился — возвращает встроенный. */
-(function(){var K='bs_code',own=26,code=document.getElementById('src').textContent,css=null,live=0;window.__apk=own;
+(function(){var K='bs_code',own=27,code=document.getElementById('src').textContent,css=null,live=0;window.__apk=own;
  if(location.protocol==='file:'){try{var c=JSON.parse(localStorage.getItem(K)||'null');
   if(c&&c.build>own&&(c.tries||0)<3){c.tries=(c.tries||0)+1;localStorage.setItem(K,JSON.stringify(c));code=c.js;css=c.css;live=c.build}else if(c)localStorage.removeItem(K)}catch(e){}}
  if(css)document.getElementById('css').textContent=css;
