@@ -1362,6 +1362,8 @@ Object.assign(T,{
  phone:{r:'Номер телефона',e:'Phone number',h:'מספר טלפון'},
  have_acc:{r:'Уже зарегистрирован? Войти',e:'Already registered? Log in',h:'כבר רשום? כניסה'},
  login_hint:{r:'Никнейм, номер телефона и возраст — как при регистрации',e:'Nickname, phone number and age, as when you registered',h:'כינוי, מספר טלפון וגיל — כמו בהרשמה'},
+ phone_saved:{r:'Номер сохранён. Подключится сам, когда появится интернет',e:'Number saved. It will connect when internet is back',h:'המספר נשמר. יתחבר לבד כשיהיה אינטרנט'},
+ phone_wait:{r:'Номер {p} сохранён, жду интернет',e:'Number {p} saved, waiting for internet',h:'המספר ‎{p}‎ נשמר, מחכה לאינטרנט'},
  taken_login:{r:'Этот номер уже зарегистрирован. Проверь никнейм и возраст и нажми «Войти». Броски с этого устройства добавятся к аккаунту.',e:'This number is already registered. Check nickname and age, then tap Log in. Shots from this device will be added to the account.',h:'המספר כבר רשום. בדקו כינוי וגיל ולחצו "כניסה". הזריקות מהמכשיר הזה יתווספו לחשבון.'},
  login_btn:{r:'Войти',e:'Log in',h:'כניסה'},
  welcome_back:{r:'С возвращением, {n}!',e:'Welcome back, {n}!',h:'ברוך שובך, {n}!'},
@@ -1754,7 +1756,7 @@ function diary(){
  ${bottomBack('home')}</div>`;
 }
 // ---------- Обновление: version.json на сайте сравнивается с номером этой сборки ----------
-const BUILD=27,SITE='https://vaxmanvax-debug.github.io/buzzer-shots-download/';let NEWV=0,NEWAPK=0;
+const BUILD=28,SITE='https://vaxmanvax-debug.github.io/buzzer-shots-download/';let NEWV=0,NEWAPK=0;
 const updBar=()=>NEWV>BUILD?`<button class="updbar" data-act="doUpdate">⬆️ ${esc(t('upd_new'))} <b>${esc(t('upd_btn'))}</b></button>`:'';
 async function checkUpd(force){if(!/^(https|file):$/.test(location.protocol)||!navigator.onLine||(!force&&Date.now()-(checkUpd.at||0)<6e5))return false;checkUpd.at=Date.now();
  try{const j=await (await fetch(SITE+'version.json?t='+Date.now(),{cache:'no-store'})).json();NEWAPK=+j.apk||0;if(+j.build>BUILD){NEWV=+j.build;if(D.profile&&scr()==='tabs'&&!V.modal)render()}return true}catch(e){checkUpd.at=0;return false}}
@@ -1770,7 +1772,7 @@ function ranking(){if(!sbOn())return '';
  const row=r=>{const p=avParse(r.a),ok=p&&SANIMAL[p.an];return `<div class="rk${r.me?' me':''}${r.p<4?' top'+r.p:''}"><b class="rkp">${fmt(r.p)}</b><span class="rka">${ok?`<img src="${avSrc(p.an,p.i)}" alt="">`:'<i>?</i>'}</span>
   <span class="rkm"><b class="rkn"><bdi>${esc(r.n)}</bdi>${r.me?` <small>${esc(t('rank_me'))}</small>`:''}</b><b class="rkst">★ ${fmt(r.st)}</b><span class="rks">${[['🏀',r.mk],['🏅',r.md],['🏆',r.cp],['💍',r.rg],['🦁',r.av],['💪',r.rp]].map(([i,v])=>`<span>${i}${v>=10000?fmt(Math.floor(v/1000))+'K':fmt(v)}</span>`).join('')}</span></span></div>`};
  return `<div class="card rank"><div class="big c">🏆 ${esc(t('rank_t'))}</div>${R&&SY.player?`<div class="small c gr">${esc(t('rank_on',{d:day}))}</div>`:''}
- ${!SY.player?`<div class="mu small c">${esc(t('rank_link'))}</div><button class="main-btn" data-act="linkStart">${esc(t('link_btn'))}</button>`:!R?`<div class="mu small c">${esc(t(navigator.onLine?'rank_load':'rank_off'))}</div>`:(()=>{const op=!!(V.open&&V.open.rk),top=R.rows.filter(r=>r.p<=3),mine=R.rows.filter(r=>r.me&&r.p>3),more=R.rows.length-top.length-mine.length;
+ ${!SY.player?`<div class="mu small c">${esc(SY.phone?t('phone_wait',{p:SY.phone}):t('rank_link'))}</div><button class="main-btn" data-act="linkStart">${esc(t('link_btn'))}</button>`:!R?`<div class="mu small c">${esc(t(navigator.onLine?'rank_load':'rank_off'))}</div>`:(()=>{const op=!!(V.open&&V.open.rk),top=R.rows.filter(r=>r.p<=3),mine=R.rows.filter(r=>r.me&&r.p>3),more=R.rows.length-top.length-mine.length;
   return (op?R.rows.map(row).join(''):top.map(row).join('')+(mine.length&&mine[0].p>4?'<div class="rkgap">···</div>':'')+mine.map(row).join(''))
    +(more>0?`<button class="acc rkmore ${op?'on':''}" data-toggle="rk" aria-expanded="${op}"><span>${esc(t(op?'rank_less':'rank_all',{n:fmt(R.rows.length)}))}</span><b class="pm">${op?'−':'+'}</b></button>`:'')})()+`<div class="mu small c">${esc(t('rank_legend'))}</div>`}</div>`}
 async function loadRank(){if(!sbOn()||!SY.player||!navigator.onLine||loadRank.busy||Date.now()-(loadRank.at||0)<30e3)return;loadRank.busy=true;
@@ -2000,7 +2002,7 @@ const ACT={
  async linkPhone(){const raw=document.getElementById('lphone').value,ph=ilPhone(raw);
   if(!ph){V.modal={type:'link',step:'email',err:t('link_err_phone')};render();return}
   try{await ensureAnon();SY.phone=ph;await finishLink()}
-  catch(x){delete SY.phone;sySave();if(/phone_taken/.test(x.message))V.modal={type:'login',err:t('taken_login'),n:D.profile.nick,p:raw,a:D.profile.age};else V.modal={type:'link',step:'email',err:regErr(x)};render()}},
+  catch(x){if(noNet(x)){SY.phone=ph;sySave();V.modal=null;render();toast(t('phone_saved'));return}delete SY.phone;sySave();if(/phone_taken/.test(x.message))V.modal={type:'login',err:t('taken_login'),n:D.profile.nick,p:raw,a:D.profile.age};else V.modal={type:'link',step:'email',err:regErr(x)};render()}},
  loginStart(){const i=document.getElementById('lphone')||document.getElementById('wphone'),q=k=>(document.getElementById(k)||{}).value,P=D.profile||{};V.modal={type:'login',n:P.nick||q('nick'),p:i?i.value:'',a:P.age||q('age')};render()},
  async loginPhone(){const g=id=>document.getElementById(id).value.trim(),n=g('lgnick'),p=g('lgphone'),ag=g('lgage'),ph=ilPhone(p),bad=k=>{V.modal={type:'login',err:t(k),n,p,a:ag};render()};
   if(!n||!(+ag>=3&&+ag<=99))return bad('err_profile');if(!ph)return bad('link_err_phone');
@@ -2084,7 +2086,7 @@ document.addEventListener('submit',e=>{e.preventDefault();
   if(!navigator.onLine){save();V.tab='court';render(true);return}
   er.textContent='⏳';
   (async()=>{try{await ensureAnon();await finishLink();save();V.tab='court';render(true)}
-   catch(x){D.profile=null;delete SY.player;sySave();er.textContent=regErr(x)}})()}});
+   catch(x){if(noNet(x)){save();V.tab='court';render(true);toast(t('phone_saved'));return}D.profile=null;delete SY.player;delete SY.phone;sySave();er.textContent=regErr(x)}})()}});
 window.addEventListener('popstate',()=>{});
 
 // ---------- Онлайн (Supabase): привязка аккаунта родителя, перенос старых записей, отправка новых ----------
@@ -2141,19 +2143,20 @@ async function finishLink(){const by=new Date().getFullYear()-(D.profile.age||10
  SY.imp=1;sySave();await pushAll(true).catch(()=>{});V.modal=null;toast(t('linked'))}
 const pushProfile=(nick,age)=>sbFetch('/rest/v1/rpc/update_profile',{p_player:SY.player,p_nickname:nick,p_birth_year:new Date().getFullYear()-age,p_lang:L()});
 async function ensureAnon(){if(SY.access){try{if(Date.now()>SY.exp-60e3)await sbRefresh();return}catch(e){delete SY.access}}sbTok(await sbFetch('/auth/v1/signup',{},false))}
+const noNet=x=>x instanceof TypeError||/failed to fetch|network|load failed/i.test(x.message||'');
 const regErr=x=>{const m=x.message;return t(/phone_taken/.test(m)?'err_phone_taken':/nickname_taken/.test(m)?'link_err_nick':/bad_nickname/.test(m)?'err_nick_len':/bad_phone/.test(m)?'link_err_phone':/bad_age/.test(m)?'err_profile':/rate limit/i.test(m)?'err_many_reg':'link_err_net')};
 const pushSoon=()=>{clearTimeout(pushSoon.t);pushSoon.t=setTimeout(()=>pushAll(false).catch(()=>{}),1500)};
 window.addEventListener('online',()=>{pushSoon();checkUpd();setTimeout(autoLink,2000)});
 const _save=save;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&CAM){camStop();if(V.modal?.type==='cam'){V.modal=null;render()}}});
 syncAv(false);
-if(sbOn()&&SY.player)pushSoon();setTimeout(autoLink,1500);setTimeout(checkUpd,800);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
+if(sbOn()&&SY.player)pushSoon();setTimeout(autoLink,1500);if(location.protocol==='file:')setInterval(()=>{if(!V.modal)autoLink()},60e3);setTimeout(checkUpd,800);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 render(true);
 
 </script>
 <script>
 /* Загрузчик. В APK берёт обновлённый код, который приложение само скачало с сайта; если он не запустился — возвращает встроенный. */
-(function(){var K='bs_code',own=27,code=document.getElementById('src').textContent,css=null,live=0;window.__apk=own;
+(function(){var K='bs_code',own=28,code=document.getElementById('src').textContent,css=null,live=0;window.__apk=own;
  if(location.protocol==='file:'){try{var c=JSON.parse(localStorage.getItem(K)||'null');
   if(c&&c.build>own&&(c.tries||0)<3){c.tries=(c.tries||0)+1;localStorage.setItem(K,JSON.stringify(c));code=c.js;css=c.css;live=c.build}else if(c)localStorage.removeItem(K)}catch(e){}}
  if(css)document.getElementById('css').textContent=css;
