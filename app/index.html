@@ -228,10 +228,10 @@ nav button span{width:46px;height:26px}nav svg{width:19px;height:19px}
 .gbtn{background:#fff!important;color:#1f1f1f!important}.gbtn b{color:#4285F4;font-size:20px;margin-right:6px}
 .red-btn{background:#c0392b!important;color:#fff!important}.pair.two .chip{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:14px;line-height:1.15;padding:6px 8px;white-space:normal;text-align:center}.pair.two .chip b{font-size:13.5px;display:block;white-space:nowrap}.pair.two .chip small{display:block;font-size:11.5px;opacity:.8;font-weight:500}.byline{text-align:center;font-size:12px;letter-spacing:.08em;opacity:.55;margin:18px 0 6px}.byline b{color:#c8f03c;letter-spacing:.12em}.langrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:4px}.langrow .chip{margin:0;min-height:44px}.langrow .chip.on{color:#111}.per3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.per3 .chip{margin:0;width:100%;justify-content:center;padding:8px 4px;min-height:44px;font-size:15px}
 .st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st3 .card{padding:9px 4px;gap:2px;text-align:center}.st3 .bignum{font-size:23px}.st3 .small{font-size:12px;white-space:nowrap}
-.rank{gap:6px;padding:12px 10px}.rank .big{font-size:17px}.rk{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid transparent}.rk.me{border-color:#c4ff45}
+.rank{gap:6px;padding:12px 10px}.rank .big{font-size:17px}.rk{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid transparent}.rk.me{border:2px solid #c4ff45;background:rgba(196,255,69,.16)}.rk.me .rkp,.rk.me .rkn{color:#c4ff45}.rkgap{text-align:center;color:#5a6167;line-height:.8}.rkmore{margin-top:2px}
 .rkp{min-width:22px;text-align:center;color:#9aa3a8;font-size:16px}.rk.top1 .rkp{color:#ffd34d}.rk.top2 .rkp{color:#d9dee2}.rk.top3 .rkp{color:#e0954f}
 .rka{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center}.rka img{max-width:100%;max-height:100%}.rka i{width:34px;height:34px;border-radius:50%;border:2px dashed #5a6167;color:#5a6167;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
-.rkm{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px}.rkn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.rkn small{color:#c4ff45;font-weight:600}.rks{grid-column:1/-1;display:flex;justify-content:space-between;gap:3px;font-size:11px;color:#b8c0c4;white-space:nowrap}.rkst{color:#ffd34d;white-space:nowrap;font-size:15px}</style>
+.rkm{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px}.rkn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.rkn small{color:#c4ff45;font-weight:600}.rks{grid-column:1/-1;display:flex;justify-content:space-between;gap:3px;font-size:11px;color:#b8c0c4;white-space:nowrap}.rkst{color:#ffd34d;white-space:nowrap;font-size:15px}.updbar{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 32px);margin:10px 16px 0;padding:10px 12px;border:2px solid #c4ff45;border-radius:14px;background:rgba(196,255,69,.14);color:#fff;font:inherit;font-weight:600;font-size:15px}.updbar b{background:#c4ff45;color:#111;border-radius:999px;padding:6px 14px}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -1371,10 +1371,12 @@ Object.assign(T,{
  err_many_reg:{r:'Слишком много входов из этой сети. Попробуй через час или с мобильного интернета',e:'Too many sign-ins from this network. Try in an hour or use mobile data',h:'יותר מדי כניסות מהרשת הזו. נסו בעוד שעה או עם גלישה סלולרית'},
  err_login_mismatch:{r:'Данные не совпадают. Проверь никнейм, номер и возраст',e:'Details do not match. Check nickname, number and age',h:'הפרטים לא תואמים. בדקו כינוי, מספר וגיל'},
  settings_t:{r:'Никнейм, возраст и язык',e:'Nickname, age and language',h:'כינוי, גיל ושפה'},
+ upd_new:{r:'Вышла новая версия',e:'New version available',h:'יש גרסה חדשה'},upd_btn:{r:'Обновить',e:'Update',h:'לעדכן'},upd_how:{r:'Скачается файл. Открой его и нажми «Обновить». Результаты сохранятся.',e:'A file will download. Open it and tap Update. Your results are kept.',h:'יורד קובץ. פתחו אותו ולחצו "עדכון". התוצאות נשמרות.'},
  rank_t:{r:'Рейтинг игроков',e:'Player ranking',h:'דירוג השחקנים'},
  rank_on:{r:'на {d}',e:'as of {d}',h:'נכון ל-{d}'},
  rank_me:{r:'это ты',e:'you',h:'זה אתם'},
- rank_link:{r:'Подключи номер телефона в «Скилле», чтобы видеть рейтинг',e:'Connect your phone number in Skill to see the ranking',h:'חברו מספר טלפון במסך המיומנות כדי לראות את הדירוג'},
+ rank_link:{r:'Подключи номер телефона, и ты появишься в рейтинге. Твои результаты сохранятся.',e:'Connect your phone number to appear in the ranking. Your results are kept.',h:'חברו מספר טלפון ותופיעו בדירוג. התוצאות יישמרו.'},
+ rank_all:{r:'Вся таблица ({n})',e:'Full table ({n})',h:'כל הטבלה ({n})'},rank_less:{r:'Свернуть',e:'Collapse',h:'לצמצם'},
  rank_load:{r:'Загружаю…',e:'Loading…',h:'טוען…'},
  rank_off:{r:'Нужен интернет, чтобы загрузить рейтинг',e:'Internet is needed to load the ranking',h:'צריך אינטרנט כדי לטעון את הדירוג'},
  rank_legend:{r:'★ звёзды · 🏀 попадания · 🏅 медали · 🏆 кубки · 💍 перстни · 🦁 аватары · 💪 повторения',e:'★ stars · 🏀 makes · 🏅 medals · 🏆 cups · 💍 rings · 🦁 avatars · 💪 reps',h:'★ כוכבים · 🏀 קליעות · 🏅 מדליות · 🏆 גביעים · 💍 טבעות · 🦁 אווטארים · 💪 חזרות'},
@@ -1750,13 +1752,20 @@ function diary(){
  ${ranking()}
  ${bottomBack('home')}</div>`;
 }
+// ---------- Обновление: version.json на сайте сравнивается с номером этой сборки ----------
+const BUILD=25,SITE='https://vaxmanvax-debug.github.io/buzzer-shots-download/';let NEWV=0;
+const updBar=()=>NEWV>BUILD?`<button class="updbar" data-act="doUpdate">⬆️ ${esc(t('upd_new'))} <b>${esc(t('upd_btn'))}</b></button>`:'';
+async function checkUpd(){if(!/^(https|file):$/.test(location.protocol)||!navigator.onLine||Date.now()-(checkUpd.at||0)<6e5)return;checkUpd.at=Date.now();
+ try{const v=+(await (await fetch(SITE+'version.json?t='+Date.now(),{cache:'no-store'})).json()).build;if(v>BUILD){NEWV=v;if(D.profile&&scr()==='tabs'&&!V.modal)render()}}catch(e){checkUpd.at=0}}
 // ---------- Рейтинг игроков: последний загруженный список хранится на телефоне и виден без интернета ----------
 function ranking(){if(!sbOn())return '';
  const R=SY.rank,day=R?new Date(R.at).toLocaleString(LOC[L()],{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
  const row=r=>{const p=avParse(r.a),ok=p&&SANIMAL[p.an];return `<div class="rk${r.me?' me':''}${r.p<4?' top'+r.p:''}"><b class="rkp">${fmt(r.p)}</b><span class="rka">${ok?`<img src="${avSrc(p.an,p.i)}" alt="">`:'<i>?</i>'}</span>
   <span class="rkm"><b class="rkn"><bdi>${esc(r.n)}</bdi>${r.me?` <small>${esc(t('rank_me'))}</small>`:''}</b><b class="rkst">★ ${fmt(r.st)}</b><span class="rks">${[['🏀',r.mk],['🏅',r.md],['🏆',r.cp],['💍',r.rg],['🦁',r.av],['💪',r.rp]].map(([i,v])=>`<span>${i}${v>=10000?fmt(Math.floor(v/1000))+'K':fmt(v)}</span>`).join('')}</span></span></div>`};
  return `<div class="card rank"><div class="big c">🏆 ${esc(t('rank_t'))}</div>${R&&SY.player?`<div class="small c gr">${esc(t('rank_on',{d:day}))}</div>`:''}
- ${!SY.player?`<div class="mu small c">${esc(t('rank_link'))}</div>`:!R?`<div class="mu small c">${esc(t(navigator.onLine?'rank_load':'rank_off'))}</div>`:R.rows.map(row).join('')+`<div class="mu small c">${esc(t('rank_legend'))}</div>`}</div>`}
+ ${!SY.player?`<div class="mu small c">${esc(t('rank_link'))}</div><button class="main-btn" data-act="linkStart">${esc(t('link_btn'))}</button>`:!R?`<div class="mu small c">${esc(t(navigator.onLine?'rank_load':'rank_off'))}</div>`:(()=>{const op=!!(V.open&&V.open.rk),top=R.rows.filter(r=>r.p<=3),mine=R.rows.filter(r=>r.me&&r.p>3),more=R.rows.length-top.length-mine.length;
+  return (op?R.rows.map(row).join(''):top.map(row).join('')+(mine.length&&mine[0].p>4?'<div class="rkgap">···</div>':'')+mine.map(row).join(''))
+   +(more>0?`<button class="acc rkmore ${op?'on':''}" data-toggle="rk" aria-expanded="${op}"><span>${esc(t(op?'rank_less':'rank_all',{n:fmt(R.rows.length)}))}</span><b class="pm">${op?'−':'+'}</b></button>`:'')})()+`<div class="mu small c">${esc(t('rank_legend'))}</div>`}</div>`}
 async function loadRank(){if(!sbOn()||!SY.player||!navigator.onLine||loadRank.busy||Date.now()-(loadRank.at||0)<30e3)return;loadRank.busy=true;
  try{await pushAll(false).catch(()=>{});const r=await sbFetch('/rest/v1/rpc/get_ranking',{p_player:SY.player});if(r&&Array.isArray(r.rows)){SY.rank={at:Date.now(),rows:r.rows};sySave();loadRank.at=Date.now();if(D.profile&&V.tab==='diary'&&scr()==='tabs'&&!V.modal)render()}}
  catch(e){}finally{loadRank.busy=false}}
@@ -1903,7 +1912,7 @@ function render(newScreen){
  if(D.profile&&scr()==='tabs'&&V.tab==='diary')setTimeout(loadRank,0);
  if(!D.profile)body=welcome();
  else{const s=scr();body=s==='spot'?spotScreen():s==='lesson'?lessonScreen():s==='drill'?drillScreen():s==='avatars'?avatarsScreen():
-  (V.tab==='court'?home():V.tab==='coach'?coach():V.tab==='diary'?diary():skill());body+=nav()}
+  (V.tab==='court'?home():V.tab==='coach'?coach():V.tab==='diary'?diary():skill());if(s==='tabs')body=updBar()+body;body+=nav()}
  document.getElementById('app').innerHTML=`<div class="screen ${D.profile?'hasnav':''}">${body}</div>${modal()}${V.toast?`<div class="toast" role="status">${esc(V.toast)}</div>`:''}`;
  lastScr=key;window.scrollTo(0,keep);
  const car=document.getElementById('car');
@@ -1991,6 +2000,7 @@ const ACT={
    if(!r||r.error)return bad(r&&r.error==='too_many'?'err_login_many':'err_login_mismatch');
    applyLogin(r,ph);V.modal=null;V.tab='court';render(true);toast(t('welcome_back',{n:r.nickname}))}
   catch(x){bad('link_err_net')}},
+ doUpdate(){if(location.protocol==='file:'){toast(t('upd_how'));location.href=SITE+'buzzer-shots-1.4.apk?v='+NEWV}else location.href=location.pathname+'?v='+NEWV},
  fbStart(){V.modal={type:'fb'};render()},
  async fbSend(){const x=document.getElementById('fbtxt').value.trim();if(!x){V.modal={type:'fb',err:t('fb_empty')};render();return}
   if(!SY.player){V.modal={type:'fb',err:t('fb_need_link'),txt:x};render();return}
@@ -2088,6 +2098,7 @@ async function pushExtras(){
  if(!SY.fix1){SY.fix=SY.fix||{};const s=SY.sent||{};for(const x of D.series.map(rowS))if(s[x.client_id])SY.fix[x.client_id]=x.makes;for(const x of D.drills.map(rowD))if(s[x.client_id])SY.fix[x.client_id]=x.reps;SY.fix1=1;sySave()}
  const f=SY.fix||{};if(Object.keys(f).length){await sbFetch('/rest/v1/rpc/fix_entries',{p_player:SY.player,p_fix:f});for(const k in f)if(SY.fix[k]===f[k])delete SY.fix[k];sySave()}
  const av=D.avatar&&avOk(D.avatar)?D.avatar:null;if((SY.av||null)!==av){await sbFetch('/rest/v1/rpc/set_avatar',{p_player:SY.player,p_avatar:av});SY.av=av;sySave()}}
+async function autoLink(){if(!sbOn()||!D.profile||SY.player||!SY.phone||!navigator.onLine||autoLink.busy)return;autoLink.busy=true;try{await ensureAnon();await finishLink()}catch(e){}finally{autoLink.busy=false}}
 async function pushAll(imp){await pushRows(imp);if(sbOn()&&SY.player&&navigator.onLine)await pushExtras()}
 async function pushRows(imp){
  if(!sbOn()||!SY.player||!navigator.onLine)return;
@@ -2115,11 +2126,11 @@ const pushProfile=(nick,age)=>sbFetch('/rest/v1/rpc/update_profile',{p_player:SY
 async function ensureAnon(){if(SY.access){try{if(Date.now()>SY.exp-60e3)await sbRefresh();return}catch(e){delete SY.access}}sbTok(await sbFetch('/auth/v1/signup',{},false))}
 const regErr=x=>{const m=x.message;return t(/phone_taken/.test(m)?'err_phone_taken':/nickname_taken/.test(m)?'link_err_nick':/bad_nickname/.test(m)?'err_nick_len':/bad_phone/.test(m)?'link_err_phone':/bad_age/.test(m)?'err_profile':/rate limit/i.test(m)?'err_many_reg':'link_err_net')};
 const pushSoon=()=>{clearTimeout(pushSoon.t);pushSoon.t=setTimeout(()=>pushAll(false).catch(()=>{}),1500)};
-window.addEventListener('online',pushSoon);
+window.addEventListener('online',()=>{pushSoon();checkUpd();setTimeout(autoLink,2000)});
 const _save=save;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&CAM){camStop();if(V.modal?.type==='cam'){V.modal=null;render()}}});
 syncAv(false);
-if(sbOn()&&SY.player)pushSoon();
+if(sbOn()&&SY.player)pushSoon();setTimeout(autoLink,1500);setTimeout(checkUpd,800);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 render(true);
 
 </script>
